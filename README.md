@@ -33,7 +33,16 @@ $env:PYTHONPATH = ".local-deps"
 python build_site.py
 ```
 
-The project-specific Markdown dependency in `.local-deps` is intentionally not committed. If the build environment does not already provide `markdown`, install the package in a virtual environment, then run with that environment's Python. Do not commit local dependency folders.
+The project-specific Markdown dependency is pinned in `requirements.txt`. In PowerShell, create a virtual environment, install it, then rebuild:
+
+```powershell
+py -m venv .venv
+.venv\\Scripts\\Activate.ps1
+python -m pip install -r requirements.txt
+python build_site.py
+```
+
+Do not commit local dependency folders (`.venv/`, `.local-deps/`). If the build script is run with the project-specific local package already available, set `PYTHONPATH` accordingly. `prototype.html` remains hand-written and is not overwritten by rebuilds.
 
 ## Languages and sources
 
