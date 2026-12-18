@@ -1,0 +1,29 @@
+# Local build/runtime data
+.local-deps/
+.backup-before-cleanup/
+.gitignore.local
+__pycache__/
+*.pyc
+
+# Raw research data and downloaded pages: keep local, not in the repo
+assets/sources/
+assets/*_files/
+assets/*.html
+assets/*.mhtml
+assets/*.txt
+
+# Generated PDFs are stale and are not current deliverables
+deliverable.pdf
+deliverable-en.pdf
+
+# Temporary probes and captures
+_logo_check.html
+*_debug.*
+*.log
+
+# Local tooling, backups, and third-party reference documents
+.agents/
+Insurtech Recommendation Engine Benchmark & Monetization Brief- Domestic (*.docx
+
+# Original screenshots may contain account details or long URL identifiers
+assets/screenshots/screencapture-*.png

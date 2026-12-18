@@ -1,0 +1,1106 @@
+#!/usr/bin/env python3
+"""Build the Bozhan final-project site: six pages, one shared glass header.
+
+Pages
+  index.html      brief homepage (dashboard feel)
+  document.html   the complete document, all chapters
+  research.html   research method, corpus, datasets, metrics
+  prototype.html  clickable prototype (hand-written, not generated)
+  profile.html    about the author
+  resources.html  external sources and links
+"""
+import os, re, glob, shutil
+import markdown
+
+PROJECT = os.path.dirname(os.path.abspath(__file__))
+FONTS   = os.path.join(PROJECT, "assets", "fonts")
+D3_PATH = os.path.join(PROJECT, "d3.min.js")
+
+BRAND = "#172333"
+
+NAME_FA = "محمدامین مجدمی"
+NAME_EN = "Mohammad Amin Mojaddami"
+LINKEDIN = "https://www.linkedin.com/in/mohammad-amin-mojaddami/"
+
+DOCS = [
+    ("01a — Phase 0 Source Intake and Phase 1 Questions.md", "ورودی منبع و پرسش‌های فاز ۱", "Source Intake & Phase 1 Questions", "بخش اول · شناخت مسئله", "Part One · Understanding the Problem"),
+    ("02 — Q1a Problem Statement.md", "صورت مسئله", "Problem Statement", "بخش اول · شناخت مسئله", "Part One · Understanding the Problem"),
+    ("03 — Q1b Stakeholder Map.md", "نقشه ذی‌نفعان", "Stakeholder Map", "بخش اول · شناخت مسئله", "Part One · Understanding the Problem"),
+    ("04 — Q1c JTBD Canvas.md", "بوم JTBD", "JTBD Canvas", "بخش اول · شناخت مسئله", "Part One · Understanding the Problem"),
+    ("05 — Q2 User Research Plan.md", "طرح پژوهش کاربر", "User Research Plan", "بخش اول · شناخت مسئله", "Part One · Understanding the Problem"),
+    ("01b — F1 Tariff Verification.md", "آزمون F1: یکسانی تعرفه", "F1: Tariff Verification", "بخش دوم · شواهد و بازار", "Part Two · Evidence & Market"),
+    ("06 — Q3 Competitive Analysis.md", "تحلیل رقبا و بنچمارک", "Competitive Analysis & Benchmark", "بخش دوم · شواهد و بازار", "Part Two · Evidence & Market"),
+    ("07 — Q4 Solutions & Prioritization.md", "راهکارها و اولویت‌بندی", "Solutions & Prioritization", "بخش دوم · شواهد و بازار", "Part Two · Evidence & Market"),
+    ("07b — Smart Pick Scoring Spec.md", "مشخصات موتور Smart Pick", "Smart Pick Scoring Spec", "بخش سوم · طراحی محصول", "Part Three · Product Design"),
+    ("08 — Q5 PRD.md", "سند نیازمندی‌های محصول (PRD)", "Product Requirements Document", "بخش سوم · طراحی محصول", "Part Three · Product Design"),
+    ("09 — Q6 Wireframe & Team Q&A.md", "وایرفریم و پرسش‌های تیم", "Wireframe & Team Questions", "بخش سوم · طراحی محصول", "Part Three · Product Design"),
+    ("10 — Q7 Test Plan.md", "طرح تست و ابزارگذاری", "Test Plan & Instrumentation", "بخش چهارم · اعتبارسنجی", "Part Four · Validation"),
+    ("01 — Assumptions & Data Register.md", "ثبت مفروضات و داده‌ها", "Assumptions & Data Register", "بخش چهارم · اعتبارسنجی", "Part Four · Validation"),
+]
+
+# ---------------------------------------------------------------- helpers
+def font_face(path, weight):
+    import base64
+    with open(path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    return ("@font-face{font-family:'Vazirmatn';font-weight:%d;font-display:swap;"
+            "src:url(data:font/ttf;base64,%s) format('truetype')}" % (weight, b64))
+
+def strip_frontmatter(text):
+    if text.startswith("---"):
+        m = re.match(r"^---\n.*?\n---\n", text, re.S)
+        if m:
+            return text[m.end():]
+    return text
+
+def prep_md(text):
+    # wikilinks -> plain text
+    text = re.sub(r"\[\[([^\]|]+?)\]\]", lambda m: m.group(1), text)
+    return text
+
+def clean_refs(html):
+    html = re.sub(r"assets/sources/[A-Za-z0-9._\-]+/", "", html)
+    html = html.replace("assets/sources/", "")
+    html = re.sub(r"<code>[A-Za-z]:\\[^<]*</code>", "<code>this project</code>", html)
+    return html
+
+def anchor_h2(html, prefix):
+    n = [0]
+    def rep(m):
+        n[0] += 1
+        return '<h2 id="%s-h%d">%s</h2>' % (prefix, n[0], m.group(2))
+    return re.sub(r'<h2(?: id="[^"]*")?>(.*?)</h2>', lambda m: rep(re.match(r"()(.*)", m.group(1), re.S)), html, flags=re.S)
+
+# ---------------------------------------------------------------- convert
+md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "attr_list"])
+sections, translated = [], []
+
+for idx, (fname, title_fa, title_en, part_fa, part_en) in enumerate(DOCS, start=1):
+    path = os.path.join(PROJECT, fname)
+    if not os.path.isfile(path):
+        continue
+    raw = prep_md(strip_frontmatter(open(path, encoding="utf-8").read()))
+    md.reset()
+    html = md.convert(raw)
+    html = re.sub(r"^\s*<h1[^>]*>.*?</h1>", "", html, count=1, flags=re.S)
+    sec_id = "ch%d" % idx
+    html = anchor_h2(html, sec_id)
+    html = clean_refs(html)
+
+    en_body = ""
+    en_path = os.path.join(PROJECT, "en", fname)
+    if os.path.isfile(en_path):
+        en_raw = prep_md(strip_frontmatter(open(en_path, encoding="utf-8").read()))
+        md.reset()
+        en_html = md.convert(en_raw)
+        en_html = re.sub(r"^\s*<h1[^>]*>.*?</h1>", "", en_html, count=1, flags=re.S)
+        en_body = '<div class="chapter-body en">%s</div>' % clean_refs(en_html)
+        translated.append(fname)
+
+    sections.append(dict(id=sec_id, num=idx, title_fa=title_fa, title_en=title_en,
+                         part_fa=part_fa, part_en=part_en, html=html, en_body=en_body))
+
+fonts_css = "\n".join([
+    font_face(os.path.join(FONTS, "Vazirmatn-Regular.ttf"), 400),
+    font_face(os.path.join(FONTS, "Vazirmatn-Medium.ttf"), 500),
+    font_face(os.path.join(FONTS, "Vazirmatn-Bold.ttf"), 700),
+])
+
+d3_src = open(D3_PATH, encoding="utf-8").read() if os.path.isfile(D3_PATH) else ""
+
+# ---------------------------------------------------------------- css
+CSS = """
+:root{
+  --bg:#FBFAF9; --panel:#FFFFFF; --ink:#111C2B; --ink-2:#43536B; --ink-3:#6A7A90;
+  --line:#E4E9EF; --line-2:#EEF2F6; --quote:#F3F6F9; --code:#F1F4F7;
+  --warm:#F5F2EE; --rule:#D9E0E8;
+  --accent:#C4775D; --accent-ink:#8E4A32;
+  --accent-soft:color-mix(in oklch,#C4775D,white 84%);
+  --accent-line:color-mix(in oklch,#C4775D,white 60%);
+  --navy:#172333;
+  --maxw:1180px; --prose:860px;
+  --shadow-sm:0 1px 2px rgba(17,28,43,.05);
+  --shadow-md:0 4px 16px rgba(17,28,43,.07);
+  --shadow-lg:0 12px 40px rgba(17,28,43,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:96px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Vazirmatn',system-ui,sans-serif; font-size:16px; line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-lang="fa"] .en{display:none!important}
+html[data-lang="en"] .fa{display:none!important}
+html[data-lang="en"]{direction:ltr}
+html[data-lang="en"] body{direction:ltr}
+
+/* ---------- glass header ---------- */
+.hdr{
+  position:sticky; top:0; z-index:100;
+  background:rgba(255,255,255,.58);
+  -webkit-backdrop-filter:saturate(200%) blur(22px);
+  backdrop-filter:saturate(200%) blur(22px);
+  border-bottom:1px solid rgba(17,28,43,.10);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 1px 12px rgba(17,28,43,.04);
+}
+.hdr-in{
+  max-width:var(--maxw); margin:0 auto; padding:11px 26px;
+  display:flex; align-items:center; gap:20px;
+}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); flex:none}
+.blogo{height:26px; width:auto; display:block; flex:none}
+.btxt{display:flex; flex-direction:column; line-height:1.35}
+.btxt b{font-size:13px; font-weight:700; letter-spacing:-.1px}
+.btxt span{font-size:10.5px; color:var(--ink-3); font-weight:400}
+.hnav{display:flex; align-items:center; gap:2px; margin-inline-start:auto; flex-wrap:wrap}
+.hnav a{
+  font-size:12.5px; color:var(--ink-2); text-decoration:none; padding:7px 11px;
+  border-radius:8px; transition:.18s; white-space:nowrap; font-weight:500;
+}
+.hnav a:hover{background:rgba(17,28,43,.055); color:var(--ink)}
+.hnav a.on{background:var(--navy); color:#fff}
+.langswitch{
+  display:inline-flex; background:rgba(17,28,43,.06); border-radius:9px; padding:2px;
+  gap:2px; flex:none; margin-inline-start:10px;
+}
+.langswitch button{
+  border:0; background:none; font-family:inherit; font-size:11px; font-weight:600;
+  color:var(--ink-3); padding:5px 11px; border-radius:7px; cursor:pointer; transition:.15s;
+}
+.langswitch button[aria-pressed="true"]{background:var(--panel); color:var(--ink); box-shadow:var(--shadow-sm)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 26px}
+.prose{max-width:var(--prose); margin:0 auto}
+main{padding:0 0 110px}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 44px; position:relative; text-align:start}
+.hero::after{
+  content:""; position:absolute; inset-inline:26px; bottom:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--rule) 18%,var(--rule) 82%,transparent);
+}
+.kicker{
+  font-size:11.5px; color:var(--accent-ink); font-weight:600; letter-spacing:.4px;
+  margin-bottom:16px; display:inline-flex; align-items:center; gap:9px;
+}
+.kicker::before{content:""; width:22px; height:1.5px; background:var(--accent); border-radius:1px}
+h1.hero-t{
+  font-size:40px; line-height:1.32; margin:0 0 20px; font-weight:700; letter-spacing:-.9px;
+  max-width:900px;
+}
+.hero-heading{display:flex; align-items:center; gap:clamp(20px,4vw,55px); justify-content:space-between}
+.hero-heading .hero-t{flex:1}
+.case-logo{display:block; width:clamp(210px,39.9vw,483px); max-width:60%; height:auto; flex:none}
+.lede{font-size:16.5px; color:var(--ink-2); line-height:1.95; margin:0 0 30px; max-width:760px}
+.meta{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px}
+.metaitem{
+  display:flex; align-items:center; gap:10px; background:var(--panel);
+  border:1px solid var(--line); border-radius:11px; padding:11px 15px; box-shadow:var(--shadow-sm);
+}
+.metaitem .ico{width:18px;height:18px;color:var(--navy);flex:none}
+.metaitem div{display:flex; flex-direction:column; line-height:1.45}
+.metaitem span{font-size:10.5px; color:var(--ink-3)}
+.metaitem b{font-size:12.5px; font-weight:600; color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.cta{
+  display:inline-flex; align-items:center; gap:9px; background:var(--navy); color:#fff;
+  text-decoration:none; font-size:13.5px; font-weight:500; padding:12px 20px;
+  border-radius:10px; transition:.18s; box-shadow:var(--shadow-sm);
+}
+.cta:hover{background:#0B1420; transform:translateY(-1px); box-shadow:var(--shadow-md)}
+.cta.ghost{background:var(--panel); color:var(--ink); border:1px solid var(--line)}
+.cta.ghost:hover{background:var(--warm); border-color:var(--rule)}
+.cta svg{opacity:.75; flex:none}
+html[data-lang="en"] .cta svg.fwd{transform:scaleX(-1)}
+
+/* ---------- section headings ---------- */
+.sec{padding:52px 0 0}
+.sec-h{display:flex; align-items:baseline; gap:12px; margin-bottom:8px}
+.sec-h h2{font-size:23px; margin:0; font-weight:700; letter-spacing:-.4px}
+.sec-h .n{
+  font-size:11px; font-weight:700; color:var(--accent); background:var(--accent-soft);
+  border:1px solid var(--accent-line); border-radius:6px; padding:2px 7px; flex:none;
+}
+.sec-sub{font-size:13.5px; color:var(--ink-3); margin:0 0 26px}
+.divider{
+  height:1px; margin:52px 0 0;
+  background:linear-gradient(90deg,transparent,var(--rule) 15%,var(--rule) 85%,transparent);
+}
+
+/* ---------- finding cards ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(268px,1fr)); gap:14px}
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  padding:20px 22px; box-shadow:var(--shadow-sm); transition:.2s;
+  display:flex; flex-direction:column; gap:9px;
+}
+.card:hover{border-color:var(--rule); box-shadow:var(--shadow-md); transform:translateY(-2px)}
+.card .tag{
+  font-size:10px; font-weight:600; color:var(--ink-3); letter-spacing:.5px;
+  text-transform:uppercase;
+}
+.card .big{font-size:31px; font-weight:700; line-height:1.15; letter-spacing:-1.2px; color:var(--navy)}
+.card .big em{font-style:normal; font-size:16px; font-weight:500; color:var(--ink-3); letter-spacing:0}
+.card p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.85}
+.card a{font-size:12px; color:var(--accent-ink); text-decoration:none; font-weight:500; margin-top:2px}
+.card a:hover{text-decoration:underline}
+
+/* ---------- chapters ---------- */
+.chapter{padding:46px 0 0; scroll-margin-top:92px}
+.chapter-head{display:flex; gap:14px; align-items:flex-start; margin-bottom:8px}
+.chapter-num{
+  flex:none; width:34px; height:34px; border-radius:10px; display:flex;
+  align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  background:var(--accent-soft); color:var(--accent-ink); border:1px solid var(--accent-line);
+}
+.chapter-part{font-size:11px; color:var(--ink-3); margin-bottom:3px; font-weight:500}
+.chapter-head h1{font-size:25px; margin:0; font-weight:700; letter-spacing:-.5px; line-height:1.4}
+.chapter-body{max-width:var(--prose)}
+.chapter-body h2{
+  font-size:18.5px; margin:38px 0 12px; font-weight:700; letter-spacing:-.3px;
+  padding-bottom:9px; border-bottom:1px solid var(--line-2); scroll-margin-top:92px;
+}
+.chapter-body h3{font-size:15.5px; margin:26px 0 9px; font-weight:600}
+.chapter-body h4{font-size:14px; margin:20px 0 7px; font-weight:600; color:var(--ink-2)}
+.chapter-body p{margin:0 0 15px; line-height:1.95}
+.chapter-body ul,.chapter-body ol{margin:0 0 16px; padding-inline-start:22px}
+.chapter-body li{margin-bottom:7px; line-height:1.9}
+.chapter-body strong{font-weight:600; color:var(--ink)}
+.chapter-body a{color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--accent-line)}
+.chapter-body a:hover{border-bottom-color:var(--accent)}
+.chapter-body hr{border:0; height:1px; background:var(--line); margin:30px 0}
+
+/* ---------- tables ---------- */
+.chapter-body table,.datatable{
+  width:100%; border-collapse:collapse; margin:0 0 22px; font-size:13px;
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+}
+.chapter-body th,.datatable th{
+  background:var(--quote); font-weight:600; text-align:start; padding:10px 13px;
+  border-bottom:1px solid var(--line); font-size:12px; color:var(--ink-2);
+}
+.chapter-body td,.datatable td{
+  padding:10px 13px; border-bottom:1px solid var(--line-2); vertical-align:top; line-height:1.75;
+}
+.chapter-body tr:last-child td,.datatable tr:last-child td{border-bottom:0}
+.chapter-body tbody tr:hover,.datatable tbody tr:hover{background:rgba(23,35,51,.018)}
+
+/* ---------- code & quotes ---------- */
+code{
+  background:var(--code); padding:2px 6px; border-radius:5px; font-size:12.5px;
+  font-family:ui-monospace,Consolas,monospace; direction:ltr; display:inline-block;
+}
+pre{
+  background:var(--code); padding:16px 18px; border-radius:10px; overflow-x:auto;
+  direction:ltr; text-align:left; font-size:12.5px; line-height:1.7; margin:0 0 22px;
+  border:1px solid var(--line);
+}
+pre code{background:none; padding:0; display:block}
+blockquote{
+  margin:0 0 22px; padding:15px 19px; background:var(--quote); border-radius:0 10px 10px 0;
+  border-inline-start:3px solid var(--accent-line); color:var(--ink-2); font-size:14px;
+}
+html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
+
+/* ---------- charts ---------- */
+.chart-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  padding:22px 24px; margin:26px 0; box-shadow:var(--shadow-sm);
+}
+.chart-title{font-size:14px; font-weight:600; margin-bottom:5px}
+.chart-note{font-size:12px; color:var(--ink-3); margin:0 0 16px; line-height:1.7}
+.chart svg{display:block; width:100%; height:auto; overflow:visible}
+.chart .axis text{font-size:11px; fill:var(--ink-3); font-family:'Vazirmatn',sans-serif}
+.chart .lbl{font-size:12px; fill:var(--ink); font-family:'Vazirmatn',sans-serif}
+.chart .val{font-size:11.5px; fill:var(--ink-2); font-family:'Vazirmatn',sans-serif}
+.chart .grid line{stroke:var(--line-2); stroke-width:1}
+
+/* ---------- author card (navy) ---------- */
+.author{
+  background:var(--navy); border-radius:16px; padding:26px 28px; color:#fff;
+  display:flex; gap:18px; align-items:flex-start; margin:34px 0 0;
+  box-shadow:var(--shadow-lg);
+}
+.avatar{
+  flex:none; width:52px; height:52px; border-radius:13px; display:flex;
+  align-items:center; justify-content:center; font-size:20px; font-weight:700;
+  background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.18); color:#fff;
+}
+.author .who{font-size:16px; font-weight:700; margin-bottom:2px; letter-spacing:-.2px}
+.author .role{font-size:12px; color:rgba(255,255,255,.62); margin-bottom:11px}
+.author p{font-size:13px; color:rgba(255,255,255,.82); line-height:1.85; margin:0 0 15px; max-width:640px}
+.author .links{display:flex; gap:9px; flex-wrap:wrap}
+.author .links a{
+  display:inline-flex; align-items:center; gap:7px; font-size:12px; color:#fff;
+  text-decoration:none; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.16);
+  padding:7px 13px; border-radius:8px; transition:.18s;
+}
+.author .links a:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- footer ---------- */
+.foot{
+  border-top:1px solid var(--line); margin-top:70px; padding:30px 0 40px;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  font-size:12px; color:var(--ink-3);
+}
+.foot .blogo{height:20px; opacity:.55}
+.foot a{color:var(--ink-2); text-decoration:none}
+.foot a:hover{color:var(--ink); text-decoration:underline}
+.foot .sp{flex:1}
+
+/* ---------- TOC ---------- */
+.toc{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  padding:20px 24px; margin:0 0 12px; box-shadow:var(--shadow-sm);
+}
+.toc-title{font-size:11px; font-weight:600; color:var(--ink-3); letter-spacing:.5px;
+  text-transform:uppercase; margin-bottom:12px}
+.toc ol{margin:0; padding:0; list-style:none; counter-reset:toc}
+.toc li{counter-increment:toc; margin-bottom:2px}
+.toc li a{
+  display:flex; gap:10px; align-items:baseline; font-size:13px; color:var(--ink-2);
+  text-decoration:none; padding:5px 0; border-radius:6px; transition:.15s;
+}
+.toc li a:hover{color:var(--ink)}
+.toc li a::before{
+  content:counter(toc); font-size:10.5px; color:var(--ink-3); min-width:16px;
+  font-variant-numeric:tabular-nums;
+}
+.toc .part{
+  font-size:10.5px; font-weight:600; color:var(--accent-ink); margin:14px 0 5px;
+  letter-spacing:.4px;
+}
+.document-intro{max-width:none; padding-inline:4%;}
+.document-layout{display:grid; grid-template-columns:minmax(210px,250px) minmax(0,1fr); gap:clamp(24px,4vw,64px); padding:24px 4% 0; align-items:start}
+.document-layout .toc{position:sticky; top:90px; max-height:calc(100vh - 110px); overflow:auto}
+.document-content{min-width:0; max-width:1100px; width:100%; margin-inline:auto}
+.document-content .chapter:first-child{padding-top:0}
+.profile-photo{width:132px; height:132px; object-fit:cover; border-radius:24px; float:inline-end; margin:0 0 20px 28px; border:1px solid var(--line)}
+
+/* ---------- misc ---------- */
+.pill{
+  display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:500;
+  background:var(--quote); border:1px solid var(--line); border-radius:20px; padding:4px 11px;
+  color:var(--ink-2);
+}
+.note-box{
+  background:var(--quote); border:1px solid var(--line); border-radius:11px;
+  padding:15px 18px; font-size:13px; color:var(--ink-2); line-height:1.85; margin:0 0 22px;
+}
+.progressbar{position:fixed; top:0; inset-inline-start:0; height:2px; background:var(--accent); width:0; z-index:200}
+
+@media(max-width:900px){
+  .hdr-in{padding:10px 16px; gap:12px; flex-wrap:wrap}
+  .hnav{order:3; width:100%; margin-inline-start:0; overflow-x:auto; padding-bottom:2px}
+  .hnav a{font-size:12px; padding:6px 9px}
+  .wrap{padding:0 16px}
+  h1.hero-t{font-size:28px; letter-spacing:-.5px}
+  .hero-heading{flex-wrap:wrap; gap:14px}
+  .hero-heading .hero-t{flex-basis:100%}
+  .case-logo{width:min(315px,100%); max-width:100%}
+  .hero{padding:40px 0 30px}
+  .author{flex-direction:column; padding:22px}
+  .chart-card{padding:16px}
+  .chapter-head h1{font-size:21px}
+  .document-intro{padding-inline:4%}
+  .document-layout{display:block; padding-inline:4%}
+  .document-layout .toc{position:static; max-height:none; margin-bottom:30px}
+  .profile-photo{width:96px; height:96px}
+}
+@media print{
+  .hdr,.progressbar,.rfab{display:none!important}
+  body{background:#fff}
+  .chapter{page-break-before:auto}
+}
+"""
+
+# ---------------------------------------------------------------- header
+NAV = [
+    ("index.html",     "خلاصه",      "Overview"),
+    ("document.html",  "سند کامل",   "Document"),
+    ("research.html",  "پژوهش",      "Research"),
+    ("prototype.html", "پروتوتایپ",   "Prototype"),
+    ("profile.html",   "درباره من",  "Profile"),
+    ("resources.html", "منابع",      "Resources"),
+]
+
+def header(active):
+    links = "".join(
+        '<a href="%s"%s><span class="fa">%s</span><span class="en">%s</span></a>'
+        % (h, ' class="on"' if h == active else "", fa, en)
+        for h, fa, en in NAV)
+    return """
+<div class="progressbar" id="bar"></div>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="index.html">
+      <img class="blogo" src="assets/bozhan-logo.svg" alt="Bozhan School">
+      <span class="btxt">
+        <b><span class="fa">پروژه پایانی مدیریت محصول</span><span class="en">Product Management Final Project</span></b>
+        <span><span class="fa">مدرسه بوژان · بهار ۱۴۰۵</span><span class="en">Bozhan School · Spring 2026</span></span>
+      </span>
+    </a>
+    <nav class="hnav">%s</nav>
+    <div class="langswitch" role="group" aria-label="Language">
+      <button type="button" data-setlang="fa" aria-pressed="true">FA</button>
+      <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+""" % links
+
+FOOTER = """
+<footer class="wrap"><div class="foot">
+  <img class="blogo" src="assets/bozhan-logo.svg" alt="Bozhan School">
+  <span><span class="fa">پروژه پایانی مدیریت محصول · مدرسه بوژان · بهار ۱۴۰۵</span>
+        <span class="en">Product Management Final Project · Bozhan School · Spring 2026</span></span>
+  <span class="sp"></span>
+  <a href="%s" target="_blank" rel="noopener">LinkedIn</a>
+</div></footer>
+""" % LINKEDIN
+
+JS = """
+const bar=document.getElementById('bar');
+if(bar){
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+    bar.style.width=p+'%';
+  },{passive:true});
+}
+const root=document.documentElement;
+function setLang(lang){
+  root.dataset.lang=lang; root.lang=lang;
+  root.dir = lang==='en' ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-setlang]').forEach(x=>
+    x.setAttribute('aria-pressed', String(x.dataset.setlang===lang)));
+  try{ localStorage.setItem('bozhan-lang', lang); }catch(e){}
+  document.dispatchEvent(new Event('site-language-change'));
+}
+document.querySelectorAll('[data-setlang]').forEach(b=>{
+  b.addEventListener('click',()=>setLang(b.dataset.setlang));
+});
+try{
+  const saved=localStorage.getItem('bozhan-lang');
+  if(saved==='en') setLang('en');
+}catch(e){}
+
+/* reveal on scroll */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('animate__animated','animate__fadeInUp'); io.unobserve(e.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+}
+"""
+
+def page(title, active, content, extra_head="", scripts=""):
+    return """<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s</title>
+<meta name="description" content="پروژه پایانی مدیریت محصول — طراحی سرویس پیشنهاد شخصی‌سازی‌شده بیمه در بیمه‌بازار">
+<link rel="icon" href="assets/bozhan-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/animate.min.css">
+<style>%s
+%s
+</style>
+%s
+</head>
+<body>
+%s
+<main>%s</main>
+%s
+<script>%s</script>
+<script>%s</script>
+<script>%s</script>
+</body>
+</html>""" % (title, fonts_css, CSS, extra_head, header(active), content, FOOTER, d3_src, JS, scripts)
+
+# ---------------------------------------------------------------- charts
+CHARTS_JS = """
+function renderCharts(){
+if(typeof d3!=='undefined'){
+  const fa=document.documentElement.dataset.lang!=='en';
+  const FA=n=>fa?String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(n);
+  document.querySelectorAll('.chart').forEach(el=>el.replaceChildren());
+  const ACC='#C4775D', NAVY='#172333', INK2='#43536B', LINE='#E4E9EF';
+
+  /* --- themes --- */
+  const themes=document.getElementById('chart-themes');
+  if(themes){
+    const data=[['قیمت',174],['خسارت',108],['پشتیبانی',56],['اعتماد',51],['مدرک',49],
+                ['سرعت',48],['اقساط',30],['نماینده',18],['تمدید',8],['سختی',6]];
+    const labels=['Price','Claims','Support','Trust','Documents','Speed','Installments','Agent','Renewal','Difficulty'];
+    const W=Math.max(themes.clientWidth||680,450), BH=26, M={t:4,r:52,b:4,l:110};
+    const H=data.length*BH+M.t+M.b;
+    const x=d3.scaleLinear().domain([0,180]).range([0,W-M.l-M.r]);
+    const svg=d3.select(themes).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('height',H);
+    const g=svg.append('g').attr('transform','translate('+M.l+','+M.t+')');
+    data.forEach((d,i)=>{
+      const y=i*BH;
+      g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+17).attr('text-anchor','end').text(fa?d[0]:labels[i]);
+      g.append('rect').attr('x',0).attr('y',y+5).attr('width',x(d[1])).attr('height',16)
+        .attr('rx',4).attr('fill', i===0?ACC:'#CBD5E1');
+      g.append('text').attr('class','val').attr('x',x(d[1])+8).attr('y',y+17)
+        .attr('text-anchor','start').text(FA(d[1]));
+    });
+  }
+
+  /* --- price dumbbell --- */
+  const price=document.getElementById('chart-price');
+  if(price){
+    const data=[
+      {n:'سامان',list:12209383,plat:10660000},
+      {n:'رازی/سینا/معلم/دی',list:12209383,plat:10670989},
+      {n:'پردیس',list:12209383,plat:11353493},
+      {n:'دانا/البرز/ما',list:12209383,plat:11965184},
+      {n:'آسیا/پارسیان/کوثر',list:12209383,plat:12209383},
+      {n:'ایران',list:12522444,plat:11895069}
+    ];
+    const labels=['Saman','Razi / Sina / Moallem / Dey','Pardis','Dana / Alborz / Ma','Asia / Parsian / Kosar','Iran'];
+    const W=Math.max(price.clientWidth||680,560), BH=38, M={t:8,r:50,b:26,l:190};
+    const H=data.length*BH+M.t+M.b;
+    const x=d3.scaleLinear().domain([10400000,12600000]).range([0,W-M.l-M.r]);
+    const svg=d3.select(price).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('height',H);
+    const g=svg.append('g').attr('transform','translate('+M.l+','+M.t+')');
+    data.forEach((d,i)=>{
+      const y=i*BH+18;
+      g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+4).attr('text-anchor','end').text(fa?d.n:labels[i]);
+      g.append('line').attr('x1',x(d.list)).attr('x2',x(d.plat)).attr('y1',y).attr('y2',y)
+        .attr('stroke',LINE).attr('stroke-width',2);
+      g.append('circle').attr('cx',x(d.list)).attr('cy',y).attr('r',4).attr('fill',INK2);
+      g.append('circle').attr('cx',x(d.plat)).attr('cy',y).attr('r',5.5).attr('fill',ACC);
+      const pct=(1-d.plat/d.list)*100;
+      if(pct>0.4){
+        g.append('text').attr('class','val').attr('x',(x(d.list)+x(d.plat))/2).attr('y',y-9)
+          .attr('text-anchor','middle').text(fa?FA(pct.toFixed(1))+'٪ تخفیف':pct.toFixed(1)+'% off');
+      } else {
+        g.append('text').attr('class','val').attr('x',x(d.list)+10).attr('y',y+4)
+          .attr('text-anchor','start').text(fa?'بدون تخفیف':'No discount');
+      }
+    });
+  }
+
+  /* --- CR ranking --- */
+  const cr=document.getElementById('chart-cr');
+  if(cr){
+    const data=[['البرز',0.813],['ایران',0.790],['سینا',0.695],['رازی',0.680],
+                ['تعاون',0.677],['پارسیان',0.655],['تجارت نو',0.435]];
+    const labels=['Alborz','Iran','Sina','Razi','Taavon','Parsian','Tejarat No'];
+    const W=Math.max(cr.clientWidth||680,450), BH=30, M={t:6,r:56,b:6,l:110};
+    const H=data.length*BH+M.t+M.b;
+    const x=d3.scaleLinear().domain([0,1]).range([0,W-M.l-M.r]);
+    const svg=d3.select(cr).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('height',H);
+    const g=svg.append('g').attr('transform','translate('+M.l+','+M.t+')');
+    data.forEach((d,i)=>{
+      const y=i*BH;
+      g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+19).attr('text-anchor','end').text(fa?d[0]:labels[i]);
+      g.append('rect').attr('x',0).attr('y',y+6).attr('width',x(d[1])).attr('height',17)
+        .attr('rx',4).attr('fill', i===0?ACC:'#CBD5E1');
+      g.append('text').attr('class','val').attr('x',x(d[1])+8).attr('y',y+19)
+        .attr('text-anchor','start').text(FA(d[1].toFixed(2)));
+    });
+  }
+}
+}
+renderCharts();
+document.addEventListener('site-language-change',renderCharts);
+"""
+
+# ---------------------------------------------------------------- index
+FINDINGS = [
+    ("۲۴.۴٪", "قیمت", "۱۷۴ نظر از ۷۱۴ نظر به قیمت اشاره می‌کنند. پرتکرارترین چیزی که کاربر در لحظه خرید می‌گوید.",
+     "Price", "174 of 714 reviews mention price. The most common thing buyers say at the moment of purchase.", "document.html#ch5"),
+    ("۱۲ از ۱۲", "خسارت", "هر دوازده نظر منفی درباره پرداخت خسارت است. یکی هم درباره رابط کاربری نیست.",
+     "Claims", "All twelve negative reviews are about claim payment. Not one is about the interface.", "document.html#ch5"),
+    ("۱۴.۵٪", "قیمت", "فاصله گران‌ترین و ارزان‌ترین پیشنهاد در جدول منتشرشده. سازوکار تجاری این تخفیف‌ها باید بررسی شود.",
+     "Price", "The gap between the dearest and cheapest offer in the published table. The commercial basis of those discounts needs checking.", "document.html#ch6"),
+    ("۶.۹٪", "مدرک", "۴۹ نظر به مدرک و اصالت بیمه‌نامه اشاره می‌کنند. مشکلی که بعد از خرید سر و کله‌اش پیدا می‌شود.",
+     "Documents", "49 reviews mention documents and policy authenticity. The problem shows up after purchase.", "document.html#ch5"),
+]
+
+def build_index():
+    cards = "".join("""
+    <article class="card" data-reveal>
+      <div class="tag"><span class="fa">%s</span><span class="en">%s</span></div>
+      <div class="big"><span class="fa">%s</span><span class="en">%s</span></div>
+      <p><span class="fa">%s</span><span class="en">%s</span></p>
+      <a href="%s"><span class="fa">دیدن شاهد</span><span class="en">See the evidence</span> ←</a>
+    </article>""" % (tag_fa, tag_en, big, big.translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹٪','0123456789%')), p_fa, p_en, href)
+        for big, tag_fa, p_fa, tag_en, p_en, href in FINDINGS)
+
+    content = """
+<section class="hero wrap">
+  <div class="kicker"><span class="fa">مدرسه بوژان · بهار ۱۴۰۵</span><span class="en">Bozhan School · Spring 2026</span></div>
+  <div class="hero-heading">
+  <h1 class="hero-t">
+    <span class="fa">طراحی سرویس پیشنهاد شخصی‌سازی‌شده بیمه<br>در بیمه‌بازار</span>
+    <span class="en">Designing a Personalised Insurance<br>Recommender for BimehBazaar</span>
+  </h1>
+  <img class="case-logo" src="assets/لوگو-فارسی-جدید-بیمه-بازار-2048.png" alt="Bimeh Bazar">
+  </div>
+  <p class="lede">
+    <span class="fa">از ۷۱۴ نظر کاربران بیمه‌بازار، ۱۷۴ نظر به قیمت اشاره می‌کند. کسی که فرانشیز و سقف تعهد را نمی‌شناسد، تنها چیزی که می‌تواند بسنجد همین است.
+    این پروژه دستیاری پیشنهاد می‌دهد که اول می‌پرسد چه چیزی برایت مهم‌تر است، بعد پیشنهاد می‌دهد، و دلیلش را می‌نویسد.</span>
+    <span class="en">Of 714 BimehBazaar reviews, 174 mention price. For a buyer who does not know what a deductible or a liability cap is, price is the one thing they can actually compare.
+    This project proposes an assistant that asks what matters to you first, then recommends, and writes down why.</span>
+  </p>
+  <div class="meta">
+    <div class="metaitem">__ICO_FILE__
+      <div><span class="fa">موردکاوی</span><span class="en">Case study</span>
+      <b><span class="fa">بیمه‌بازار</span><span class="en">BimehBazaar</span></b></div></div>
+    <div class="metaitem">__ICO_CAR__
+      <div><span class="fa">دامنه MVP</span><span class="en">MVP scope</span>
+      <b><span class="fa">بیمه شخص ثالث</span><span class="en">Third-party motor</span></b></div></div>
+    <div class="metaitem">__ICO_SCALE__
+      <div><span class="fa">روش</span><span class="en">Method</span>
+      <b><span class="fa">قاعده‌محور و قابل‌توضیح</span><span class="en">Rule-based, explainable</span></b></div></div>
+    <div class="metaitem">__ICO_CAL__
+      <div><span class="fa">وضعیت</span><span class="en">Status</span>
+      <b><span class="fa">پیش‌نویس کاری</span><span class="en">Working draft</span></b></div></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="cta" href="prototype.html">
+      <span class="fa">دیدن پروتوتایپ قابل کلیک</span><span class="en">Open the clickable prototype</span>
+      <svg class="fwd" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg>
+    </a>
+    <a class="cta ghost" href="document.html">
+      <span class="fa">خواندن سند کامل</span><span class="en">Read the full document</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۱</span><h2><span class="fa">چهار یافته‌ای که مسئله را می‌سازند</span><span class="en">Four findings that define the problem</span></h2></div>
+  <p class="sec-sub"><span class="fa">هر عدد به شاهد خودش وصل است؛ روی هر کارت بزنید تا به سند بروید.</span>
+  <span class="en">Every number links to its evidence. Tap a card to jump into the document.</span></p>
+  <div class="cards">%s</div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۲</span><h2><span class="fa">داده‌ها در یک نگاه</span><span class="en">The data at a glance</span></h2></div>
+  <p class="sec-sub"><span class="fa">سه نمودار، همه بر پایه داده واقعی پروژه.</span>
+  <span class="en">Three charts, all bound to real project data.</span></p>
+  <div class="chart-card" data-reveal>
+    <div class="chart-title"><span class="fa">محورهای تصمیم در ۷۱۴ نظر کاربران</span><span class="en">Decision axes across 714 reviews</span></div>
+    <p class="chart-note"><span class="fa">تعداد نظراتی که هر محور را ذکر کرده‌اند.</span><span class="en">Reviews mentioning each axis.</span></p>
+    <div id="chart-themes" class="chart"></div>
+  </div>
+  <div class="chart-card" data-reveal>
+    <div class="chart-title"><span class="fa">قیمت فهرست در برابر قیمت بیمه‌بازار</span><span class="en">List price vs BimehBazaar price</span></div>
+    <p class="chart-note"><span class="fa">قیمت فهرست در ۵ گروه از ۶ گروه یکسان است؛ اختلاف از تخفیف پلتفرم می‌آید.</span>
+    <span class="en">List price is identical in 5 of 6 groups; the gap is platform discount.</span></p>
+    <div id="chart-price" class="chart"></div>
+  </div>
+  <div class="chart-card" data-reveal>
+    <div class="chart-title"><span class="fa">امتیاز کیفیت خسارت (CR) هفت شرکت</span><span class="en">Claim-reliability score (CR), seven insurers</span></div>
+    <p class="chart-note"><span class="fa">محاسبه‌شده از توانگری، رضایت، زمان پاسخ و رسیدگی به شکایات.</span>
+    <span class="en">Computed from solvency, satisfaction, response time and complaint resolution.</span></p>
+    <div id="chart-cr" class="chart"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۳</span><h2><span class="fa">از کجا شروع کنیم</span><span class="en">Where to start</span></h2></div>
+  <p class="sec-sub"><span class="fa">سه مسیر، بسته به اینکه چقدر وقت دارید.</span><span class="en">Three paths, depending on how much time you have.</span></p>
+  <div class="cards">
+    <article class="card" data-reveal>
+      <div class="tag"><span class="fa">۲ دقیقه</span><span class="en">2 minutes</span></div>
+      <div class="big" style="font-size:18px"><span class="fa">پروتوتایپ را امتحان کنید</span><span class="en">Try the prototype</span></div>
+      <p><span class="fa">هشت سؤال، سه پیشنهاد، و دلیل هر پیشنهاد. منطق واقعی سند ۰۷ب.</span>
+      <span class="en">Eight questions, three offers, a reason for each. Real logic from spec 07b.</span></p>
+      <a href="prototype.html"><span class="fa">باز کردن</span><span class="en">Open</span> ←</a>
+    </article>
+    <article class="card" data-reveal>
+      <div class="tag"><span class="fa">۱۵ دقیقه</span><span class="en">15 minutes</span></div>
+      <div class="big" style="font-size:18px"><span class="fa">سند کامل را بخوانید</span><span class="en">Read the document</span></div>
+      <p><span class="fa">دوازده فصل، از صورت مسئله تا طرح تست، با همه جدول‌ها و شواهد.</span>
+      <span class="en">Twelve chapters, from problem statement to test plan, with every table and source.</span></p>
+      <a href="document.html"><span class="fa">خواندن</span><span class="en">Read</span> ←</a>
+    </article>
+    <article class="card" data-reveal>
+      <div class="tag"><span class="fa">۳۰ دقیقه</span><span class="en">30 minutes</span></div>
+      <div class="big" style="font-size:18px"><span class="fa">روش را بررسی کنید</span><span class="en">Audit the method</span></div>
+      <p><span class="fa">پیکره ۷۱۴ نظر، دیتاست‌ها، محدودیت‌ها و منبع هر عدد.</span>
+      <span class="en">The 714-review corpus, datasets, limitations, and the source of every number.</span></p>
+      <a href="research.html"><span class="fa">بررسی</span><span class="en">Audit</span> ←</a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="author" data-reveal>
+    <div class="avatar"><span class="fa">م</span><span class="en">M</span></div>
+    <div>
+      <div class="who"><span class="fa">%s</span><span class="en">%s</span></div>
+      <div class="role"><span class="fa">طراح محصول، تهران</span><span class="en">Product Designer, Tehran</span></div>
+      <p><span class="fa">به‌صورت قراردادی در تیم‌های کوچک سه تا پنج نفره کار می‌کنم. از ۱۳۹۷ در وردپرس و سئو بوده‌ام و بیش از ۵۰ سایت تحویل داده‌ام. این پروژه تمرین گذار از طراحی رابط به تصمیم درباره این‌که چه چیزی ساخته شود و چرا است.</span>
+      <span class="en">I work on contract in small teams of three to five. I have been in WordPress and SEO since 2018 and delivered over 50 sites. This project is practice for the shift from designing interfaces to deciding what gets built and why.</span></p>
+      <div class="links">
+        <a href="%s" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21h-4V9z"/></svg>
+          <span class="fa">لینکدین</span><span class="en">LinkedIn</span></a>
+        <a href="profile.html"><span class="fa">پروفایل کامل</span><span class="en">Full profile</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+""" % (cards, NAME_FA, NAME_EN, LINKEDIN)
+
+    content = content.replace("__ICO_FILE__", ICONS["file"]).replace("__ICO_CAR__", ICONS["car"]) \
+                     .replace("__ICO_SCALE__", ICONS["scale"]).replace("__ICO_CAL__", ICONS["cal"])
+    return page("سرویس پیشنهاد شخصی‌سازی‌شده بیمه — پروژه پایانی مدیریت محصول",
+                "index.html", content, scripts=CHARTS_JS)
+
+ICONS = {
+  "file": '<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 17.5h8a1.5 1.5 0 0 0 1.5-1.5V6.5z"/><path d="M11.5 2.5v4h4"/></svg>',
+  "car":  '<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 5 7a2 2 0 0 1 1.9-1.3h6.2A2 2 0 0 1 15 7l1.5 4.5"/><path d="M2.5 11.5h15v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1h-9v1a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z"/></svg>',
+  "scale":'<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13"/><path d="M5 16h10"/><path d="m4 7 2.5 4h-5z"/><path d="m16 7 2.5 4h-5z"/><path d="M4 7h12"/></svg>',
+  "cal":  '<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="13" rx="2"/><path d="M3 8.5h14"/><path d="M7 2.5v3"/><path d="M13 2.5v3"/></svg>',
+}
+
+# ---------------------------------------------------------------- document
+def build_document():
+    body = []
+    for s in sections:
+        body.append(
+            '<section class="chapter" id="%s">'
+            '<div class="chapter-head"><span class="chapter-num">%s</span>'
+            '<div><div class="chapter-part"><span class="fa">%s</span><span class="en">%s</span></div>'
+            '<h1><span class="fa">%s</span><span class="en">%s</span></h1></div></div>'
+            '<div class="chapter-body fa">%s</div>%s</section>'
+            % (s["id"], s["num"], s["part_fa"], s["part_en"],
+               s["title_fa"], s["title_en"], s["html"], s["en_body"]))
+
+    toc, last = [], None
+    for s in sections:
+        if s["part_fa"] != last:
+            toc.append('<div class="part"><span class="fa">%s</span><span class="en">%s</span></div>'
+                       % (s["part_fa"], s["part_en"]))
+            last = s["part_fa"]
+        toc.append('<li><a href="#%s"><span class="fa">%s</span><span class="en">%s</span></a></li>'
+                   % (s["id"], s["title_fa"], s["title_en"]))
+
+    content = """
+<section class="document-intro sec" style="padding-top:44px">
+  <div class="kicker"><span class="fa">سند کامل</span><span class="en">The complete document</span></div>
+  <h1 class="hero-t" style="font-size:32px">
+    <span class="fa">همه پرسش‌ها، به ترتیب</span>
+    <span class="en">Every question, in order</span>
+  </h1>
+  <p class="lede"><span class="fa">دوازده فصل در چهار بخش. برای خواندن سریع‌تر، از فهرست زیر شروع کنید یا به
+  <a href="index.html">خلاصه</a> برگردید.</span>
+  <span class="en">Twelve chapters across four parts. For a faster read, start from the contents
+  or go back to the <a href="index.html">overview</a>.</span></p>
+</section>
+<div class="document-layout">
+  <nav class="toc" aria-label="Contents"><div class="toc-title"><span class="fa">فهرست</span><span class="en">Contents</span></div><ol>%s</ol></nav>
+  <div class="document-content">%s</div>
+</div>
+""" % ("".join(toc), "".join(body))
+    return page("سند کامل — پروژه پایانی مدیریت محصول", "document.html", content)
+
+# ---------------------------------------------------------------- research
+def build_research():
+    themes = [("قیمت","Price",174,"۲۴.۴٪"),("خسارت","Claim",108,"۱۵.۱٪"),
+              ("پشتیبانی","Support",56,"۷.۸٪"),("اعتماد","Trust",51,"۷.۱٪"),
+              ("مدرک و اصالت","Documents",49,"۶.۹٪"),("سرعت و آنلاین","Speed",48,"۶.۷٪"),
+              ("اقساط","Installments",30,"۴.۲٪"),("نماینده","Agent",18,"۲.۵٪"),
+              ("تمدید","Renewal",8,"۱.۱٪"),("سختی خرید","Difficulty",6,"۰.۸٪")]
+    theme_rows = "".join(
+        '<tr><td><span class="fa">%s</span><span class="en">%s</span></td><td>%s</td><td>%s</td></tr>'
+        % (fa, en, n, pct) for fa, en, n, pct in themes)
+
+    insurers = [("تجارت نو","Tejarat-No",219),("ایران","Iran",158),("تعاون","Taavon",127),
+                ("رازی","Razi",66),("پارسیان","Parsian",51),("البرز","Alborz",30),
+                ("سینا","Sina",23),("آسیا","Asia",21),("دانا","Dana",19)]
+    ins_rows = "".join(
+        '<tr><td><span class="fa">%s</span><span class="en">%s</span></td><td>%s</td></tr>'
+        % (fa, en, n) for fa, en, n in insurers)
+
+    content = """
+<section class="wrap sec" style="padding-top:44px">
+  <div class="kicker"><span class="fa">پژوهش و داده</span><span class="en">Research & data</span></div>
+  <h1 class="hero-t" style="font-size:32px">
+    <span class="fa">روش، داده، و محدودیت‌ها</span>
+    <span class="en">Method, data, and limitations</span>
+  </h1>
+  <p class="lede"><span class="fa">این صفحه برای کسی است که می‌خواهد اعداد را بررسی کند، نه فقط بخواند.
+  هر جدول به منبعش وصل است و هر محدودیت نوشته شده.</span>
+  <span class="en">This page is for someone who wants to check the numbers, not just read them.
+  Every table links to its source, and every limitation is stated.</span></p>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><h2><span class="fa">نمونه‌های واقعی صفحه مقایسه</span><span class="en">Observed comparison pages</span></h2></div>
+  <p class="sec-sub"><span class="fa">تصاویر ثبت‌شده در آذر، با اطلاعات آزمایشی. تصویر ثالث نمونه‌ای از صفحه نتایج در دامنه پروژه است؛ دو مسیر دیگر برای مقایسه ارائه شده‌اند.</span><span class="en">Screenshots captured in December using test inputs. The third-party page is within this project's scope; the other two provide comparison points.</span></p>
+  <div class="cards">
+    <article class="card"><h3><span class="fa">بیمه شخص ثالث</span><span class="en">Third-party motor insurance</span></h3><p><span class="fa">سقف تعهد، شرایط پرداخت و پیشنهادهای بیمه‌گران.</span><span class="en">Coverage limits, payment options and insurer offers.</span></p><a href="assets/screenshots/third-party-comparison.png" target="_blank" rel="noopener"><img src="assets/screenshots/third-party-comparison.png" alt="Third-party motor insurance comparison results" loading="lazy" style="display:block;width:100%;height:220px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px"></a><p><span class="fa">برای مشاهده تصویر کامل انتخاب کنید.</span><span class="en">Select to view the full screenshot.</span></p></article>
+    <article class="card"><h3><span class="fa">بیمه بدنه خودرو</span><span class="en">Car body insurance</span></h3><p><span class="fa">پوشش‌های اختیاری، شیوه پرداخت و پیشنهادهای بیمه‌گران.</span><span class="en">Optional coverages, payment options and insurer offers.</span></p><a href="assets/screenshots/car-body-comparison.png" target="_blank" rel="noopener"><img src="assets/screenshots/car-body-comparison.png" alt="Car body insurance comparison results" loading="lazy" style="display:block;width:100%;height:220px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px"></a><p><span class="fa">برای مشاهده تصویر کامل انتخاب کنید.</span><span class="en">Select to view the full screenshot.</span></p></article>
+    <article class="card"><h3><span class="fa">بیمه مسافرتی</span><span class="en">Travel insurance</span></h3><p><span class="fa">طرح‌ها، سقف تعهد، شرکت کمک‌رسان و قیمت.</span><span class="en">Plans, coverage limits, assistance providers and prices.</span></p><a href="assets/screenshots/travel-comparison.png" target="_blank" rel="noopener"><img src="assets/screenshots/travel-comparison.png" alt="Travel insurance comparison results" loading="lazy" style="display:block;width:100%;height:220px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px"></a><p><span class="fa">برای مشاهده تصویر کامل انتخاب کنید.</span><span class="en">Select to view the full screenshot.</span></p></article>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۱</span><h2><span class="fa">پیکره نظرات کاربران</span><span class="en">The review corpus</span></h2></div>
+  <p class="sec-sub"><span class="fa">۷۳۷ نظر خام از صفحات شرکت‌ها در بیمه‌بازار استخراج شد؛ ۷۱۴ نظر معتبر ماند.
+  بازه: ۱۳۹۸/۰۶ تا ۱۴۰۴/۰۷.</span>
+  <span class="en">737 raw reviews scraped from BimehBazaar's insurer pages; 714 valid remained.
+  Range: 1398/06 to 1404/07.</span></p>
+  <table class="datatable"><thead><tr>
+    <th><span class="fa">شرکت</span><span class="en">Insurer</span></th>
+    <th><span class="fa">تعداد نظر</span><span class="en">Reviews</span></th></tr></thead>
+    <tbody>__INS_ROWS__</tbody></table>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۲</span><h2><span class="fa">محورهای تصمیم</span><span class="en">Decision axes</span></h2></div>
+  <p class="sec-sub"><span class="fa">کدگذاری کلیدواژه‌ای روی متن نظرها. یک نظر می‌تواند چند محور را ذکر کند.</span>
+  <span class="en">Keyword coding over review text. One review can mention several axes.</span></p>
+  <table class="datatable"><thead><tr>
+    <th><span class="fa">محور</span><span class="en">Axis</span></th>
+    <th><span class="fa">تعداد</span><span class="en">Count</span></th>
+    <th><span class="fa">سهم</span><span class="en">Share</span></th></tr></thead>
+    <tbody>__THEME_ROWS__</tbody></table>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۳</span><h2><span class="fa">سه سوگیری که باید بدانید</span><span class="en">Three biases you should know</span></h2></div>
+  <div class="note-box">
+    <p style="margin:0 0 10px"><b><span class="fa">۱. بقا.</span><span class="en">1. Survivorship.</span></b>
+    <span class="fa">فقط کسی نظر می‌دهد که خرید را کامل کرده. کسی که رها کرده، در داده نیست.</span>
+    <span class="en">Only someone who completed a purchase leaves a review. Abandoners are absent.</span></p>
+    <p style="margin:0 0 10px"><b><span class="fa">۲. انگیزه میزبان.</span><span class="en">2. Host incentive.</span></b>
+    <span class="fa">پلتفرم از همان خریدها کمیسیون می‌گیرد که نظرات درباره‌شان نوشته شده.</span>
+    <span class="en">The platform earns commission on the same purchases the reviews describe.</span></p>
+    <p style="margin:0"><b><span class="fa">۳. موضوع قضاوت.</span><span class="en">3. Judged object.</span></b>
+    <span class="fa">کاربر بیمه‌گر را قضاوت می‌کند، نه رابط مقایسه را.</span>
+    <span class="en">Users judge the insurer, not the comparison interface.</span></p>
+  </div>
+  <p class="sec-sub" style="margin-top:14px">
+    <span class="fa">پیامد: این پیکره محورهای تصمیم و واژگان کاربر را نشان می‌دهد. هرگز نمی‌تواند نرخ رهاسازی
+    یا نرخ تبدیل تولید کند. شمارش صفر یک محور، «نبود شاهد» است نه «شاهد نبود».</span>
+    <span class="en">Consequence: this corpus reveals decision axes and vocabulary. It can never produce
+    abandonment or conversion rates. A zero count is absence of witness, not witness of absence.</span></p>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۴</span><h2><span class="fa">دیتاست‌های آنالوگ</span><span class="en">Analogue datasets</span></h2></div>
+  <p class="sec-sub"><span class="fa">هیچ‌کدام نمی‌تواند فرضیه‌های ما را بیازماید؛ فقط برای مقایسه ساختاری به کار رفته‌اند.</span>
+  <span class="en">Neither can test our hypotheses; they were used for structural comparison only.</span></p>
+  <table class="datatable"><thead><tr>
+    <th><span class="fa">دیتاست</span><span class="en">Dataset</span></th>
+    <th><span class="fa">حجم</span><span class="en">Size</span></th>
+    <th><span class="fa">چه داد</span><span class="en">What it gave</span></th>
+    <th><span class="fa">چه نداد</span><span class="en">What it could not</span></th></tr></thead>
+  <tbody>
+    <tr><td><span class="fa">پرتفوی بیمه خودرو (اسپانیا)</span><span class="en">Motor portfolio (Spain)</span></td>
+        <td>۱۰۵,۵۵۵</td>
+        <td><span class="fa">نرخ رهاسازی ۲۰.۴٪؛ ۸۱.۴٪ سال بدون خسارت؛ ۱٪ بالای خسارت = ۲۶.۶٪ هزینه</span>
+            <span class="en">20.4% lapse; 81.4% zero-claim years; top 1% of claimants = 26.6% of cost</span></td>
+        <td><span class="fa">ستون قیمت، تبدیل، کلیک ندارد</span><span class="en">No price, conversion or click columns</span></td></tr>
+    <tr><td><span class="fa">freMTPL2freq (فرانسه)</span><span class="en">freMTPL2freq (France)</span></td>
+        <td>۶۷۸,۰۱۳</td>
+        <td><span class="fa">پراکندگی فرکانس خسارت؛ اهمیت متغیر Exposure</span>
+            <span class="en">Claim-frequency dispersion; importance of Exposure</span></td>
+        <td><span class="fa">ستون حق بیمه ندارد</span><span class="en">Has no premium column</span></td></tr>
+  </tbody></table>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۵</span><h2><span class="fa">آنچه نمی‌توانیم بگوییم</span><span class="en">What we cannot say</span></h2></div>
+  <div class="cards">
+    <article class="card"><div class="tag"><span class="fa">نرخ تبدیل</span><span class="en">Conversion</span></div>
+      <p><span class="fa">هیچ داده‌ای از تبدیل واقعی بیمه‌بازار نداریم. عدد ۱۱٪ فرض است، نه اندازه‌گیری.</span>
+      <span class="en">We have no real BimehBazaar conversion data. The 11% figure is an assumption, not a measurement.</span></p></article>
+    <article class="card"><div class="tag"><span class="fa">سهم بازار</span><span class="en">Market share</span></div>
+      <p><span class="fa">سهم بیمه‌بازار یا ازکی را نمی‌دانیم؛ فقط می‌توانیم بگوییم هیچ‌کدام ابزار انتخاب ندارند.</span>
+      <span class="en">We do not know BimehBazaar's or Azki's share; only that neither has a selection tool.</span></p></article>
+    <article class="card"><div class="tag"><span class="fa">پشت لاگین</span><span class="en">Behind login</span></div>
+      <p><span class="fa">ممکن است در اپلیکیشن ابزاری باشد که از بیرون دیده نمی‌شود. این محدودیت روش است.</span>
+      <span class="en">A tool may exist inside the app that is invisible from outside. That is a method limitation.</span></p></article>
+  </div>
+</section>
+""".replace("__INS_ROWS__", ins_rows).replace("__THEME_ROWS__", theme_rows)
+    return page("پژوهش و داده — پروژه پایانی مدیریت محصول", "research.html", content)
+
+# ---------------------------------------------------------------- profile
+def build_profile():
+    content = """
+<section class="wrap sec" style="padding-top:44px">
+  <img class="profile-photo" src="assets/my-linkedin-profile-compressed.png" alt="Mohammad Amin Mojaddami">
+  <div class="kicker"><span class="fa">درباره نویسنده</span><span class="en">About the author</span></div>
+  <h1 class="hero-t" style="font-size:32px">
+    <span class="fa">%s</span><span class="en">%s</span>
+  </h1>
+  <p class="lede"><span class="fa">طراح محصول در تهران، به‌صورت قراردادی در تیم‌های کوچک سه تا پنج نفره.
+  روی سیستم‌هایی کار می‌کنم که در آن‌ها اعتماد شکسته است، اطلاعات ناقص است، و سکوت کاربر
+  گاهی مهم‌تر از شکایتش است.</span>
+  <span class="en">Product designer in Tehran, working on contract in small teams of three to five.
+  I work on systems where trust is fragmented, information is incomplete, and a user's silence
+  sometimes matters more than their complaint.</span></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+    <a class="cta" href="%s" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21h-4V9z"/></svg>
+      LinkedIn</a>
+    <a class="cta ghost fa" href="assets/Resume_aminmojaddami_2026-fa.pdf" target="_blank" rel="noopener">رزومه فارسی</a>
+    <a class="cta ghost en" href="assets/Resume_Aminmojaddami_2026_en.pdf" target="_blank" rel="noopener">English resume</a>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><h2><span class="fa">نگاه من</span><span class="en">My approach</span></h2></div>
+  <p class="lede"><span class="fa">کارم را از طراحی محصول شروع کردم و به‌تدریج به نگاه سیستمی علاقه‌مند شدم: بازارگاه‌ها، جریان‌های عملیاتی، زنجیره تأمین و نشانه‌های رفتاری در محیط‌هایی که اطلاعات در آن‌ها کامل و شفاف نیست. تجربه‌ام در طراحی، رشد مبتنی بر سئو، وردپرس، CRM و تحلیل بازارگاه به من آموخته است که رابط به‌تنهایی مسائل ساختاری را حل نمی‌کند؛ انگیزه‌ها، محدودیت‌های عملیاتی و روان‌شناسی کاربران نیز نتیجه را شکل می‌دهند.</span>
+  <span class="en">I started in product design and gradually became interested in ecosystems: marketplaces, operational flows, supply chains and behavioral signals in environments where information is incomplete. Work across design, SEO-led growth, WordPress delivery, CRM and marketplace analysis taught me that interfaces alone rarely solve structural problems. Incentives, operational constraints and user psychology shape the outcome too.</span></p>
+  <p class="lede"><span class="fa">به ساخت سیستم‌های اعتماد، عملیات پایدار، کشف نشانه‌ها و محصولاتی علاقه دارم که در شرایط ناقص هم قابل استفاده بمانند. تجربه موفقیت و شکست به من یاد داده است زودتر منتشر کنم، محدودیت‌ها را بپذیرم و از نتایج یاد بگیرم. امروز روی مطالعه شکست‌ها، تفکر عملیاتی و رفتار بازارگاه‌ها کار می‌کنم و به همکاری با تیم‌هایی علاقه دارم که می‌خواهند مسائل دشوار سیستمی را حل کنند.</span>
+  <span class="en">I care about trust systems, sustainable operations, signal detection and products that remain usable under imperfect conditions. Both successful and unsuccessful projects taught me to publish before certainty, acknowledge limitations and learn from outcomes. Today I build case studies around failure analysis, operational product thinking and marketplace behavior, and look for teams working on difficult systems problems.</span></p>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۱</span><h2><span class="fa">مسیر</span><span class="en">The path</span></h2></div>
+  <div class="cards">
+    <article class="card"><div class="tag">۱۳۹۷ تا ۱۴۰۰</div>
+      <div class="big" style="font-size:19px"><span class="fa">وردپرس و سئو</span><span class="en">WordPress & SEO</span></div>
+      <p><span class="fa">بیش از ۵۰ سایت تحویل‌شده. اینجا یاد گرفتم که یک رابط خوب با ساختار بد شکست می‌خورد.</span>
+      <span class="en">Over 50 sites delivered. Here I learned that a good interface fails on a bad structure.</span></p></article>
+    <article class="card"><div class="tag">۱۴۰۰ تا ۱۴۰۳</div>
+      <div class="big" style="font-size:19px"><span class="fa">طراحی رابط و تجربه</span><span class="en">UI/UX design</span></div>
+      <p><span class="fa">داشبورد تأمین‌کننده یران‌دریان، فروشگاه‌ها، و بازطراحی جریان‌های عملیاتی.</span>
+      <span class="en">YaranDaryan supplier dashboard, storefronts, and operational flow redesigns.</span></p></article>
+    <article class="card"><div class="tag">۱۴۰۳ تا امروز</div>
+      <div class="big" style="font-size:19px"><span class="fa">مدیریت محصول</span><span class="en">Product management</span></div>
+      <p><span class="fa">تمرکز روی تصمیم درباره این‌که چه چیزی ساخته شود، نه فقط چطور ساخته شود.</span>
+      <span class="en">Focused on deciding what gets built, not only how it gets built.</span></p></article>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۲</span><h2><span class="fa">چطور کار می‌کنم</span><span class="en">How I work</span></h2></div>
+  <div class="note-box">
+    <p style="margin:0 0 10px"><span class="fa">مشاهده را از تفسیر جدا می‌کنم. «۷۱۴ نظر داریم» مشاهده است؛
+    «کاربر به قیمت اهمیت می‌دهد» تفسیر است. هر دو لازم‌اند، ولی نباید با هم اشتباه شوند.</span>
+    <span class="en">I separate observation from interpretation. "We have 714 reviews" is observation;
+    "users care about price" is interpretation. Both are needed, but they must not be confused.</span></p>
+    <p style="margin:0"><span class="fa">ترجیح می‌دهم قبل از اطمینان، منتشر کنم. این سند هم پیش‌نویس است،
+    و جاهایی که مطمئن نیستم را نوشته‌ام.</span>
+    <span class="en">I would rather publish before certainty. This document is a draft too, and I have
+    written down the places where I am not sure.</span></p>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۳</span><h2><span class="fa">درباره این پروژه</span><span class="en">About this project</span></h2></div>
+  <p class="sec-sub"><span class="fa">پروژه پایانی دوره مدیریت محصول مدرسه بوژان، بهار ۱۴۰۵.
+  موردکاوی: بیمه‌بازار. دامنه: بیمه شخص ثالث.</span>
+  <span class="en">Final project for Bozhan School's product management course, Spring 2026.
+  Case study: BimehBazaar. Scope: third-party motor insurance.</span></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="cta ghost" href="index.html"><span class="fa">خلاصه پروژه</span><span class="en">Project overview</span></a>
+    <a class="cta ghost" href="document.html"><span class="fa">سند کامل</span><span class="en">Full document</span></a>
+    <a class="cta ghost" href="resources.html"><span class="fa">منابع</span><span class="en">Resources</span></a>
+  </div>
+</section>
+""" % (NAME_FA, NAME_EN, LINKEDIN)
+    return page("درباره نویسنده — پروژه پایانی مدیریت محصول", "profile.html", content)
+
+# ---------------------------------------------------------------- resources
+def build_resources():
+    content = """
+<section class="wrap sec" style="padding-top:44px">
+  <div class="kicker"><span class="fa">منابع و لینک‌ها</span><span class="en">Resources & links</span></div>
+  <h1 class="hero-t" style="font-size:32px">
+    <span class="fa">همه چیزهایی که به آن ارجاع داده‌ام</span>
+    <span class="en">Everything I referenced</span>
+  </h1>
+  <p class="lede"><span class="fa">منبع اصلی، داده‌ای است که خودم دیده‌ام. هر چیزی که راستی‌آزمایی نشده،
+  صریح برچسب خورده.</span>
+  <span class="en">The primary sources are the ones I observed myself. Anything unverified is
+  explicitly labelled.</span></p>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۱</span><h2><span class="fa">منابع اصلی</span><span class="en">Primary sources</span></h2></div>
+  <p class="sec-sub"><span class="fa">مستقیم دیده شده‌اند.</span><span class="en">Observed directly.</span></p>
+  <table class="datatable"><thead><tr>
+    <th><span class="fa">منبع</span><span class="en">Source</span></th>
+    <th><span class="fa">برای چه</span><span class="en">Used for</span></th></tr></thead><tbody>
+    <tr><td><a href="https://bimebazar.com/third-party-insurance/peugeot-206/" target="_blank" rel="noopener">bimebazar.com · ثالث ۲۰۶</a></td>
+        <td><span class="fa">تعرفه پایه، جدول قیمت بین‌شرکتی، سقف پوشش، شرایط اقساط</span>
+            <span class="en">Base tariff, cross-insurer price table, coverage caps, installment terms</span></td></tr>
+    <tr><td><a href="https://bimebazar.com/companies/" target="_blank" rel="noopener">bimebazar.com · صفحات شرکت‌ها</a></td>
+        <td><span class="fa">۷۱۴ نظر کاربران؛ داده عملکردی بیمه مرکزی</span>
+            <span class="en">714 user reviews; Central Insurance performance data</span></td></tr>
+    <tr><td><a href="https://www.azki.com/" target="_blank" rel="noopener">azki.com</a></td>
+        <td><span class="fa">بنچمارک رقیب داخلی</span><span class="en">Domestic competitor benchmark</span></td></tr>
+    <tr><td><a href="https://bozhan.school/" target="_blank" rel="noopener">bozhan.school</a></td>
+        <td><span class="fa">بریف پروژه و لوگوی مدرسه</span><span class="en">Project brief and school logo</span></td></tr>
+  </tbody></table>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۲</span><h2><span class="fa">دیتاست‌ها</span><span class="en">Datasets</span></h2></div>
+  <p class="sec-sub"><span class="fa">آنالوگ، نه شاهد مستقیم.</span><span class="en">Analogue, not direct evidence.</span></p>
+  <table class="datatable"><thead><tr>
+    <th><span class="fa">دیتاست</span><span class="en">Dataset</span></th>
+    <th><span class="fa">حجم</span><span class="en">Size</span></th></tr></thead><tbody>
+    <tr><td><a href="https://data.mendeley.com/datasets/" target="_blank" rel="noopener">Motor Vehicle Insurance Portfolio (Mendeley)</a></td><td>۱۰۵,۵۵۵</td></tr>
+    <tr><td><a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">freMTPL2freq (Kaggle)</a></td><td>۶۷۸,۰۱۳</td></tr>
+  </tbody></table>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۳</span><h2><span class="fa">ابزارها</span><span class="en">Tools</span></h2></div>
+  <table class="datatable"><thead><tr>
+    <th><span class="fa">ابزار</span><span class="en">Tool</span></th>
+    <th><span class="fa">برای چه</span><span class="en">Used for</span></th></tr></thead><tbody>
+    <tr><td><a href="https://kashi.sepantapouya.com/" target="_blank" rel="noopener">Kashi Design System</a></td>
+        <td><span class="fa">توکن‌ها، آیکون‌های دوتون، مقیاس رنگ برند (MIT)</span>
+            <span class="en">Tokens, duotone icons, brand colour scale (MIT)</span></td></tr>
+    <tr><td><a href="https://d3js.org/" target="_blank" rel="noopener">D3.js v7</a></td>
+        <td><span class="fa">سه نمودار صفحه اصلی</span><span class="en">The three homepage charts</span></td></tr>
+    <tr><td><a href="https://animate.style/" target="_blank" rel="noopener">animate.css</a></td>
+        <td><span class="fa">انیمیشن‌های ظاهرشدن (MIT)</span><span class="en">Reveal animations (MIT)</span></td></tr>
+    <tr><td><a href="https://github.com/rastikerdar/vazirmatn" target="_blank" rel="noopener">Vazirmatn</a></td>
+        <td><span class="fa">فونت فارسی (OFL)</span><span class="en">Persian typeface (OFL)</span></td></tr>
+  </tbody></table>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-h"><span class="n">۰۴</span><h2><span class="fa">بنچمارک خارجی — راستی‌آزمایی نشده</span><span class="en">International benchmark — unverified</span></h2></div>
+  <div class="note-box">
+    <span class="fa">PolicyBazaar، Check24، The Zebra، Lemonade و EverQuote از دانش عمومی آمده‌اند و
+    در این پروژه راستی‌آزمایی نشده‌اند. برای تصمیم طراحی به کار رفته‌اند، نه به‌عنوان شاهد.</span>
+    <span class="en">PolicyBazaar, Check24, The Zebra, Lemonade and EverQuote come from general knowledge
+    and were not verified in this project. They informed design decisions, not evidence.</span>
+  </div>
+</section>
+"""
+    return page("منابع و لینک‌ها — پروژه پایانی مدیریت محصول", "resources.html", content)
+
+# ---------------------------------------------------------------- write
+OUT = {
+    "index.html":     build_index(),
+    "document.html":  build_document(),
+    "research.html":  build_research(),
+    "profile.html":   build_profile(),
+    "resources.html": build_resources(),
+}
+for name, html in OUT.items():
+    with open(os.path.join(PROJECT, name), "w", encoding="utf-8") as f:
+        f.write(html)
+    print("%-16s %6d KB" % (name, len(html.encode()) // 1024))
+
+print("chapters: %d | translated: %d/%d" % (len(sections), len(translated), len(sections)))
