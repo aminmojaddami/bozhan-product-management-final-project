@@ -29,15 +29,8 @@ Open <http://127.0.0.1:8765/>. A local URL is for preview only, not a shareable 
 The five content pages are generated from Markdown by `build_site.py`. The hand-written prototype is not generated.
 
 ```powershell
-$env:PYTHONPATH = ".local-deps"
-python build_site.py
-```
-
-The project-specific Markdown dependency is pinned in `requirements.txt`. In PowerShell, create a virtual environment, install it, then rebuild:
-
-```powershell
 py -m venv .venv
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python build_site.py
 ```
