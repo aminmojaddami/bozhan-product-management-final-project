@@ -27,3 +27,7 @@ Insurtech Recommendation Engine Benchmark & Monetization Brief- Domestic (*.docx
 
 # Original screenshots may contain account details or long URL identifiers
 assets/screenshots/screencapture-*.png
+
+# Markdown sources and working notes: keep local for rebuilds, not in the repo
+*.md
+!/README.md

@@ -548,7 +548,8 @@ if(typeof d3!=='undefined'){
       const y=i*BH;
       g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+17).attr('text-anchor','end').text(fa?d[0]:labels[i]);
       g.append('rect').attr('x',0).attr('y',y+5).attr('width',x(d[1])).attr('height',16)
-        .attr('rx',4).attr('fill', i===0?ACC:'#CBD5E1');
+        .attr('rx',4).attr('fill', i===0?ACC:'#CBD5E1')
+        .append('title').text(d=>d[0]+': '+d[1]+' mentions; coded from 714 reviews');
       g.append('text').attr('class','val').attr('x',x(d[1])+8).attr('y',y+17)
         .attr('text-anchor','start').text(FA(d[1]));
     });
@@ -558,13 +559,13 @@ if(typeof d3!=='undefined'){
   const price=document.getElementById('chart-price');
   if(price){
     const data=[
-      {n:'سامان',list:12209383,plat:10660000},
-      {n:'رازی/سینا/معلم/دی',list:12209383,plat:10670989},
-      {n:'پردیس',list:12209383,plat:11353493},
-      {n:'دانا/البرز/ما',list:12209383,plat:11965184},
-      {n:'آسیا/پارسیان/کوثر',list:12209383,plat:12209383},
-      {n:'ایران',list:12522444,plat:11895069}
-    ];
+          {n:'سامان',list:12209383,plat:10660000,discount:'−12.69%'},
+          {n:'رازی/سینا/معلم/دی/هوشمند فردا/میهن',list:12209383,plat:10670989,discount:'−12.60%'},
+          {n:'پردیس',list:12209383,plat:11353493,discount:'−7.01%'},
+          {n:'دانا/البرز/ما',list:12209383,plat:11965184,discount:'−2.00%'},
+          {n:'آسیا/پارسیان/نوین/کوثر',list:12209383,plat:12209383,discount:'0.00%'},
+          {n:'ایران',list:12522444,plat:11895069,discount:'−5.01%'}
+        ];
     const labels=['Saman','Razi / Sina / Moallem / Dey','Pardis','Dana / Alborz / Ma','Asia / Parsian / Kosar','Iran'];
     const W=Math.max(price.clientWidth||680,560), BH=38, M={t:8,r:50,b:26,l:190};
     const H=data.length*BH+M.t+M.b;
@@ -576,12 +577,14 @@ if(typeof d3!=='undefined'){
       g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+4).attr('text-anchor','end').text(fa?d.n:labels[i]);
       g.append('line').attr('x1',x(d.list)).attr('x2',x(d.plat)).attr('y1',y).attr('y2',y)
         .attr('stroke',LINE).attr('stroke-width',2);
-      g.append('circle').attr('cx',x(d.list)).attr('cy',y).attr('r',4).attr('fill',INK2);
-      g.append('circle').attr('cx',x(d.plat)).attr('cy',y).attr('r',5.5).attr('fill',ACC);
+      g.append('circle').attr('cx',x(d.list)).attr('cy',y).attr('r',4).attr('fill',INK2)
+        .append('title').text(d=>d.n+' | published list price: '+d.list.toLocaleString('en-US')+' toman');
+      g.append('circle').attr('cx',x(d.plat)).attr('cy',y).attr('r',5.5).attr('fill',ACC)
+        .append('title').text(d=>d.n+' | BimehBazaar price: '+d.plat.toLocaleString('en-US')+' toman');
       const pct=(1-d.plat/d.list)*100;
       if(pct>0.4){
         g.append('text').attr('class','val').attr('x',(x(d.list)+x(d.plat))/2).attr('y',y-9)
-          .attr('text-anchor','middle').text(fa?FA(pct.toFixed(1))+'٪ تخفیف':pct.toFixed(1)+'% off');
+           .attr('text-anchor','middle').text(fa?d.discount:d.discount.replace('%','%'));
       } else {
         g.append('text').attr('class','val').attr('x',x(d.list)+10).attr('y',y+4)
           .attr('text-anchor','start').text(fa?'بدون تخفیف':'No discount');
@@ -604,7 +607,8 @@ if(typeof d3!=='undefined'){
       const y=i*BH;
       g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+19).attr('text-anchor','end').text(fa?d[0]:labels[i]);
       g.append('rect').attr('x',0).attr('y',y+6).attr('width',x(d[1])).attr('height',17)
-        .attr('rx',4).attr('fill', i===0?ACC:'#CBD5E1');
+        .attr('rx',4).attr('fill', i===0?ACC:'#CBD5E1')
+        .append('title').text(d=>d[0]+': CR '+d[1].toFixed(3)+' (preliminary; verify metric inputs, V32)');
       g.append('text').attr('class','val').attr('x',x(d[1])+8).attr('y',y+19)
         .attr('text-anchor','start').text(FA(d[1].toFixed(2)));
     });
@@ -617,16 +621,15 @@ document.addEventListener('site-language-change',renderCharts);
 
 # ---------------------------------------------------------------- index
 FINDINGS = [
-    ("۲۴.۴٪", "قیمت", "۱۷۴ نظر از ۷۱۴ نظر به قیمت اشاره می‌کنند. پرتکرارترین چیزی که کاربر در لحظه خرید می‌گوید.",
-     "Price", "174 of 714 reviews mention price. The most common thing buyers say at the moment of purchase.", "document.html#ch5"),
-    ("۱۲ از ۱۲", "خسارت", "هر دوازده نظر منفی درباره پرداخت خسارت است. یکی هم درباره رابط کاربری نیست.",
-     "Claims", "All twelve negative reviews are about claim payment. Not one is about the interface.", "document.html#ch5"),
-    ("۱۴.۵٪", "قیمت", "فاصله گران‌ترین و ارزان‌ترین پیشنهاد در جدول منتشرشده. سازوکار تجاری این تخفیف‌ها باید بررسی شود.",
-     "Price", "The gap between the dearest and cheapest offer in the published table. The commercial basis of those discounts needs checking.", "document.html#ch6"),
-    ("۶.۹٪", "مدرک", "۴۹ نظر به مدرک و اصالت بیمه‌نامه اشاره می‌کنند. مشکلی که بعد از خرید سر و کله‌اش پیدا می‌شود.",
-     "Documents", "49 reviews mention documents and policy authenticity. The problem shows up after purchase.", "document.html#ch5"),
+    ("۲۴.۴٪", "قیمت", "۱۷۴ نظر از ۷۱۴ نظر به قیمت اشاره می‌کنند. این پرتکرارترین محور در مجموعه نظرهاست.",
+     "Price", "174 of 714 reviews mention price. It is the most frequent theme in this review corpus.", "document.html#ch5"),
+    ("۱۲ از ۱۲", "خسارت", "در نمونه ۷۱۴ نظری، هر ۱۲ نظر منفی درباره پرداخت خسارت است. این نمونه نماینده همه خریداران نیست.",
+     "Claims", "In the 714-review sample, all 12 negative reviews concern claim payment. This sample is not representative of all buyers.", "document.html#ch5"),
+    ("۱۴.۵٪", "اختلاف قیمت", "بیشترین اختلاف قیمت نهایی در جدول منتشرشده برای مدل ۱۴۰۴؛ این عدد را نباید به همه خودروها تعمیم داد.",
+     "Price spread", "Maximum final-price difference in the published 1404 model table; do not generalise it to all vehicles.", "document.html#ch6"),
+    ("۶.۹٪", "مدرک", "۴۹ نظر از ۷۱۴ نظر به مدارک یا اصالت بیمه‌نامه اشاره می‌کنند. کدگذاری نظرهاست، نه نرخ رهاسازی.",
+     "Documents", "49 of 714 reviews mention documents or policy authenticity. This is review coding, not an abandonment rate.", "document.html#ch5"),
 ]
-
 def build_index():
     cards = "".join("""
     <article class="card" data-reveal>
@@ -648,10 +651,10 @@ def build_index():
   <img class="case-logo" src="assets/لوگو-فارسی-جدید-بیمه-بازار-2048.png" alt="Bimeh Bazar">
   </div>
   <p class="lede">
-    <span class="fa">از ۷۱۴ نظر کاربران بیمه‌بازار، ۱۷۴ نظر به قیمت اشاره می‌کند. کسی که فرانشیز و سقف تعهد را نمی‌شناسد، تنها چیزی که می‌تواند بسنجد همین است.
-    این پروژه دستیاری پیشنهاد می‌دهد که اول می‌پرسد چه چیزی برایت مهم‌تر است، بعد پیشنهاد می‌دهد، و دلیلش را می‌نویسد.</span>
-    <span class="en">Of 714 BimehBazaar reviews, 174 mention price. For a buyer who does not know what a deductible or a liability cap is, price is the one thing they can actually compare.
-    This project proposes an assistant that asks what matters to you first, then recommends, and writes down why.</span>
+    <span class="fa">در مجموعه ۷۱۴ نظر بیمه‌بازار، ۱۷۴ نظر به قیمت اشاره می‌کنند. این داده از خریدارانی است که نظر ثبت کرده‌اند، نه از همه کاربران.
+    پیشنهاد پروژه، راهنمایی اختیاری است که اولویت کاربر را می‌پرسد و دلیل نمایش هر گزینه را روشن می‌کند.</span>
+    <span class="en">In a corpus of 714 BimehBazaar reviews, 174 mention price. These are reviews left by buyers, not a representative sample of all users.
+    The project proposes an optional guide that asks about the user's priorities and explains why each offer is shown.</span>
   </p>
   <div class="meta">
     <div class="metaitem">__ICO_FILE__
@@ -694,19 +697,19 @@ def build_index():
   <span class="en">Three charts, all bound to real project data.</span></p>
   <div class="chart-card" data-reveal>
     <div class="chart-title"><span class="fa">محورهای تصمیم در ۷۱۴ نظر کاربران</span><span class="en">Decision axes across 714 reviews</span></div>
-    <p class="chart-note"><span class="fa">تعداد نظراتی که هر محور را ذکر کرده‌اند.</span><span class="en">Reviews mentioning each axis.</span></p>
+    <p class="chart-note"><span class="fa">کدگذاری دستی ۷۱۴ نظر ثبت‌شده در صفحات بیمه‌گران. یک نظر ممکن است چند محور داشته باشد؛ نمونه، نماینده همه خریداران نیست.</span><span class="en">Manual coding of 714 reviews on insurer pages. A review may contain multiple themes; the sample is not representative of all buyers.</span></p>
     <div id="chart-themes" class="chart"></div>
   </div>
   <div class="chart-card" data-reveal>
     <div class="chart-title"><span class="fa">قیمت فهرست در برابر قیمت بیمه‌بازار</span><span class="en">List price vs BimehBazaar price</span></div>
-    <p class="chart-note"><span class="fa">قیمت فهرست در ۵ گروه از ۶ گروه یکسان است؛ اختلاف از تخفیف پلتفرم می‌آید.</span>
-    <span class="en">List price is identical in 5 of 6 groups; the gap is platform discount.</span></p>
+    <p class="chart-note"><span class="fa">جدول منتشرشده برای مدل ۱۴۰۴. قیمت فهرست در ۵ گروه از ۶ گروه یکسان است و در گروه ششم متفاوت. قیمت‌ها را به همه خودروها تعمیم ندهید.</span>
+    <span class="en">Published table for model year 1404. List price matches in 5 of 6 groups and differs in the sixth. Do not generalise these prices to other vehicles.</span></p>
     <div id="chart-price" class="chart"></div>
   </div>
   <div class="chart-card" data-reveal>
-    <div class="chart-title"><span class="fa">امتیاز کیفیت خسارت (CR) هفت شرکت</span><span class="en">Claim-reliability score (CR), seven insurers</span></div>
-    <p class="chart-note"><span class="fa">محاسبه‌شده از توانگری، رضایت، زمان پاسخ و رسیدگی به شکایات.</span>
-    <span class="en">Computed from solvency, satisfaction, response time and complaint resolution.</span></p>
+    <div class="chart-title"><span class="fa">امتیاز نمونه CR، نیازمند راستی‌آزمایی</span><span class="en">Preliminary CR scores, inputs require verification</span></div>
+    <p class="chart-note"><span class="fa">امتیاز مرکب نمونه، نه نرخ موفقیت خسارت. ورودی‌ها از شاخص‌های بیمه مرکزیِ نقل‌شده در صفحات شرکت‌ها می‌آیند؛ خطای انتساب V32 همچنان حل نشده است.</span>
+    <span class="en">Illustrative composite score, not a claim success rate. Inputs are Central Insurance metrics quoted on insurer pages; the attribution issue in V32 remains unresolved.</span></p>
     <div id="chart-cr" class="chart"></div>
   </div>
 </section>
@@ -720,22 +723,22 @@ def build_index():
     <article class="card" data-reveal>
       <div class="tag"><span class="fa">۲ دقیقه</span><span class="en">2 minutes</span></div>
       <div class="big" style="font-size:18px"><span class="fa">پروتوتایپ را امتحان کنید</span><span class="en">Try the prototype</span></div>
-      <p><span class="fa">هشت سؤال، سه پیشنهاد، و دلیل هر پیشنهاد. منطق واقعی سند ۰۷ب.</span>
-      <span class="en">Eight questions, three offers, a reason for each. Real logic from spec 07b.</span></p>
+      <p><span class="fa">چهار سؤال، سه پیشنهاد، و دلیل هر پیشنهاد. منطق نمونه از سند ۰۷ب.</span>
+      <span class="en">Four questions, three offers, a reason for each. Illustrative logic from spec 07b.</span></p>
       <a href="prototype.html"><span class="fa">باز کردن</span><span class="en">Open</span> ←</a>
     </article>
     <article class="card" data-reveal>
       <div class="tag"><span class="fa">۱۵ دقیقه</span><span class="en">15 minutes</span></div>
       <div class="big" style="font-size:18px"><span class="fa">سند کامل را بخوانید</span><span class="en">Read the document</span></div>
-      <p><span class="fa">دوازده فصل، از صورت مسئله تا طرح تست، با همه جدول‌ها و شواهد.</span>
-      <span class="en">Twelve chapters, from problem statement to test plan, with every table and source.</span></p>
+      <p><span class="fa">سیزده فصل، از صورت مسئله تا طرح تست، با جدول‌ها و شواهد.</span>
+      <span class="en">Thirteen chapters, from problem statement to test plan, with tables and evidence.</span></p>
       <a href="document.html"><span class="fa">خواندن</span><span class="en">Read</span> ←</a>
     </article>
     <article class="card" data-reveal>
       <div class="tag"><span class="fa">۳۰ دقیقه</span><span class="en">30 minutes</span></div>
       <div class="big" style="font-size:18px"><span class="fa">روش را بررسی کنید</span><span class="en">Audit the method</span></div>
       <p><span class="fa">پیکره ۷۱۴ نظر، دیتاست‌ها، محدودیت‌ها و منبع هر عدد.</span>
-      <span class="en">The 714-review corpus, datasets, limitations, and the source of every number.</span></p>
+      <span class="en">How 714 reviews were coded, two analogue datasets, limitations, and numeric sources.</span></p>
       <a href="research.html"><span class="fa">بررسی</span><span class="en">Audit</span> ←</a>
     </article>
   </div>
@@ -801,9 +804,9 @@ def build_document():
     <span class="fa">همه پرسش‌ها، به ترتیب</span>
     <span class="en">Every question, in order</span>
   </h1>
-  <p class="lede"><span class="fa">دوازده فصل در چهار بخش. برای خواندن سریع‌تر، از فهرست زیر شروع کنید یا به
+  <p class="lede"><span class="fa">سیزده فصل در چهار بخش. برای خواندن سریع‌تر، از فهرست زیر شروع کنید یا به
   <a href="index.html">خلاصه</a> برگردید.</span>
-  <span class="en">Twelve chapters across four parts. For a faster read, start from the contents
+  <span class="en">Thirteen chapters across four parts. For a faster read, start from the contents
   or go back to the <a href="index.html">overview</a>.</span></p>
 </section>
 <div class="document-layout">
@@ -918,6 +921,30 @@ def build_research():
             <span class="en">Claim-frequency dispersion; importance of Exposure</span></td>
         <td><span class="fa">ستون حق بیمه ندارد</span><span class="en">Has no premium column</span></td></tr>
   </tbody></table>
+</section>
+
+<section class="wrap sec" id="glossary">
+  <div class="sec-h"><span class="n">۰۵</span><h2><span class="fa">واژه‌نامه و پارامترها</span><span class="en">Glossary & parameters</span></h2></div>
+  <p class="sec-sub"><span class="fa">تعریف‌ها با منبع یا وضعیت شواهد آمده‌اند. هرجا عدد فرضی است، صریحاً مشخص شده.</span>
+  <span class="en">Definitions include their source or evidence status. Assumed values are labelled.</span></p>
+  <table class="datatable"><thead><tr>
+    <th><span class="fa">اصطلاح</span><span class="en">Term</span></th>
+    <th><span class="fa">معنا در این پروژه</span><span class="en">Meaning in this project</span></th>
+    <th><span class="fa">مبنای داده</span><span class="en">Evidence basis</span></th>
+  </tr></thead><tbody>
+    <tr><td><code>CR</code> / Claim Reliability</td><td><span class="fa">امتیاز نمونه برای کیفیت رسیدگی به خسارت، بر پایه روش سند ۰۷ب. پیش‌بینی نتیجه پرونده فردی نیست.</span><span class="en">Illustrative score for claim-handling quality, following spec 07b. It does not predict an individual claim outcome.</span></td><td><a href="document.html#ch9"><span class="fa">سند ۰۷ب</span><span class="en">Spec 07b</span></a></td></tr>
+    <tr><td><code>Fit</code></td><td><span class="fa">تناسب سقف پوشش با پاسخ کاربر. سقف‌های پروتوتایپ فرضی‌اند و پیش از استفاده واقعی باید راستی‌آزمایی شوند.</span><span class="en">How the coverage ceiling matches the user's answer. Prototype ceilings are assumed and must be verified before real use.</span></td><td><a href="document.html#ch10"><span class="fa">PRD، بخش ۸</span><span class="en">PRD, §8</span></a></td></tr>
+    <tr><td><code>Affordability</code></td><td><span class="fa">امتیاز نسبی قیمت میان پیشنهادهای همان نتیجه؛ بودجه کاربر جداگانه برای هشدار به کار می‌رود.</span><span class="en">Relative price score among offers in the same result set; the user's budget is used separately for a warning.</span></td><td><a href="document.html#ch9"><span class="fa">سند ۰۷ب</span><span class="en">Spec 07b</span></a></td></tr>
+    <tr><td><code>Access</code></td><td><span class="fa">شاخص دسترسی بر پایه تعداد شعب در داده نمونه. تعداد شعب به‌تنهایی کیفیت رسیدگی را نشان نمی‌دهد.</span><span class="en">An access indicator based on branch counts in the sample data. Branch count alone does not establish service quality.</span></td><td><a href="document.html#ch9"><span class="fa">سند ۰۷ب</span><span class="en">Spec 07b</span></a></td></tr>
+    <tr><td><code>RICE</code></td><td><span class="fa">چارچوب اولویت‌بندی بر پایه دسترسی، اثر، اطمینان و تلاش. امتیازها برآوردند و به ورودی‌های جدول وابسته‌اند.</span><span class="en">A prioritisation framework based on Reach, Impact, Confidence and Effort. Scores are estimates based on the table inputs.</span></td><td><a href="document.html#ch8"><span class="fa">Q4، فرض‌ها</span><span class="en">Q4, assumptions</span></a></td></tr>
+    <tr><td><code>HHI</code></td><td><span class="fa">شاخص تمرکز بر پایه سهم خرید هر بیمه‌گر. تغییر آن نیازمند بررسی است و به‌تنهایی سوگیری را ثابت نمی‌کند.</span><span class="en">A concentration measure based on each insurer's share of purchases. A change triggers review; it does not by itself prove bias.</span></td><td><a href="document.html#ch12"><span class="fa">Q7، شاخص‌های محافظ</span><span class="en">Q7, guardrails</span></a></td></tr>
+    <tr><td><code>MDE</code></td><td><span class="fa">حداقل اثری که آزمایش برای تشخیص آن طراحی می‌شود. مقدار فعلی فرضی است و به خط پایه واقعی وابسته است.</span><span class="en">The minimum effect the experiment is designed to detect. The current value is assumed and depends on the real baseline.</span></td><td><a href="document.html#ch12"><span class="fa">Q7، حجم نمونه</span><span class="en">Q7, sample size</span></a></td></tr>
+    <tr><td><code>Exposure</code></td><td><span class="fa">مدتی که بیمه‌نامه در معرض ریسک بوده است؛ برای مقایسه فرکانس خسارت لازم است.</span><span class="en">The time a policy was at risk; needed for a meaningful claim-frequency comparison.</span></td><td><a href="resources.html"><span class="fa">داده freMTPL2freq</span><span class="en">freMTPL2freq</span></a></td></tr>
+    <tr><td><code>Lapse</code></td><td><span class="fa">تمدیدنشدن بیمه‌نامه در داده پرتفوی اسپانیا؛ معادل رهاسازی استعلام در بیمه‌بازار نیست.</span><span class="en">Non-renewal in the Spanish portfolio data; it is not equivalent to quote abandonment on BimehBazaar.</span></td><td><a href="research.html"><span class="fa">داده آنالوگ</span><span class="en">Analogue dataset</span></a></td></tr>
+    <tr><td><code>Loss ratio</code></td><td><span class="fa">نسبت خسارت پرداختی به حق‌بیمه دریافتی؛ به‌تنهایی کیفیت رسیدگی یا تجربه مشتری را مشخص نمی‌کند.</span><span class="en">Claims paid divided by premiums received; it does not by itself establish service quality or customer experience.</span></td><td><a href="document.html#ch9"><span class="fa">روش امتیازدهی</span><span class="en">Scoring method</span></a></td></tr>
+    <tr><td><code>V / F / N / T / E</code></td><td><span class="fa">شناسه‌های ثبت شواهد: یافته تأییدشده، فرضیه، خط پایه، هدف و بنچمارک بیرونی.</span><span class="en">Evidence-register IDs: verified finding, hypothesis, baseline, target and external benchmark.</span></td><td><a href="document.html#ch13"><span class="fa">ثبت مفروضات</span><span class="en">Assumptions register</span></a></td></tr>
+  </tbody></table>
+  <p class="note-box"><span class="fa">اعداد و سقف‌های داخل پروتوتایپ نمونه‌اند. تعریف اصطلاح، اعتبار داده ورودی آن را تأیید نمی‌کند.</span><span class="en">Numbers and ceilings in the prototype are illustrative. Defining a metric does not validate its inputs.</span></p>
 </section>
 
 <section class="wrap sec">
