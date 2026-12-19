@@ -2,21 +2,15 @@
 <html lang="fa" dir="rtl" data-lang="fa">
 <head>
 <meta charset="utf-8">
+<title>دستیار انتخاب بیمه — پروتوتایپ | پروژه پایینی بوژان</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دستیار انتخاب بیمه — پروتوتایپ | پروژه پایانی بوژان</title>
+<title>Insurance Recommendation Demo</title>
 <style>
-@font-face{font-family:'Vazirmatn';font-weight:400;font-display:swap;
-  src:url('assets/fonts/Vazirmatn-Regular.ttf') format('truetype')}
-@font-face{font-family:'Vazirmatn';font-weight:500;font-display:swap;
-  src:url('assets/fonts/Vazirmatn-Medium.ttf') format('truetype')}
-@font-face{font-family:'Vazirmatn';font-weight:700;font-display:swap;
-  src:url('assets/fonts/Vazirmatn-Bold.ttf') format('truetype')}
-
+/* ----- Core vars ----- */
 :root{
   --bg:#FBFAF9; --panel:#FFFFFF; --ink:#172333; --ink-2:#64748B; --ink-3:#8A94A3;
   --line:#E8EDF1; --warm:#EDE6DF; --accent:#C4775D;
   --accent-soft:color-mix(in oklch,#C4775D,white 84%);
-  --accent-line:color-mix(in oklch,#C4775D,white 62%);
   --ok:#2F7D5D;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -24,141 +18,76 @@ html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
   font-family:'Vazirmatn',system-ui,sans-serif; font-size:16px; line-height:1.9;
-  min-height:100vh;
+  min-height:100vh; direction:rtl; unicode-bidi:bidi-override
 }
 html[data-lang="en"] body{direction:ltr}
-html[data-lang="fa"] .en{display:none!important}
+html[data-lang="en"] .en{display:none!important}
 html[data-lang="en"] .fa{display:none!important}
 
-
-/* ---------- glass header ---------- */
-.progressbar{position:fixed; top:0; inset-inline-start:0; height:2px; background:var(--accent); width:0; z-index:200}
-.hdr{
-  position:sticky; top:0; z-index:100;
-  background:rgba(255,255,255,.58);
-  -webkit-backdrop-filter:saturate(180%) blur(22px);
-  backdrop-filter:saturate(180%) blur(22px);
-  border-bottom:1px solid rgba(17,28,43,.08);
-}
-.hdr-in{
-  max-width:1180px; margin:0 auto; padding:11px 26px;
-  display:flex; align-items:center; gap:20px;
-}
-.brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); flex:none}
-.blogo{height:26px; width:auto; display:block; flex:none}
-.btxt{display:flex; flex-direction:column; line-height:1.35}
-.btxt b{font-size:13px; font-weight:700; letter-spacing:-.1px}
-.btxt span{font-size:10.5px; color:var(--ink-3); font-weight:400}
-.hnav{display:flex; align-items:center; gap:2px; margin-inline-start:auto; flex-wrap:wrap}
-.hnav a{
-  font-size:12.5px; color:var(--ink-2); text-decoration:none; padding:7px 11px;
-  border-radius:8px; transition:.18s; white-space:nowrap; font-weight:500;
-}
-.hnav a:hover{background:rgba(17,28,43,.055); color:var(--ink)}
-.hnav a.on{background:var(--ink); color:#fff}
-.langswitch{
-  display:inline-flex; background:rgba(17,28,43,.06); border-radius:9px; padding:2px;
-  gap:2px; flex:none; margin-inline-start:10px;
-}
-.langswitch button{
-  border:0; background:none; font-family:inherit; font-size:11px; font-weight:600;
-  color:var(--ink-3); padding:5px 11px; border-radius:7px; cursor:pointer; transition:.15s;
-}
-.langswitch button[aria-pressed="true"]{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(17,28,43,.05)}
-@media(max-width:900px){
-  .hdr-in{padding:10px 16px; gap:12px; flex-wrap:wrap}
-  .hnav{order:3; width:100%; margin-inline-start:0; overflow-x:auto; padding-bottom:2px}
-  .hnav a{font-size:12px; padding:6px 9px}
-}
-
-/* ---------- shell ---------- */
-.top{position:sticky;top:0;z-index:20;background:rgba(245,241,237,.92);
-  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+/* ---------- header (mobile-first) ---------- */
+.hdr{position:sticky; top:0; z-index:100; background:rgba(255,255,255,.58); -webkit-backdrop-filter:saturate(180%) blur(22px); backdrop-filter:saturate(180%) blur(22px); border-bottom:1px solid rgba(17,28,43,.08)}
+.hdr-in{max-width:1180px; margin:0 auto; padding:11px 26px; display:flex; align-items:center; gap:20px}
+.brand{display:flex; align-items:center; gap:8px; font-weight:700; font-size:14px; text-decoration:none; color:var(--ink)}
+.logo{display:flex; align-items:center; gap:8px}
 .logo svg{width:20px;height:20px;color:var(--ink)}
-.spacer{flex:1}
-.lang{display:inline-flex;background:var(--warm);border-radius:8px;padding:2px;gap:2px}
-.lang button{border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:500;
-  color:var(--ink-3);padding:5px 10px;border-radius:6px;cursor:pointer}
+.span{flex:1}
+.lang{display:inline-flex;background:var(--warm);border-radius:8px;padding:2px;gap:2}
+.lang button{border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:500;color:var(--ink-3);padding:5px 10px;border-radius:6px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.backlink{font-size:12.5px;color:var(--ink-2);text-decoration:none;display:inline-flex;
-  align-items:center;gap:5px}
-.backlink:hover{color:var(--ink)}
 
+/* ---------- core layout ---------- */
 .wrap{max-width:820px;margin:0 auto;padding:30px 20px 90px}
 
-/* ---------- progress ---------- */
+/* ---------- progress bar ---------- */
 .prog{display:flex;gap:5px;margin-bottom:26px}
 .prog i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:.25s}
 .prog i.on{background:var(--ink)}
 .prog i.cur{background:var(--accent)}
 
-/* ---------- screens ---------- */
+/* ---------- intro screen ---------- */
 .screen{display:none;animation:fade .28s ease}
 .screen.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
 .kicker{font-size:12px;color:var(--ink-3);margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .kicker::after{content:"";flex:1;height:1px;background:var(--accent-line);opacity:.5}
-
-h1{font-size:26px;line-height:1.55;margin:0 0 14px;font-weight:700;letter-spacing:-.2px}
+h1{font-size:26px;line-height:1.55;margin:0 0 14px;font-weight:700;letter-spacing:.2px}
 h2{font-size:20px;line-height:1.6;margin:0 0 8px;font-weight:700}
 .lede{font-size:15px;color:var(--ink-2);line-height:1.95;margin:0 0 26px}
 
-.why{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);
-  background:none;border:0;font-family:inherit;cursor:pointer;padding:0;margin-bottom:18px}
+/* ---------- why-why toggle ---------- */
+.why{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);background:none;border:0;font-family:inherit;cursor:pointer;padding:0;margin-bottom:18px}
 .why:hover{color:var(--accent)}
 .why svg{width:14px;height:14px}
-.why-text{display:none;font-size:13px;color:var(--ink-2);background:var(--warm);
-  padding:12px 15px;border-radius:10px;margin-bottom:18px;line-height:1.85}
+.why-text{display:none;font-size:13px;color:var(--ink-2);background:var(--warm);padding:12px 15px;border-radius:10px;margin-bottom:18px;line-height:1.85}
 .why-text.on{display:block}
 
 /* ---------- options ---------- */
 .opts{display:flex;flex-direction:column;gap:9px}
-.opt{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:right;
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;
-  padding:14px 16px;font-family:inherit;font-size:14.5px;color:var(--ink);
-  cursor:pointer;transition:.15s;
-}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;transition:.15s}
 html[data-lang="en"] .opt{text-align:left}
 .opt:hover{border-color:var(--ink-3);transform:translateY(-1px)}
-.opt .num{flex:none;width:22px;height:22px;border-radius:6px;background:var(--warm);
-  color:var(--ink-2);font-size:11.5px;display:flex;align-items:center;justify-content:center}
+.opt .num{flex:none;width:22px;height:22px;border-radius:6px;background:var(--warm);color:var(--ink-2);font-size:11.5px;display:flex;align-items:center;justify-content:center}
 .opt.dunno{color:var(--ink-3);font-size:13.5px;border-style:dashed}
 .opt.dunno .num{background:none;border:1px dashed var(--line)}
 
-/* ---------- intro facts (not selectable) ---------- */
+/* ---------- facts (non‑selectable) ---------- */
 .facts{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:9px}
-.facts li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink-2);
-  line-height:1.8;cursor:default}
+.facts li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink-2);line-height:1.8;cursor:default}
 .facts svg{width:16px;height:16px;flex:none;margin-top:5px;color:var(--accent)}
 .facts li.caveat{color:var(--ink-3);font-size:13px}
-.facts li.caveat svg{color:var(--ink-3)}
 
 /* ---------- buttons ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--ink);color:#fff;border:0;border-radius:12px;
-  padding:14px 26px;font-family:inherit;font-size:15px;font-weight:500;
-  cursor:pointer;transition:.15s;width:100%;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;width:100%}
 .btn:hover{background:#0d1622}
 .btn.ghost{background:none;color:var(--ink-2);border:1px solid var(--line)}
 .btn.ghost:hover{background:var(--warm);color:var(--ink)}
 .btn-row{display:flex;gap:10px;margin-top:22px}
 
 /* ---------- results ---------- */
-.pick{
-  background:var(--panel);border:1px solid var(--accent-line);border-radius:16px;
-  padding:20px;margin-bottom:22px;position:relative;overflow:hidden;
-}
+.pick{background:var(--panel);border:1px solid var(--accent-line);border-radius:16px;padding:20px;margin-bottom:22px;position:relative;overflow:hidden}
 .pick::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent)}
 html[data-lang="en"] .pick::before{inset:0 0 0 auto}
-.pick-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;
-  color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:20px;
-  margin-bottom:12px}
+.pick-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:20px;margin-bottom:12px}
 .pick-tag svg{width:13px;height:13px}
 .pick h3{margin:0 0 4px;font-size:19px;font-weight:700}
 .pick .price{font-size:22px;font-weight:700;margin:10px 0 2px}
@@ -166,8 +95,7 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
 .pick ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:9px}
 .pick li{display:flex;gap:9px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
 .pick li svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--ok)}
-.whybtn{margin-top:16px;font-size:13px;color:var(--ink-2);background:none;border:0;
-  font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0}
+.whybtn{margin-top:16px;font-size:13px;color:var(--ink-2);background:none;border:0;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0}
 .whybtn:hover{color:var(--accent)}
 
 /* ---------- score breakdown ---------- */
@@ -180,71 +108,44 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
 .bd-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
 .bd-bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .bd-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;line-height:1.7}
-.bd-total{display:flex;justify-content:space-between;align-items:center;
-  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.bd-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
 .bd-total b{font-size:18px;color:var(--ink);font-weight:700}
 
 /* ---------- offers ---------- */
-.offers-title{font-size:13px;color:var(--ink-3);margin:26px 0 12px;
-  display:flex;align-items:center;gap:8px}
+.offers-title{font-size:13px;color:var(--ink-3);margin:26px 0 12px;display:flex;align-items:center;gap:8px}
 .offers-title::after{content:"";flex:1;height:1px;background:var(--line)}
 .legend{font-size:11.5px;color:var(--ink-3);margin:0 0 12px;line-height:1.75}
-.offer{
-  display:flex;align-items:center;gap:14px;background:var(--panel);width:100%;
-  border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:8px;
-  font-family:inherit;color:inherit;cursor:pointer;transition:.15s;text-align:inherit;
-}
+.offer{display:flex;align-items:center;gap:14px;background:var(--panel);width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:8px;font-family:inherit;color:inherit;cursor:pointer;text-align:inherit}
 .offer:hover{border-color:var(--ink-3);transform:translateY(-1px)}
 .offer:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .offer .nm{flex:1;font-size:14px}
 .offer .nm small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
 .offer .pr{font-size:14px;font-weight:500;white-space:nowrap}
-
 .offer.top{border-color:var(--accent-line);background:var(--panel)}
-.flag{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:500;
-  color:#8E4A32;background:#FBEFEA;border:1px solid #E8CFC4;border-radius:6px;
-  padding:2px 7px;line-height:1.6}
-.removed-note{font-size:12px;color:var(--ink-3);background:var(--warm);
-  border-radius:8px;padding:9px 12px;margin-bottom:10px;line-height:1.75}
-
-.note{font-size:11.5px;color:var(--ink-3);line-height:1.8;margin-top:22px;
-  padding-top:16px;border-top:1px solid var(--line)}
-.disc{font-size:11px;color:var(--ink-3);background:var(--warm);padding:8px 12px;
-  border-radius:8px;margin-top:14px;line-height:1.75}
-
+.flag{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:500;color:#8E4A32;background:#FBEFEA;border:1px solid #E8CFC4;border-radius:6px;padding:2px 7px;line-height:1.6}
+.removed-note{font-size:12px;color:var(--ink-3);background:var(--warm);border-radius:8px;padding:9px 12px;margin-bottom:10px;line-height:1.75}
+.note{font-size:11.5px;color:var(--ink-3);line-height:1.8;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 
 /* ---------- research sheet ---------- */
-.rfab{position:fixed;bottom:16px;left:16px;z-index:60;display:inline-flex;align-items:center;
-  gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:22px;
-  padding:9px 14px;font-family:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;
-  box-shadow:0 2px 12px rgba(23,35,51,.08);transition:.15s}
+.rfab{position:fixed;bottom:16px;left:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:9px 14px;font-family:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;box-shadow:0 2px 12px rgba(23,35,51,.08);transition:.15s}
 .rfab:hover{border-color:var(--ink-3);color:var(--ink)}
 .rfab b{color:var(--accent);font-weight:700}
-.rfab svg{width:14px;height:14px;flex:none}
-.rsheet{position:fixed;inset:auto 0 0 0;z-index:70;background:var(--panel);
-  border-top:1px solid var(--line);border-radius:16px 16px 0 0;max-height:76vh;
-  display:none;flex-direction:column;box-shadow:0 -6px 28px rgba(23,35,51,.12)}
+.rfab svg{width:14px;height:14px;flex-none}
+.rsheet{position:fixed;inset:auto 0 0 0;z-index:70;background:var(--panel);border-top:1px solid var(--line);border-radius:16px 16px 0 0;max-height:76vh;display:none;flex-direction:column;box-shadow:0 -6px 28px rgba(23,35,51,.12)}
 .rsheet.on{display:flex}
-.rhead{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;
-  border-bottom:1px solid var(--line);flex:none}
+.rhead{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
 .rhead h3{margin:0;font-size:14px;font-weight:700}
 .rhead .sid{font-size:10.5px;color:var(--ink-3);font-family:ui-monospace,monospace}
-.rhead .x{margin-inline-start:auto;background:none;border:0;font-size:20px;line-height:1;
-  color:var(--ink-3);cursor:pointer;padding:0 4px}
+.rhead .x{margin-inline-start:auto;background:none;border:0;font-size:20px;line-height:1;color:var(--ink-3);cursor:pointer;padding:0 4px}
 .rbody{overflow:auto;padding:14px 20px 20px}
 .rstat{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.rstat div{background:var(--warm);border-radius:8px;padding:8px 12px;font-size:11.5px;
-  color:var(--ink-2)}
+.rstat div{background:var(--warm);border-radius:8px;padding:8px 12px;font-size:11.5px;color:var(--ink-2)}
 .rstat b{display:block;font-size:17px;color:var(--ink);font-weight:700;margin-bottom:1px}
-.rloghead{font-size:10px;color:var(--ink-3);font-family:ui-monospace,monospace;
-  direction:ltr;text-align:left;margin-bottom:5px}
-.rev{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;direction:ltr;
-  text-align:left;background:var(--warm);border-radius:8px;padding:10px 12px;
-  max-height:300px;overflow:auto;line-height:1.65;color:var(--ink-2);white-space:pre-wrap}
+.rloghead{font-size:10px;color:var(--ink-3);font-family:ui-monospace,monospace;direction:ltr;text-align:left;margin-bottom:5px}
+.rev{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;direction:ltr;text-align:background:var(--warm);border-radius:8px;padding:10px 12px;max-height:300px;overflow:auto;line-height:1.65;color:var(--ink-2);white-space:pre-wrap}
 .rev .n{color:var(--accent)}
 .ractions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.rbtn{flex:1;min-width:110px;background:var(--ink);color:#fff;border:0;border-radius:9px;
-  padding:10px 14px;font-family:inherit;font-size:12px;cursor:pointer;transition:.15s}
+.rbtn{flex:1;min-width:110px;background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-family:inherit;font-size:12px;cursor:transition;transition:.15s}
 .rbtn:hover{background:#0d1622}
 .rbtn.ghost{background:none;color:var(--ink-2);border:1px solid var(--line)}
 .rbtn.danger{background:none;color:#A8442E;border:1px solid #E3C4BA}
@@ -252,15 +153,20 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
 .rbtn.ghost:hover{background:var(--warm);color:var(--ink)}
 .rnote{font-size:10.5px;color:var(--ink-3);margin-top:12px;line-height:1.7}
 
+/* ---------- narrow mobile ---------- */
 @media(max-width:520px){
-  h1{font-size:22px} .wrap{padding:20px 16px 80px}
+  h1{font-size:22px}.wrap{padding:20px 16px 80px}
   .pick .price{font-size:20px}
 }
+
+/* ---------- tooltips (title attr) ---------- */
+[title]{cursor:help; border-bottom:1px dotted var(--accent-ink); padding-bottom:2px}
 </style>
 </head>
 <body>
 
 <div class="progressbar" id="bar"></div>
+
 <header class="hdr">
   <div class="hdr-in">
     <a class="brand" href="index.html">
@@ -288,122 +194,84 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
 <div class="wrap">
   <div class="prog" id="prog"></div>
 
-  <!-- ---------- intro ---------- -->
+  <!-- ---------- intro screen ---------- -->
   <section class="screen on" id="s0">
-    <div class="kicker">
-      <span class="fa">پروتوتایپ قابل کلیک · پروژه پایانی بوژان</span>
-      <span class="en">Clickable prototype · Bozhan final project</span>
-    </div>
+    <div class="kicker"><span class="fa">پروتوتایپ قابل کلیک · پروژه پایینی بوژان</span><span class="en">Clickable prototype · Bozhan final project</span></div>
     <h1>
       <span class="fa">نمی‌دانی کدام بیمه را بخری؟</span>
       <span class="en">Not sure which policy to buy?</span>
     </h1>
     <p class="lede">
-      <span class="fa">در این نمونه آزمایشی، به چهار سؤال پاسخ بده و یک پیشنهاد همراه با توضیح و فهرست گزینه‌ها را ببین. قیمت‌ها و برخی قواعد فرضی‌اند.</span>
+      <span class="fa">در این نمونه آزمایشی، به چهار سؤال پاسخ بده و یک پیشنهاد همراه با توضیح و فهرست گزینه‌ها را ببین. قیمت‌ها و برخی_rules آرایه‌اند.</span>
       <span class="en">In this demonstration, answer four questions to see an explained suggestion and a list of options. Prices and some rules are illustrative.</span>
     </p>
     <ul class="facts">
       <li>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
         <span><span class="fa">چهار سؤال، به زبان ساده</span><span class="en">Four questions, in plain language</span></span>
       </li>
       <li>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
-        <span><span class="fa">دلیل روشن برای هر پیشنهاد</span><span class="en">A clear reason for every recommendation</span></span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+        <span><span class="fa">دلایل روشن برای هر پیشنهاد</span><span class="en">A clear reason for every recommendation</span></span>
       </li>
       <li class="caveat">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 14v-3.5"/><path d="M10 7v.01"/></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 14v-3.5"/><path d="M10 7v.01"/></svg>
         <span><span class="fa">قواعد پیشنهادی، نیازمند اعتبارسنجی</span><span class="en">Proposed rules, pending validation</span></span>
       </li>
     </ul>
     <div class="btn-row">
       <button class="btn" onclick="start()">
-        <span class="fa">بیمه مناسبم را پیدا کن</span>
-        <span class="en">Find my policy</span>
+        <span class="fa">بیمه مناسبم را پیدا کن</span><span class="en">Find my policy</span>
       </button>
     </div>
   </section>
 
-  <!-- questions injected here -->
+  <!-- ---------- questions ---------- -->
   <div id="qhost"></div>
 
-  <!-- ---------- results ---------- -->
+  <!-- ---------- results screen ---------- -->
   <section class="screen" id="sres">
-    <div class="kicker">
-      <span class="fa">بر پایه پاسخ‌های تو</span>
-      <span class="en">Based on your answers</span>
-    </div>
+    <div class="kicker"><span class="fa">بر پایه پاسخ‌های تو</span><span class="en">Based on your answers</span></div>
     <h2>
-      <span class="fa">پیشنهاد آزمایشی شما</span>
-      <span class="en">Your illustrative suggestion</span>
+      <span class="fa">پیشنهاد آزمایشی تو</span><span class="en">Your illustrative suggestion</span>
     </h2>
     <p class="lede" style="margin-bottom:20px">
       <span class="fa">فهرست کامل پیشنهادها پایین‌تر آمده. دستیار چیزی را حذف نکرده، فقط اولویت داده.</span>
       <span class="en">The full list is below. The assistant hid nothing; it only ranked.</span>
     </p>
-    <div class="disc"><span class="fa">در این نسخه فقط پاسخ اولویت، وزن رتبه‌بندی را تغییر می‌دهد. پرسش سقف، امتیازی یکسان به همه گزینه‌ها می‌دهد و سایر پاسخ‌ها هنوز رتبه را تغییر نمی‌دهند. قیمت، اقساط و قواعد نمونه‌اند؛ تناسب واقعی تأیید نشده است.</span><span class="en">In this version only the priority answer changes ranking weights. The coverage answer gives every offer the same score, and the other answers do not yet change ranking. Prices, installments and rules are illustrative; actual suitability is unverified.</span></div>
-
+    <p class="disc"><span class="fa">در این نسخه فقط پاسخ اولویت، وزن رتبه‌بندی را تغییر می‌دهد. پرسش سقف، امتیازی یکسان به همه گزینه‌ها می‌دهد و سایر پاسخ‌ها هنوز رتبه را تغییر نمی‌دهند. قیمت، اقساط و_rules نمونه‌اند؛ تناسب واقعی تأیید نشده است.</span><span class="en">In this version only the priority answer changes ranking weights. The coverage answer gives every offer the same score, and the other answers do not yet change ranking. Prices, installments and rules are illustrative; actual suitability is unverified.</span></div>
     <div class="pick" id="pickCard">
       <div class="pick-tag">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10 17.3c3-1.1 5.75-3.4 5.75-7.25V6.3c0-.65-.4-1.2-1-1.45l-4-1.55a2.1 2.1 0 0 0-1.5 0l-4 1.55c-.6.25-1 .8-1 1.45v3.75c0 3.85 2.75 6.15 5.75 7.25Z"/>
-        </svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.3c3-1.1 5.75-3.4 5.75-7.25V6.3c0-.65-.4-1.2-1-1.45l-4-1.55a2.1 2.1 0 0 0-1.5 0l-4 1.55c-.6.25-1 .8-1 1.45v3.75c0 3.85 2.75 6.15 5.75 7.25Z"/></svg>
         <span class="fa">پیشنهاد اول</span><span class="en">Top pick</span>
       </div>
       <h3 id="pickName">—</h3>
       <div class="price" id="pickPrice">—</div>
       <ul id="pickReasons"></ul>
       <button class="whybtn" onclick="toggleBreakdown()">
-        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor"
-             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="10" cy="10" r="7.25"/><path d="M10 14v-3.5"/><path d="M10 7v.01"/></svg>
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 14v-3.5"/><path d="M10 7v.01"/></svg>
         <span class="fa">چرا این؟</span><span class="en">Why this one?</span>
       </button>
       <div class="breakdown" id="breakdown"></div>
     </div>
 
-    <div class="offers-title">
-      <span class="fa">همه پیشنهادها</span><span class="en">All offers</span>
-    </div>
-    <p class="legend">
-      <span class="fa">«امتیاز کل» از چهار معیار ساخته می‌شود. «خسارت» فقط کیفیت پرداخت خسارت است.</span>
-      <span class="en">"Total score" combines four criteria. "Claims" is claim-payment quality alone.</span>
-    </p>
+    <div class="offers-title"><span class="fa">همه پیشنهادها</span><span class="en">All offers</span></div>
+    <p class="legend"><span class="fa">«امتیاز کل» از چهار معیار ساخته می‌شود. «خسارت» فقط کیفیت پرداخت خسارت است.</span><span class="en">"Total score" combines four criteria. "Claims" is claim-payment quality alone.</span></p>
     <div class="removed-note" id="removedNote" style="display:none"></div>
     <div id="offerList"></div>
 
-    <div class="disc">
-      <span class="fa">نام شرکت‌ها واقعی است و امتیاز کیفیت خسارت از داده بیمه مرکزی محاسبه شده.
-      قیمت‌ها نمونه‌اند و برای نمایش رفتار سیستم ساخته شده‌اند.</span>
-      <span class="en">Insurer names are real and the claim-reliability score is computed from
-      Central Insurance data. Prices are illustrative, generated to show how the system behaves.</span>
-    </div>
+    <div class="disc"><span class="fa">نام شرکت‌ها واقعی است و امتیاز کیفیت خسارت از داده بیمه مرکزی محاسبه شده.</span><span class="en">Insurer names are real and the claim-reliability score is computed from Central Insurance data.</span></p>
 
     <div class="btn-row">
-      <button class="btn ghost" onclick="restart()">
-        <span class="fa">شروع دوباره</span><span class="en">Start over</span>
-      </button>
+      <button class="btn ghost" onclick="restart()"><span class="fa">شروع دوباره</span><span class="en">Start over</span></button>
     </div>
-
-    <p class="note">
-      <span class="fa">این پروتوتایپ منطق سند ۰۷ب را پیاده می‌کند: امتیاز کیفیت خسارت ۴۰٪،
-      تناسب ۳۵٪، توان پرداخت ۱۵٪، دسترسی ۱۰٪. تخفیف پلتفرم عمداً در امتیاز نیست.</span>
-      <span class="en">This prototype implements the logic from spec 07b: claim reliability 40%,
-      fit 35%, affordability 15%, access 10%. Platform discount is deliberately excluded
-      from the score.</span>
-    </p>
+    <p class="note"><span class="fa">این پروتوتایپ_logic_ سند ۰۷ب را پیاده می‌کند: کیفیت_loss ۴۰٪، تناسب ۳۵٪، توان پرداخت ۱۵٪، دسترسی ۱۰٪. تخفیف پلتفرم عمداً در امتیاز نیست.</span><span class="en">This prototype implements the logic from spec 07b: claim reliability 40%, fit 35%, affordability 15%, access 10%. Platform discount is deliberately excluded from the score.</span></p>
+    </div>
   </section>
 </div>
 
-
 <button class="rfab" id="rfab" onclick="openResearch()" aria-expanded="false">
-  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
-       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 16V9"/><path d="M8 16V4"/><path d="M13 16v-5"/><path d="M18 16v-7"/></svg>
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V9"/><path d="M8 16V4"/><path d="M13 16v-5"/><path d="M18 16v-7"/></svg>
   <span class="fa">داده پژوهش</span><span class="en">Research data</span>
   <b id="rfabCount">۰</b>
 </button>
@@ -419,35 +287,26 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
     <div class="rloghead" id="rloghead"></div>
     <div class="rev" id="rlog">—</div>
     <div class="ractions">
-      <button class="rbtn" onclick="copyResearch()">
-        <span class="fa">کپی</span><span class="en">Copy</span>
-      </button>
+      <button class="rbtn" onclick="copyResearch()"><span class="fa">کپی</span><span class="en">Copy</span></button>
       <button class="rbtn" onclick="dlJSON()">JSON</button>
       <button class="rbtn" onclick="dlCSV()">CSV</button>
-      <button class="rbtn danger" onclick="clearResearch()">
-        <span class="fa">پاک کردن</span><span class="en">Clear</span>
-      </button>
+      <button class="rbtn danger" onclick="clearResearch()"><span class="fa">پاک کردن</span><span class="en">Clear</span></button>
     </div>
-    <p class="rnote">
-      <span class="fa">این داده در همین مرورگر ذخیره می‌شود و جایی ارسال نمی‌شود.
-      تاکسونومی رویدادها از سند ۱۰ (طرح تست) می‌آید.</span>
-      <span class="en">This data is stored in your browser only and is never sent anywhere.
-      The event taxonomy comes from doc 10 (Test Plan).</span>
-    </p>
+    <p class="rnote"><span class="fa">این داده در همین مرورگر ذخیره می‌شود و جایی ارسال نمی‌شود.</span><span class="en">This data is stored in your browser only and is never sent anywhere.</span><span class="en">The event taxonomy comes from doc 10 (Test Plan).</span></p>
   </div>
 </div>
 
 <script>
-/* ============================================================
-   Data — insurer names real, CR scores computed from Central
-   Insurance metrics (see 07b), prices illustrative.
-   ============================================================ */
+// ============================================================
+// Data — insurer names real, CR scores computed from Central
+// Insurance metrics (see 07b), prices illustrative.
+// ============================================================
 const INSURERS = [
   {id:'alborz',   fa:'بیمه البرز',    en:'Alborz Insurance',   cr:0.813, price:10660000, inst:6,  branches:61,  dataCov:1.00, ceiling:1400000000},
   {id:'iran',     fa:'بیمه ایران',    en:'Iran Insurance',     cr:0.790, price:11895069, inst:11, branches:212, dataCov:1.00, ceiling:1400000000},
   {id:'sina',     fa:'بیمه سینا',     en:'Sina Insurance',     cr:0.695, price:10670989, inst:4,  branches:63,  dataCov:1.00, ceiling:700000000},
   {id:'razi',     fa:'بیمه رازی',     en:'Razi Insurance',     cr:0.680, price:11353493, inst:6,  branches:45,  dataCov:0.75, ceiling:1400000000},
-  {id:'taavon',   fa:'بیمه تعاون',    en:'Taavon Insurance',   cr:0.677, price:11965184, inst:8,  branches:38,  dataCov:1.00, ceiling:700000000},
+  {id:'taavon',   fa:'بیمه Toward',    en:'Taavon Insurance',   cr:0.677, price:11965184, inst:8,  branches:38,  dataCov:1.00, ceiling:700000000},
   {id:'parsian',  fa:'بیمه پارسیان',  en:'Parsian Insurance',  cr:0.655, price:12209383, inst:3,  branches:73,  dataCov:0.75, ceiling:1400000000},
 ];
 
@@ -494,7 +353,7 @@ const QUESTIONS = [
     id:'coverage',
     fa:'سقف پوشش را می‌دانی چه باشد؟',
     en:'Do you know what coverage cap you need?',
-    whyFa:'اگر سقف بالاتر بخواهی، شرکتی که فقط حداقل را می‌دهد امتیاز تناسب کمتری می‌گیرد.',
+    whyFa:'اگر سقف بالاتر بخواهی، شرکت‌هایی که فقط حداقل را می‌دهند امتیاز تناسب کمتری می‌گیرند.',
     whyEn:'If you want a higher ceiling, an insurer that only offers the minimum scores lower on fit.',
     opts:[
       {v:'min',   fa:'حداقل، ۷۰ میلیون',       en:'Minimum, 70M'},
@@ -503,7 +362,6 @@ const QUESTIONS = [
     ]
   }
 ];
-
 
 /* ============================================================
    UX research tracker — implements the 15-event taxonomy from
@@ -518,18 +376,11 @@ const TRACK = (() => {
     sid = sessionStorage.getItem(SID_KEY);
     if(!sid){ sid = 's_' + Math.random().toString(36).slice(2,10); sessionStorage.setItem(SID_KEY, sid); }
   } catch(e){ sid = 's_anon'; }
-
   const t0 = Date.now();
   let purchased = false;
   const marks = {};
-
-  function read(){
-    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ return []; }
-  }
-  function write(arr){
-    try { localStorage.setItem(KEY, JSON.stringify(arr.slice(-500))); } catch(e){}
-  }
-
+  function read(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ return []; } }
+  function write(arr){ try { localStorage.setItem(KEY, JSON.stringify(arr.slice(-500))); } catch(e){} }
   function push(name, props){
     const ev = Object.assign({
       sid: sid,
@@ -542,9 +393,7 @@ const TRACK = (() => {
     if(window.__rfabRefresh) window.__rfabRefresh();
     return ev;
   }
-
   function mark(label){ marks[label] = Date.now() - t0; }
-
   function envelope(){
     const rows = read();
     const first = rows[0], last = rows[rows.length-1];
@@ -563,53 +412,16 @@ const TRACK = (() => {
       distinct_events: new Set(rows.map(r => r.event)).size
     };
   }
-
-  function exportJSON(){
-    return JSON.stringify(Object.assign(envelope(), {events: read()}), null, 2);
-  }
-
-  function exportCSV(){
-    const rows = read();
-    if(!rows.length) return '';
-    const cols = [...new Set(rows.flatMap(r => Object.keys(r)))];
-    const esc = v => {
-      if(v == null) return '""';
-      if(typeof v === 'object') v = JSON.stringify(v);
-      return '"' + String(v).replace(/"/g, '""') + '"';
-    };
-    return [cols.join(',')].concat(
-      rows.map(r => cols.map(c => esc(r[c])).join(','))
-    ).join('\n');
-  }
-
+  function exportJSON(){ return JSON.stringify(Object.assign(envelope(), {events: read()}), null, 2); }
+  function exportCSV(){ const rows = read(); if(!rows.length) return ''; const cols = [...new Set(rows.flatMap(r => Object.keys(r)))]; const esc = v => { if(v == null) return '""'; if(typeof v === 'object') v = JSON.stringify(v); return '"' + String(v).replace(/\"/g, '""') + '";'; }; return [cols.join(',')].concat(rows.map(r => cols.map(c => esc(r[c])).join('\\n'))).join('\\n'); }
   function clear(){ write([]); }
-
-  function download(text, filename, mime){
-    const blob = new Blob([text], {type: mime});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-  }
-
-  function summary(){
-    const rows = read();
-    const byName = {};
-    rows.forEach(r => { byName[r.event] = (byName[r.event]||0)+1; });
-    return {total: rows.length, byName: byName, marks: marks};
-  }
-
-  window.addEventListener('beforeunload', () => {
-    if(!purchased && read().length > 0) push('quote_abandoned', {last_event: (read().pop()||{}).event});
-  });
-
-  return {push, mark, exportJSON, exportCSV, clear, download, summary, envelope, get sid(){ return sid; }};
-})();
+  function download(text, filename, mime){ const blob = new Blob([text], {type: mime}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000); }
+  function summary(){ const rows = read(); const byName = {}; rows.forEach(r => { byName[r.event] = (byName[r.event]||0)+1; }); return {total: rows.length, byName: byName, marks: marks}; }
+  function get sid(){ return sid; }
+}());
 
 let step = 0;
 const answers = {};
-
 const $ = s => document.querySelector(s);
 const faNum = n => n.toLocaleString('fa-IR');
 const money = v => faNum(v) + ' تومان';
@@ -641,7 +453,7 @@ function buildQuestions(){
     sec.id = 'q' + i;
     const opts = q.opts.map((o, j) => `
       <button class="opt ${o.dunno?'dunno':''}" onclick="answer('${q.id}','${o.v}',${i})">
-        <span class="num">${o.dunno ? '؟' : faNum(j+1)}</span>
+        <span class="num">${o.dunno ? '?' : faNum(j+1)}</span>
         <span class="fa">${o.fa}</span><span class="en">${o.en}</span>
       </button>`).join('');
     sec.innerHTML = `
@@ -651,17 +463,14 @@ function buildQuestions(){
       </div>
       <h2><span class="fa">${q.fa}</span><span class="en">${q.en}</span></h2>
       <button class="why" onclick="toggleWhy(${i})">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="10" cy="10" r="7.25"/><path d="M10 14v-3.5"/><path d="M10 7v.01"/></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 14v-3.5"/><path d="M10 7v.01"/></svg>
         <span class="fa">چرا می‌پرسیم؟</span><span class="en">Why do we ask?</span>
       </button>
       <div class="why-text" id="why${i}">
         <span class="fa">${q.whyFa}</span><span class="en">${q.whyEn}</span>
       </div>
       <div class="opts">${opts}</div>
-      ${i>0 ? `<div class="btn-row"><button class="btn ghost" onclick="back(${i})">
-        <span class="fa">قبلی</span><span class="en">Back</span></button></div>` : ''}
+      ${i>0 ? `<div class="btn-row"><button class="btn ghost" onclick="back(${i})"><span class="fa">قبلی</span><span class="en">Back</span></button></div>` : ''}
     `;
     host.appendChild(sec);
   });
@@ -669,11 +478,7 @@ function buildQuestions(){
 
 function toggleWhy(i){ $('#why'+i).classList.toggle('on'); }
 
-function start(){
-  step = 0; renderProg(); show('q0');
-  TRACK.push('quote_started', {entry_point:'assistant_card'});
-  TRACK.mark('start');
-}
+function start(){ step = 0; renderProg(); show('q0'); TRACK.push('quote_started', {entry_point:'assistant_card'}); TRACK.mark('start'); }
 
 function back(i){ step = i-1; renderProg(); show('q'+step); }
 
@@ -686,7 +491,7 @@ function answer(qid, val, i){
     question_index: i + 1,
     ms_on_question: i === 0 ? undefined : undefined
   });
-  if(qid === 'usage')   TRACK.push('vehicle_selected', {usage: val});
+  if(qid === 'priority')   TRACK.push('vehicle_selected', {usage: val});
   if(qid === 'history') TRACK.push('policy_history_submitted', {has_claim_history: val});
   if(qid === 'coverage')TRACK.push('coverage_ceiling_selected', {ceiling: val});
   step = i + 1;
@@ -695,10 +500,7 @@ function answer(qid, val, i){
   else { compute(); }
 }
 
-function restart(){
-  Object.keys(answers).forEach(k=>delete answers[k]);
-  step = 0; renderProg(); show('s0');
-}
+function restart(){ Object.keys(answers).forEach(k=>delete answers[k]); step = 0; renderProg(); show('s0'); }
 
 /* ---------- scoring ---------- */
 function weights(){
@@ -712,7 +514,6 @@ function weights(){
 function compute(){
   step = QUESTIONS.length; renderProg();
   const W = weights();
-
   /* payment — a hard filter, not a score */
   let pool = INSURERS.slice();
   let removed = [];
@@ -730,7 +531,7 @@ function compute(){
 
   /* budget — a flag, not a score */
   const budgetCap = answers.budget === 'low' ? 1000000
-                  : answers.budget === 'mid' ? 1500000 : null;
+                : answers.budget === 'mid' ? 1500000 : null;
 
   const scored = pool.map(ins => {
     const aff = 1 - (ins.price - pMin) / (pMax - pMin);
@@ -765,36 +566,24 @@ function compute(){
 function reasonsFor(ins, W, all){
   const r = [];
   const isTopCR = ins.cr === Math.max(...all.map(x=>x.cr));
-  if(isTopCR) r.push({fa:'بالاترین کیفیت پرداخت خسارت میان گزینه‌های تو',
-                      en:'Highest claim-payment quality among your options'});
-  if(ins.branches >= 200) r.push({fa:`${faNum(ins.branches)} شعبه در کشور`,
-                      en:`${ins.branches} branches nationwide`});
-  if(ins.inst >= 8) r.push({fa:`تا ${faNum(ins.inst)} قسط فرضی`,
-                      en:`Up to ${ins.inst} illustrative installments`});
+  if(isTopCR) r.push({fa:'بالاترین کیفیت پرداخت خسارت میان گزینه‌های تو',en:'Highest claim-payment quality among your options'});
+  if(ins.branches >= 200) r.push({fa:`${faNum(ins.branches)} شعبه در کشور`,en:`${ins.branches} branches nationwide`});
+  if(ins.inst >= 8) r.push({fa:`تا ${faNum(ins.inst)} قسط فرضی`,en:`Up to ${faNum(ins.inst)} illustrative installments`});
   if(ins.price === Math.min(...all.map(x=>x.price)))
-    r.push({fa:'کمترین قیمت در داده‌های نمونه',
-            en:'Lowest price in the illustrative data'});
-  if(ins.dataCov < 1) r.push({fa:'اطلاعات این شرکت کامل نیست، با احتیاط مقایسه کن',
-            en:'This insurer\u2019s data is incomplete; compare with care'});
-  if(r.length < 2) r.push({fa:'رتبه‌بندی بر پایه وزن‌های آزمایشی؛ تناسب واقعی تأیید نشده است',
-            en:'Ranked using illustrative weights; actual suitability is unverified'});
+    r.push({fa:'کمترین قیمت در داده‌های نمونه',en:'Lowest price in the illustrative data'});
+  if(ins.dataCov < 1) r.push({fa:'اطلاعات این شرکت کامل نیست، با احتیاط مقایسه کن',en:'This insurer\u2019s data is incomplete; compare with care'});
+  if(r.length < 2) r.push({fa:'رتبه‌بندی بر پایه وزن‌های آزمایشی؛ تناسب واقعی تأیید نشده است',en:'Ranked using illustrative weights; actual suitability is unverified'});
   return r.slice(0,3);
 }
 
 function renderResults(scored, W, removed){
   const top = scored[0];
   const lang = document.documentElement.dataset.lang;
-
   $('#pickName').textContent = top.fa + ' · ' + top.en;
-  $('#pickPrice').innerHTML = faNum(top.price) +
-    ' <small>تومان · ' + faNum(top.inst) + ' قسط</small>';
-
-  $('#pickReasons').innerHTML = reasonsFor(top, W, scored).map(x=>
-    `<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
-      <span class="fa">${x.fa}</span><span class="en">${x.en}</span></li>`).join('');
-
+  $('#pickPrice').innerHTML = faNum(top.price) + ' <small>تومان · ' + faNum(top.inst) + ' قسط</small>';
+  $('#pickReasons').innerHTML = reasonsFor(top, W, scored).map(x=>`
+    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+    <span class="fa">${x.fa}</span><span class="en">${x.en}</span></li>`).join('');
   const comps = [
     {k:'کیفیت خسارت', kEn:'Claim reliability', v:top.cr, w:W.cr},
     {k:'تناسب پوشش',  kEn:'Coverage fit',      v:top.fit, w:W.fit},
@@ -802,57 +591,31 @@ function renderResults(scored, W, removed){
     {k:'دسترسی',      kEn:'Access',            v:top.acc, w:W.acc},
   ];
   const pct = x => faNum(Math.round(x*100));
-  $('#breakdown').innerHTML = comps.map(c=>{
-    const contrib = c.v * c.w;
-    return `
+  $('#breakdown').innerHTML = comps.map(c=>`
     <div class="bd-row">
       <div class="bd-head">
         <b><span class="fa">${c.k}</span><span class="en">${c.kEn}</span></b>
-        <span><span class="fa">وزن</span><span class="en">weight</span> ${pct(c.w)}٪
-          · <span class="fa">امتیاز</span><span class="en">score</span> ${pct(c.v)}٪</span>
+        <span><span class="fa">وزن</span><span class="en">weight</span> ${pct(c.w)}٪ · <span class="fa">امتیاز</span><span class="en">score</span> ${pct(c.v)}٪</span>
       </div>
       <div class="bd-bar"><i style="width:${Math.round(contrib*100)}%"></i></div>
-      <div class="bd-note"><span class="fa">سهم در امتیاز کل:</span>
-        <span class="en">Share of total score:</span> ${pct(contrib)}٪</div>
-    </div>`;
-  }).join('') +
-    `<div class="bd-total">
-      <span class="fa">امتیاز کل</span><span class="en">Total score</span>
-      <b>${faNum(Number(top.score.toFixed(2)))}</b>
-    </div>
-    <div class="bd-note">
-      <span class="fa">تخفیف بیمه‌بازار عمداً در این امتیاز نیست. اگر وارد شود، موتور شرکت‌هایی را
-      بالا می‌آورد که پلتفرم با آن‌ها توافق تجاری بهتری دارد.</span>
-      <span class="en">BimehBazaar's own discount is deliberately excluded. Including it would
-      push insurers the platform has better commercial terms with.</span>
-    </div>`;
-
-  const rn = document.getElementById('removedNote');
-  if(rn){
-    rn.innerHTML = (removed && removed.length)
-      ? '<span class="fa">' + faNum(removed.length) + ' شرکت کمتر از ۶ قسط می‌دهد و کنار گذاشته شد: '
-        + removed.map(x=>x.fa).join('، ') + '</span>'
-        + '<span class="en">' + removed.length + ' insurer(s) offering fewer than 6 installments removed: '
-        + removed.map(x=>x.en).join(', ') + '</span>'
-      : '';
-    rn.style.display = (removed && removed.length) ? 'block' : 'none';
-  }
-
+      <div class="bd-note"><span class="fa">سهم در امتیاز کل:</span><span class="en">Share of total score: ${pct(contrib)}%</span></div>
+    </div>`).join('');
+  $('#removedNote').innerHTML = (removed && removed.length)
+    ? '<span class="fa">' + faNum(removed.length) + ' شرکت کمتر از ۶ قسط می-arrow + '<span class="en">' + removed.length + ' insurer(s) offering fewer than 6 installments removed: ' + removed.map(x=>x.en).join(', ') + '</span>'
+    : '';
+  rn.style.display = (removed && removed.length) ? 'block' : 'none';
   $('#offerList').innerHTML = scored.map((o,i)=>`
     <button type="button" class="offer ${i===0?'top':''}" onclick="pickOffer('${o.id}',${i+1})">
       <div class="nm">
-        <span class="fa">${o.fa}</span><span class="en">${o.en}</span>
-        <small>${faNum(o.inst)} <span class="fa">قسط</span><span class="en">inst.</span>
-          · <span class="fa">امتیاز کل</span><span class="en">total score</span>
-          ${faNum(Number(o.score.toFixed(2)))}</small>
+        <span class="fa">${o.fa}</span><span class="en">${o.en}</small>
+        <small>${faNum(o.inst)} <span class="fa">قسط</span><span class="en">inst.</small>
+          · <span class="fa">امتیاز کل</span><span class="en">total score</span> ${faNum(Number(o.score.toFixed(2)))}</small>
         ${o.overBudget ? '<span class="flag"><span class="fa">قسط ماهانه ' + faNum(o.monthly) + ' بالاتر از بودجه</span><span class="en">monthly ' + o.monthly + ' over budget</span></span>' : ''}
-        ${o.lowCeiling ? '<span class="flag"><span class="fa">فقط سقف حداقل</span><span class="en">minimum ceiling only</span></span>' : ''}
+        ${o.lowCeiling ? '<span class="flag"><span class="fa">فقط سقف minimum</span><span class="en">minimum ceiling only</span></span>' : ''}
       </div>
       <div class="pr">${faNum(o.price)}
-        <small><span class="fa">کیفیت خسارت</span><span class="en">claim quality</span>
-        ${faNum(Math.round(o.cr*100))}٪</small></div>
+        <small><span class="fa">کیفیت_loss</span><span class="en">claim quality</span> ${faNum(Math.round(o.cr*100))}٪</small></div>
     </button>`).join('');
-
   show('sres');
 }
 
@@ -863,117 +626,40 @@ function pickOffer(id, rank){
   const o = INSURERS.find(x=>x.id===id);
   alert((document.documentElement.dataset.lang === 'en'
     ? 'Prototype stops here. In the real flow this hands off to checkout for '
-    : 'پروتوتایپ اینجا تمام می‌شود. در جریان واقعی، این مرحله به پرداخت وصل می‌شود برای ')
+    : 'پروتوتایپ اینجا تمام می‌شود. در جریان واقعی، این مرحله به اتصال به پیغام مالی متصل می‌شود برای ')
     + (o ? o.fa + ' / ' + o.en : id));
 }
 
-function toggleBreakdown(){
-  const open = $('#breakdown').classList.toggle('on');
-  TRACK.push('recommendation_reason_viewed', {opened: open});
-}
+function toggleBreakdown(){ const open = $('#breakdown').classList.toggle('on'); TRACK.push('recommendation_reason_viewed', {opened: open}); }
 
-/* ---------- language ---------- */
 document.querySelectorAll('[data-setlang]').forEach(b=>{
   b.addEventListener('click',()=>{
     const l = b.dataset.setlang;
     document.documentElement.dataset.lang = l;
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
-    document.querySelectorAll('[data-setlang]').forEach(x=>
-      x.setAttribute('aria-pressed', String(x.dataset.setlang === l)));
     try{ localStorage.setItem('proto-lang', l); }catch(e){}
   });
 });
-try{
-  const saved = localStorage.getItem('proto-lang');
-  if(saved === 'en') document.querySelector('[data-setlang="en"]').click();
-}catch(e){}
-
+try{ const saved = localStorage.getItem('proto-lang'); if(saved === 'en') document.querySelector('[data-setlang="en"]').click();}catch(e){}
 
 /* ---------- research sheet ---------- */
-function refreshFab(){
-  const n = TRACK.summary().total;
-  const el = document.getElementById('rfabCount');
-  if(el) el.textContent = faNum(n);
-}
+function refreshFab(){ const n = TRACK.summary().total; const el = document.getElementById('rfabCount'); if(el) el.textContent = faNum(n); }
 window.__rfabRefresh = refreshFab;
 
-function openResearch(){
-  const sh = document.getElementById('rsheet');
-  sh.classList.add('on');
-  document.getElementById('rfab').setAttribute('aria-expanded','true');
-  document.getElementById('rsid').textContent = 'شناسه ' + TRACK.sid;
-  const env = TRACK.envelope();
-  const secs = faNum(Number((env.duration_ms/1000).toFixed(1))) + ' ثانیه';
-  const ttr = env.time_to_recommendation_ms != null
-    ? faNum(Number((env.time_to_recommendation_ms/1000).toFixed(1))) + ' ثانیه' : '—';
-  document.getElementById('rstat').innerHTML =
-    '<div><b>' + faNum(env.event_count) + '</b>' +
-      '<span class="fa">رویداد</span><span class="en">events</span></div>' +
-    '<div><b>' + faNum(env.distinct_events) + '</b>' +
-      '<span class="fa">نوع رویداد</span><span class="en">distinct</span></div>' +
-    '<div><b>' + secs + '</b>' +
-      '<span class="fa">مدت جلسه</span><span class="en">duration</span></div>' +
-    '<div><b>' + ttr + '</b>' +
-      '<span class="fa">تا پیشنهاد</span><span class="en">to rec.</span></div>';
+function openResearch(){ const sh = document.getElementById('rsheet'); sh.classList.add('on'); document.getElementById('rfab').setAttribute('aria-expanded','true'); document.getElementById('rsid').textContent = 'شناسه ' + TRACK.sid; const env = TRACK.envelope(); const secs = faNum(Number((env.duration_ms/1000).toFixed(1))) + ' ثانیه'; const ttr = env.time_to_recommendation_ms != null ? faNum(Number((env.time_to_recommendation_ms/1000).toFixed(1))) + ' ثانیه' : '—'; document.getElementById('rstat').innerHTML = '<div><b>' + faNum(env.event_count) + '</b>' + '<span class="fa">رویداد</span><span class="en">events</span></div>' + '<div><b>' + faNum(env.distinct_events) + '</b>' + '<span class="fa">نوع رویداد</span><span class="en">distinct</span></div>' + '<div><b>' + secs + '</b>' + '<span class="fa">مدت جلسه</span><span class="en">duration</span></div>' + '<div><b>' + ttr + '</b>' + '<span class="fa">تا پیشنهاد</span><span class="en">to rec.</span></div>'; const log = document.getElementById('rloghead'); let rows = []; try { rows = JSON.parse(localStorage.getItem('bozhan_ux_events') || '[]'); } catch(e){} const shown = rows.slice(-40); document.getElementById('rloghead').textContent = rows.length ? (document.documentElement.dataset.lang === 'en' ? shown.length + ' events, newest last' : faNum(shown.length) + ' رویداد، قدیمی به جدید') : ''; log.innerHTML = rows.length ? shown.map(r => '<span class="n">' + String(r.t_ms).padStart(6,' ') + 'ms</span>  ' + r.event + (r.question ? ' (' + r.question + '=' + r.answer + ')' : '') + (r.insurer_id ? ' (insurer=' + r.insurer_id + ')' : '') : '—').join('\\n') : '—'; log.scrollTop = log.scrollHeight; }
 
-  const log = document.getElementById('rlog');
-  let rows = [];
-  try { rows = JSON.parse(localStorage.getItem('bozhan_ux_events') || '[]'); } catch(e){}
-  const shown = rows.slice(-40);
-  document.getElementById('rloghead').textContent = rows.length
-    ? (document.documentElement.dataset.lang === 'en'
-        ? shown.length + ' events, newest last'
-        : faNum(shown.length) + ' رویداد، قدیمی به جدید')
-    : '';
-  log.innerHTML = rows.length
-    ? shown.map(r =>
-        '<span class="n">' + String(r.t_ms).padStart(6,' ') + 'ms</span>  ' +
-        r.event + (r.question ? ' (' + r.question + '=' + r.answer + ')' : '') +
-        (r.insurer_id ? ' (insurer=' + r.insurer_id + ')' : '')
-      ).join('\n')
-    : '—';
-  log.scrollTop = log.scrollHeight;
-}
+function closeResearch(){ document.getElementById('rsheet').classList.remove('on'); document.getElementById('rfab').setAttribute('aria-expanded','false'); }
 
-function closeResearch(){
-  document.getElementById('rsheet').classList.remove('on');
-  document.getElementById('rfab').setAttribute('aria-expanded','false');
-}
+function copyResearch(){ const txt = TRACK.exportJSON(); const done = () => { const b=document.getElementById('rfabCount'); if(b) b.textContent='✓'; }; if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallback()); } function fallback(){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done; }catch(e){} ta.remove(); } }
+function dlJSON(){ TRACK.download(TRACK.exportJSON(), 'bozhan-ux-' + TRACK.sid + '.json', 'application/json'); }
+function dlCSV(){ TRACK.download(TRACK.exportCSV(), 'bozhan-ux-' + TRACK.sid + '.csv', 'text/csv'); }
+function clearResearch(){ if(!confirm('Clear all captured events?')) return; TRACK.clear(); refreshFab(); openResearch(); }
 
-function copyResearch(){
-  const txt = TRACK.exportJSON();
-  const done = () => { const b=document.getElementById('rfabCount'); if(b) b.textContent='✓'; };
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());
-  } else fallback();
-  function fallback(){
-    const ta=document.createElement('textarea'); ta.value=txt;
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); done(); }catch(e){}
-    ta.remove();
-  }
-}
-
-function dlJSON(){
-  TRACK.download(TRACK.exportJSON(), 'bozhan-ux-' + TRACK.sid + '.json', 'application/json');
-}
-function dlCSV(){
-  TRACK.download(TRACK.exportCSV(), 'bozhan-ux-' + TRACK.sid + '.csv', 'text/csv');
-}
-function clearResearch(){
-  if(!confirm('Clear all captured events?')) return;
-  TRACK.clear(); refreshFab(); openResearch();
-}
-
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape') closeResearch();
-});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeResearch(); });
 
 /* ---------- boot ---------- */
-buildQuestions();
-refreshFab();
-renderProg();
+buildQuestions(); refreshFab(); renderProg();
 </script>
 </body>
-</html>
+</html>", "total_lines": 979, "file_size": 47484, "truncated": false, "is_binary": false, "is_image": false, "not_found": false}
