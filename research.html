@@ -158,14 +158,14 @@ html[data-lang="en"] .cta svg.fwd{transform:scaleX(-1)}
   background:var(--accent-soft); color:var(--accent-ink); border:1px solid var(--accent-line);
 }
 .chapter-part{font-size:11px; color:var(--ink-3); margin-bottom:3px; font-weight:500}
-.chapter-head h1{font-size:25px; margin:0; font-weight:700; letter-spacing:-.5px; line-height:1.4}
+.chapter-head h2{font-size:25px; margin:0; font-weight:700; letter-spacing:-.5px; line-height:1.4}
 .chapter-body{max-width:var(--prose)}
-.chapter-body h2{
+.chapter-body h3{
   font-size:18.5px; margin:38px 0 12px; font-weight:700; letter-spacing:-.3px;
   padding-bottom:9px; border-bottom:1px solid var(--line-2); scroll-margin-top:92px;
 }
-.chapter-body h3{font-size:15.5px; margin:26px 0 9px; font-weight:600}
-.chapter-body h4{font-size:14px; margin:20px 0 7px; font-weight:600; color:var(--ink-2)}
+.chapter-body h4{font-size:15.5px; margin:26px 0 9px; font-weight:600}
+.chapter-body h5{font-size:14px; margin:20px 0 7px; font-weight:600; color:var(--ink-2)}
 .chapter-body p{margin:0 0 15px; line-height:1.95}
 .chapter-body ul,.chapter-body ol{margin:0 0 16px; padding-inline-start:22px}
 .chapter-body li{margin-bottom:7px; line-height:1.9}
@@ -175,6 +175,8 @@ html[data-lang="en"] .cta svg.fwd{transform:scaleX(-1)}
 .chapter-body hr{border:0; height:1px; background:var(--line); margin:30px 0}
 
 /* ---------- tables ---------- */
+.table-wrap{overflow-x:auto; max-width:100%; margin:0 0 22px; border:1px solid var(--line); border-radius:10px; background:var(--panel); -webkit-overflow-scrolling:touch}
+.table-wrap table{margin:0; border:0; border-radius:0; min-width:100%}
 .chapter-body table,.datatable{
   width:100%; border-collapse:collapse; margin:0 0 22px; font-size:13px;
   background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;
@@ -305,7 +307,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   .hero{padding:40px 0 30px}
   .author{flex-direction:column; padding:22px}
   .chart-card{padding:16px}
-  .chapter-head h1{font-size:21px}
+  .chapter-head h2{font-size:21px}
   .document-intro{padding-inline:4%}
   .document-layout{display:block; padding-inline:4%}
   .document-layout .toc{position:static; max-height:none; margin-bottom:30px}
@@ -369,21 +371,21 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   بازه: ۱۳۹۸/۰۶ تا ۱۴۰۴/۰۷.</span>
   <span class="en">737 raw reviews scraped from BimehBazaar's insurer pages; 714 valid remained.
   Range: 1398/06 to 1404/07.</span></p>
-  <table class="datatable"><thead><tr>
+  <div class="table-wrap"><table class="datatable"><thead><tr>
     <th><span class="fa">شرکت</span><span class="en">Insurer</span></th>
     <th><span class="fa">تعداد نظر</span><span class="en">Reviews</span></th></tr></thead>
-    <tbody><tr><td><span class="fa">تجارت نو</span><span class="en">Tejarat-No</span></td><td>219</td></tr><tr><td><span class="fa">ایران</span><span class="en">Iran</span></td><td>158</td></tr><tr><td><span class="fa">تعاون</span><span class="en">Taavon</span></td><td>127</td></tr><tr><td><span class="fa">رازی</span><span class="en">Razi</span></td><td>66</td></tr><tr><td><span class="fa">پارسیان</span><span class="en">Parsian</span></td><td>51</td></tr><tr><td><span class="fa">البرز</span><span class="en">Alborz</span></td><td>30</td></tr><tr><td><span class="fa">سینا</span><span class="en">Sina</span></td><td>23</td></tr><tr><td><span class="fa">آسیا</span><span class="en">Asia</span></td><td>21</td></tr><tr><td><span class="fa">دانا</span><span class="en">Dana</span></td><td>19</td></tr></tbody></table>
+    <tbody><tr><td><span class="fa">تجارت نو</span><span class="en">Tejarat-No</span></td><td>219</td></tr><tr><td><span class="fa">ایران</span><span class="en">Iran</span></td><td>158</td></tr><tr><td><span class="fa">تعاون</span><span class="en">Taavon</span></td><td>127</td></tr><tr><td><span class="fa">رازی</span><span class="en">Razi</span></td><td>66</td></tr><tr><td><span class="fa">پارسیان</span><span class="en">Parsian</span></td><td>51</td></tr><tr><td><span class="fa">البرز</span><span class="en">Alborz</span></td><td>30</td></tr><tr><td><span class="fa">سینا</span><span class="en">Sina</span></td><td>23</td></tr><tr><td><span class="fa">آسیا</span><span class="en">Asia</span></td><td>21</td></tr><tr><td><span class="fa">دانا</span><span class="en">Dana</span></td><td>19</td></tr></tbody></table></div>
 </section>
 
 <section class="wrap sec">
   <div class="sec-h"><span class="n">۰۲</span><h2><span class="fa">محورهای تصمیم</span><span class="en">Decision axes</span></h2></div>
   <p class="sec-sub"><span class="fa">کدگذاری کلیدواژه‌ای روی متن نظرها. یک نظر می‌تواند چند محور را ذکر کند.</span>
   <span class="en">Keyword coding over review text. One review can mention several axes.</span></p>
-  <table class="datatable"><thead><tr>
+  <div class="table-wrap"><table class="datatable"><thead><tr>
     <th><span class="fa">محور</span><span class="en">Axis</span></th>
     <th><span class="fa">تعداد</span><span class="en">Count</span></th>
     <th><span class="fa">سهم</span><span class="en">Share</span></th></tr></thead>
-    <tbody><tr><td><span class="fa">قیمت</span><span class="en">Price</span></td><td>174</td><td>۲۴.۴٪</td></tr><tr><td><span class="fa">خسارت</span><span class="en">Claim</span></td><td>108</td><td>۱۵.۱٪</td></tr><tr><td><span class="fa">پشتیبانی</span><span class="en">Support</span></td><td>56</td><td>۷.۸٪</td></tr><tr><td><span class="fa">اعتماد</span><span class="en">Trust</span></td><td>51</td><td>۷.۱٪</td></tr><tr><td><span class="fa">مدرک و اصالت</span><span class="en">Documents</span></td><td>49</td><td>۶.۹٪</td></tr><tr><td><span class="fa">سرعت و آنلاین</span><span class="en">Speed</span></td><td>48</td><td>۶.۷٪</td></tr><tr><td><span class="fa">اقساط</span><span class="en">Installments</span></td><td>30</td><td>۴.۲٪</td></tr><tr><td><span class="fa">نماینده</span><span class="en">Agent</span></td><td>18</td><td>۲.۵٪</td></tr><tr><td><span class="fa">تمدید</span><span class="en">Renewal</span></td><td>8</td><td>۱.۱٪</td></tr><tr><td><span class="fa">سختی خرید</span><span class="en">Difficulty</span></td><td>6</td><td>۰.۸٪</td></tr></tbody></table>
+    <tbody><tr><td><span class="fa">قیمت</span><span class="en">Price</span></td><td>174</td><td>۲۴.۴٪</td></tr><tr><td><span class="fa">خسارت</span><span class="en">Claim</span></td><td>108</td><td>۱۵.۱٪</td></tr><tr><td><span class="fa">پشتیبانی</span><span class="en">Support</span></td><td>56</td><td>۷.۸٪</td></tr><tr><td><span class="fa">اعتماد</span><span class="en">Trust</span></td><td>51</td><td>۷.۱٪</td></tr><tr><td><span class="fa">مدرک و اصالت</span><span class="en">Documents</span></td><td>49</td><td>۶.۹٪</td></tr><tr><td><span class="fa">سرعت و آنلاین</span><span class="en">Speed</span></td><td>48</td><td>۶.۷٪</td></tr><tr><td><span class="fa">اقساط</span><span class="en">Installments</span></td><td>30</td><td>۴.۲٪</td></tr><tr><td><span class="fa">نماینده</span><span class="en">Agent</span></td><td>18</td><td>۲.۵٪</td></tr><tr><td><span class="fa">تمدید</span><span class="en">Renewal</span></td><td>8</td><td>۱.۱٪</td></tr><tr><td><span class="fa">سختی خرید</span><span class="en">Difficulty</span></td><td>6</td><td>۰.۸٪</td></tr></tbody></table></div>
 </section>
 
 <section class="wrap sec">
@@ -410,7 +412,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   <div class="sec-h"><span class="n">۰۴</span><h2><span class="fa">دیتاست‌های آنالوگ</span><span class="en">Analogue datasets</span></h2></div>
   <p class="sec-sub"><span class="fa">هیچ‌کدام نمی‌تواند فرضیه‌های ما را بیازماید؛ فقط برای مقایسه ساختاری به کار رفته‌اند.</span>
   <span class="en">Neither can test our hypotheses; they were used for structural comparison only.</span></p>
-  <table class="datatable"><thead><tr>
+  <div class="table-wrap"><table class="datatable"><thead><tr>
     <th><span class="fa">دیتاست</span><span class="en">Dataset</span></th>
     <th><span class="fa">حجم</span><span class="en">Size</span></th>
     <th><span class="fa">چه داد</span><span class="en">What it gave</span></th>
@@ -418,22 +420,22 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   <tbody>
     <tr><td><span class="fa">پرتفوی بیمه خودرو (اسپانیا)</span><span class="en">Motor portfolio (Spain)</span></td>
         <td>۱۰۵,۵۵۵</td>
-        <td><span class="fa">نرخ رهاسازی ۲۰.۴٪؛ ۸۱.۴٪ سال بدون خسارت؛ ۱٪ بالای خسارت = ۲۶.۶٪ هزینه</span>
-            <span class="en">20.4% lapse; 81.4% zero-claim years; top 1% of claimants = 26.6% of cost</span></td>
+        <td><span class="fa">سهم بیمه‌نامه-سال‌های با Lapse>0 برابر ۲۰.۴٪؛ ۸۱.۴٪ سال بدون خسارت؛ ۱٪ بالای خسارت‌دارها = ۲۲.۶٪ هزینه</span>
+            <span class="en">20.4% of policy-year rows with Lapse>0; 81.4% zero-claim years; top 1% of claimants = 22.6% of cost</span></td>
         <td><span class="fa">ستون قیمت، تبدیل، کلیک ندارد</span><span class="en">No price, conversion or click columns</span></td></tr>
     <tr><td><span class="fa">freMTPL2freq (فرانسه)</span><span class="en">freMTPL2freq (France)</span></td>
         <td>۶۷۸,۰۱۳</td>
         <td><span class="fa">پراکندگی فرکانس خسارت؛ اهمیت متغیر Exposure</span>
             <span class="en">Claim-frequency dispersion; importance of Exposure</span></td>
         <td><span class="fa">ستون حق بیمه ندارد</span><span class="en">Has no premium column</span></td></tr>
-  </tbody></table>
+  </tbody></table></div>
 </section>
 
 <section class="wrap sec" id="glossary">
   <div class="sec-h"><span class="n">۰۵</span><h2><span class="fa">واژه‌نامه و پارامترها</span><span class="en">Glossary & parameters</span></h2></div>
   <p class="sec-sub"><span class="fa">تعریف‌ها با منبع یا وضعیت شواهد آمده‌اند. هرجا عدد فرضی است، صریحاً مشخص شده.</span>
   <span class="en">Definitions include their source or evidence status. Assumed values are labelled.</span></p>
-  <table class="datatable"><thead><tr>
+  <div class="table-wrap"><table class="datatable"><thead><tr>
     <th><span class="fa">اصطلاح</span><span class="en">Term</span></th>
     <th><span class="fa">معنا در این پروژه</span><span class="en">Meaning in this project</span></th>
     <th><span class="fa">مبنای داده</span><span class="en">Evidence basis</span></th>
@@ -449,12 +451,12 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
     <tr><td><code>Lapse</code></td><td><span class="fa">تمدیدنشدن بیمه‌نامه در داده پرتفوی اسپانیا؛ معادل رهاسازی استعلام در بیمه‌بازار نیست.</span><span class="en">Non-renewal in the Spanish portfolio data; it is not equivalent to quote abandonment on BimehBazaar.</span></td><td><a href="research.html"><span class="fa">داده آنالوگ</span><span class="en">Analogue dataset</span></a></td></tr>
     <tr><td><code>Loss ratio</code></td><td><span class="fa">نسبت خسارت پرداختی به حق‌بیمه دریافتی؛ به‌تنهایی کیفیت رسیدگی یا تجربه مشتری را مشخص نمی‌کند.</span><span class="en">Claims paid divided by premiums received; it does not by itself establish service quality or customer experience.</span></td><td><a href="document.html#ch9"><span class="fa">روش امتیازدهی</span><span class="en">Scoring method</span></a></td></tr>
     <tr><td><code>V / F / N / T / E</code></td><td><span class="fa">شناسه‌های ثبت شواهد: یافته تأییدشده، فرضیه، خط پایه، هدف و بنچمارک بیرونی.</span><span class="en">Evidence-register IDs: verified finding, hypothesis, baseline, target and external benchmark.</span></td><td><a href="document.html#ch13"><span class="fa">ثبت مفروضات</span><span class="en">Assumptions register</span></a></td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <p class="note-box"><span class="fa">اعداد و سقف‌های داخل پروتوتایپ نمونه‌اند. تعریف اصطلاح، اعتبار داده ورودی آن را تأیید نمی‌کند.</span><span class="en">Numbers and ceilings in the prototype are illustrative. Defining a metric does not validate its inputs.</span></p>
 </section>
 
 <section class="wrap sec">
-  <div class="sec-h"><span class="n">۰۵</span><h2><span class="fa">آنچه نمی‌توانیم بگوییم</span><span class="en">What we cannot say</span></h2></div>
+  <div class="sec-h"><span class="n">۰۶</span><h2><span class="fa">آنچه نمی‌توانیم بگوییم</span><span class="en">What we cannot say</span></h2></div>
   <div class="cards">
     <article class="card"><div class="tag"><span class="fa">نرخ تبدیل</span><span class="en">Conversion</span></div>
       <p><span class="fa">هیچ داده‌ای از تبدیل واقعی بیمه‌بازار نداریم. عدد ۱۱٪ فرض است، نه اندازه‌گیری.</span>

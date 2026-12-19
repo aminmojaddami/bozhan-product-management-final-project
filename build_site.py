@@ -34,7 +34,7 @@ DOCS = [
     ("07b — Smart Pick Scoring Spec.md", "مشخصات موتور Smart Pick", "Smart Pick Scoring Spec", "بخش سوم · طراحی محصول", "Part Three · Product Design"),
     ("08 — Q5 PRD.md", "سند نیازمندی‌های محصول (PRD)", "Product Requirements Document", "بخش سوم · طراحی محصول", "Part Three · Product Design"),
     ("09 — Q6 Wireframe & Team Q&A.md", "وایرفریم و پرسش‌های تیم", "Wireframe & Team Questions", "بخش سوم · طراحی محصول", "Part Three · Product Design"),
-    ("10 — Q7 Test Plan.md", "طرح تست و ابزارگذاری", "Test Plan & Instrumentation", "بخش چهارم · اعتبارسنجی", "Part Four · Validation"),
+    ("10 — Q7 Test Plan.md", "برنامه آزمون و ثبت رویدادها", "Test Plan & Instrumentation", "بخش چهارم · اعتبارسنجی", "Part Four · Validation"),
     ("01 — Assumptions & Data Register.md", "ثبت مفروضات و داده‌ها", "Assumptions & Data Register", "بخش چهارم · اعتبارسنجی", "Part Four · Validation"),
 ]
 
@@ -53,10 +53,28 @@ def strip_frontmatter(text):
             return text[m.end():]
     return text
 
+def _norm_key(s):
+    s = s.strip()
+    for a, b in zip("۰۱۲۳۴۵۶۷۸۹", "0123456789"):
+        s = s.replace(a, b)
+    s = s.lower()
+    if "—" in s:
+        s = s.split("—", 1)[1]
+    if s.endswith(".md"):
+        s = s[:-3]
+    return re.sub(r"\s+", " ", s).strip()
+
+WIKI_TARGETS = {_norm_key(fname): "ch%d" % i for i, (fname, *_rest) in enumerate(DOCS, start=1)}
+
 def prep_md(text):
-    # wikilinks -> plain text
-    text = re.sub(r"\[\[([^\]|]+?)\]\]", lambda m: m.group(1), text)
-    return text
+    def wiki(m):
+        label = m.group(1).strip()
+        shown = (m.group(2) or label).strip()
+        target = WIKI_TARGETS.get(_norm_key(label))
+        if target:
+            return '<a href="document.html#%s">%s</a>' % (target, shown)
+        return shown
+    return re.sub(r"\[\[([^\]|]+?)(?:\|([^\]]+))?\]\]", wiki, text)
 
 def clean_refs(html):
     html = re.sub(r"assets/sources/[A-Za-z0-9._\-]+/", "", html)
@@ -64,12 +82,20 @@ def clean_refs(html):
     html = re.sub(r"<code>[A-Za-z]:\\[^<]*</code>", "<code>this project</code>", html)
     return html
 
+def shift_headings(html):
+    html = re.sub(r'<h4>(.*?)</h4>', r'<h5>\1</h5>', html, flags=re.S)
+    html = re.sub(r'<h3>(.*?)</h3>', r'<h4>\1</h4>', html, flags=re.S)
+    return re.sub(r'<h2>(.*?)</h2>', r'<h3>\1</h3>', html, flags=re.S)
+
 def anchor_h2(html, prefix):
     n = [0]
     def rep(m):
         n[0] += 1
-        return '<h2 id="%s-h%d">%s</h2>' % (prefix, n[0], m.group(2))
-    return re.sub(r'<h2(?: id="[^"]*")?>(.*?)</h2>', lambda m: rep(re.match(r"()(.*)", m.group(1), re.S)), html, flags=re.S)
+        return '<h3 id="%s-h%d">%s</h3>' % (prefix, n[0], m.group(1))
+    # Shift heading levels down one step so each chapter has a single h2 title.
+    html = re.sub(r'<h4>(.*?)</h4>', r'<h5>\1</h5>', html, flags=re.S)
+    html = re.sub(r'<h3>(.*?)</h3>', r'<h4>\1</h4>', html, flags=re.S)
+    return re.sub(r'<h2(?: id="[^"]*")?>(.*?)</h2>', rep, html, flags=re.S)
 
 # ---------------------------------------------------------------- convert
 md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "attr_list"])
@@ -86,6 +112,7 @@ for idx, (fname, title_fa, title_en, part_fa, part_en) in enumerate(DOCS, start=
     sec_id = "ch%d" % idx
     html = anchor_h2(html, sec_id)
     html = clean_refs(html)
+    html = re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap"><table>\1</table></div>', html, flags=re.S)
 
     en_body = ""
     en_path = os.path.join(PROJECT, "en", fname)
@@ -94,7 +121,7 @@ for idx, (fname, title_fa, title_en, part_fa, part_en) in enumerate(DOCS, start=
         md.reset()
         en_html = md.convert(en_raw)
         en_html = re.sub(r"^\s*<h1[^>]*>.*?</h1>", "", en_html, count=1, flags=re.S)
-        en_body = '<div class="chapter-body en">%s</div>' % clean_refs(en_html)
+        en_body = '<div class="chapter-body en">%s</div>' % re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap"><table>\1</table></div>', shift_headings(clean_refs(en_html)), flags=re.S)
         translated.append(fname)
 
     sections.append(dict(id=sec_id, num=idx, title_fa=title_fa, title_en=title_en,
@@ -257,14 +284,14 @@ html[data-lang="en"] .cta svg.fwd{transform:scaleX(-1)}
   background:var(--accent-soft); color:var(--accent-ink); border:1px solid var(--accent-line);
 }
 .chapter-part{font-size:11px; color:var(--ink-3); margin-bottom:3px; font-weight:500}
-.chapter-head h1{font-size:25px; margin:0; font-weight:700; letter-spacing:-.5px; line-height:1.4}
+.chapter-head h2{font-size:25px; margin:0; font-weight:700; letter-spacing:-.5px; line-height:1.4}
 .chapter-body{max-width:var(--prose)}
-.chapter-body h2{
+.chapter-body h3{
   font-size:18.5px; margin:38px 0 12px; font-weight:700; letter-spacing:-.3px;
   padding-bottom:9px; border-bottom:1px solid var(--line-2); scroll-margin-top:92px;
 }
-.chapter-body h3{font-size:15.5px; margin:26px 0 9px; font-weight:600}
-.chapter-body h4{font-size:14px; margin:20px 0 7px; font-weight:600; color:var(--ink-2)}
+.chapter-body h4{font-size:15.5px; margin:26px 0 9px; font-weight:600}
+.chapter-body h5{font-size:14px; margin:20px 0 7px; font-weight:600; color:var(--ink-2)}
 .chapter-body p{margin:0 0 15px; line-height:1.95}
 .chapter-body ul,.chapter-body ol{margin:0 0 16px; padding-inline-start:22px}
 .chapter-body li{margin-bottom:7px; line-height:1.9}
@@ -274,6 +301,8 @@ html[data-lang="en"] .cta svg.fwd{transform:scaleX(-1)}
 .chapter-body hr{border:0; height:1px; background:var(--line); margin:30px 0}
 
 /* ---------- tables ---------- */
+.table-wrap{overflow-x:auto; max-width:100%; margin:0 0 22px; border:1px solid var(--line); border-radius:10px; background:var(--panel); -webkit-overflow-scrolling:touch}
+.table-wrap table{margin:0; border:0; border-radius:0; min-width:100%}
 .chapter-body table,.datatable{
   width:100%; border-collapse:collapse; margin:0 0 22px; font-size:13px;
   background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;
@@ -404,7 +433,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   .hero{padding:40px 0 30px}
   .author{flex-direction:column; padding:22px}
   .chart-card{padding:16px}
-  .chapter-head h1{font-size:21px}
+  .chapter-head h2{font-size:21px}
   .document-intro{padding-inline:4%}
   .document-layout{display:block; padding-inline:4%}
   .document-layout .toc{position:static; max-height:none; margin-bottom:30px}
@@ -783,7 +812,7 @@ def build_document():
             '<section class="chapter" id="%s">'
             '<div class="chapter-head"><span class="chapter-num">%s</span>'
             '<div><div class="chapter-part"><span class="fa">%s</span><span class="en">%s</span></div>'
-            '<h1><span class="fa">%s</span><span class="en">%s</span></h1></div></div>'
+            '<h2><span class="fa">%s</span><span class="en">%s</span></h2></div></div>'
             '<div class="chapter-body fa">%s</div>%s</section>'
             % (s["id"], s["num"], s["part_fa"], s["part_en"],
                s["title_fa"], s["title_en"], s["html"], s["en_body"]))
@@ -912,8 +941,8 @@ def build_research():
   <tbody>
     <tr><td><span class="fa">پرتفوی بیمه خودرو (اسپانیا)</span><span class="en">Motor portfolio (Spain)</span></td>
         <td>۱۰۵,۵۵۵</td>
-        <td><span class="fa">نرخ رهاسازی ۲۰.۴٪؛ ۸۱.۴٪ سال بدون خسارت؛ ۱٪ بالای خسارت = ۲۶.۶٪ هزینه</span>
-            <span class="en">20.4% lapse; 81.4% zero-claim years; top 1% of claimants = 26.6% of cost</span></td>
+        <td><span class="fa">سهم بیمه‌نامه-سال‌های با Lapse>0 برابر ۲۰.۴٪؛ ۸۱.۴٪ سال بدون خسارت؛ ۱٪ بالای خسارت‌دارها = ۲۲.۶٪ هزینه</span>
+            <span class="en">20.4% of policy-year rows with Lapse>0; 81.4% zero-claim years; top 1% of claimants = 22.6% of cost</span></td>
         <td><span class="fa">ستون قیمت، تبدیل، کلیک ندارد</span><span class="en">No price, conversion or click columns</span></td></tr>
     <tr><td><span class="fa">freMTPL2freq (فرانسه)</span><span class="en">freMTPL2freq (France)</span></td>
         <td>۶۷۸,۰۱۳</td>
@@ -948,7 +977,7 @@ def build_research():
 </section>
 
 <section class="wrap sec">
-  <div class="sec-h"><span class="n">۰۵</span><h2><span class="fa">آنچه نمی‌توانیم بگوییم</span><span class="en">What we cannot say</span></h2></div>
+  <div class="sec-h"><span class="n">۰۶</span><h2><span class="fa">آنچه نمی‌توانیم بگوییم</span><span class="en">What we cannot say</span></h2></div>
   <div class="cards">
     <article class="card"><div class="tag"><span class="fa">نرخ تبدیل</span><span class="en">Conversion</span></div>
       <p><span class="fa">هیچ داده‌ای از تبدیل واقعی بیمه‌بازار نداریم. عدد ۱۱٪ فرض است، نه اندازه‌گیری.</span>
@@ -962,6 +991,7 @@ def build_research():
   </div>
 </section>
 """.replace("__INS_ROWS__", ins_rows).replace("__THEME_ROWS__", theme_rows)
+    content = content.replace('<table class="datatable">', '<div class="table-wrap"><table class="datatable">').replace('</table>', '</table></div>')
     return page("پژوهش و داده — پروژه پایانی مدیریت محصول", "research.html", content)
 
 # ---------------------------------------------------------------- profile
