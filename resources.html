@@ -94,6 +94,28 @@ h1.hero-t{
 .hero-heading{display:flex; align-items:center; gap:clamp(20px,4vw,55px); justify-content:space-between}
 .hero-heading .hero-t{flex:1}
 .case-logo{display:block; width:clamp(210px,39.9vw,483px); max-width:60%; height:auto; flex:none}
+.case-hero{margin-top:30px; padding:clamp(26px,4vw,54px); border-radius:28px; background:#f1e9e2; display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.8fr); gap:40px; align-items:center}
+.case-hero .case-logo{width:140px; max-width:100%; margin-bottom:28px}
+.case-hero h1{font-size:clamp(30px,3.6vw,48px); line-height:1.45; margin:0 0 18px; letter-spacing:-1px}
+.case-hero .lede{margin-bottom:22px}
+.case-visual{background:#fff; border:1px solid #e7ddd5; border-radius:20px; padding:18px; box-shadow:0 20px 45px rgba(23,35,51,.09)}
+.case-visual-head{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--ink-2); margin-bottom:15px}
+.case-option{padding:14px; margin-top:8px; border:1px solid var(--line); border-radius:12px; font-size:13px; background:#fff}
+.case-option strong{display:block; color:var(--ink); margin-bottom:3px}
+.case-option.selected{background:#f9f1eb; border-color:#d9b4a5}
+.case-visual small{display:block; color:var(--ink-3); margin-top:14px; line-height:1.7}
+.story-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
+.story-panel{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px; height:100%}
+.story-panel h3{font-size:19px; margin:0 0 10px}
+.story-panel p{color:var(--ink-2); margin:0; line-height:2}
+.evidence-image{display:block; width:100%; max-height:430px; object-fit:contain; object-position:top; background:#fff; border:1px solid var(--line); border-radius:14px}
+.story-caption{font-size:12px; color:var(--ink-3); line-height:1.8; margin-top:8px}
+.case-flow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:18px 0 28px}
+.case-flow div{padding:14px; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:10px; background:var(--panel); font-size:13px; color:var(--ink-2)}
+.case-flow strong{display:block; color:var(--ink); margin-bottom:4px}
+.journey{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px}
+.journey div{border-top:2px solid var(--accent); padding:13px 4px; color:var(--ink-2); font-size:13px}
+.journey b{display:block; color:var(--ink); font-size:15px; margin-bottom:5px}
 .lede{font-size:16.5px; color:var(--ink-2); line-height:1.95; margin:0 0 30px; max-width:760px}
 .meta{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px}
 .metaitem{
@@ -220,6 +242,17 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 .chart .lbl{font-size:12px; fill:var(--ink); font-family:'Vazirmatn',sans-serif}
 .chart .val{font-size:11.5px; fill:var(--ink-2); font-family:'Vazirmatn',sans-serif}
 .chart .grid line{stroke:var(--line-2); stroke-width:1}
+.chart .lbl{direction:rtl; unicode-bidi:plaintext}
+html[data-lang="en"] .chart .lbl{direction:ltr}
+.chart .val{direction:ltr; unicode-bidi:plaintext}
+.chart-table{width:100%; border-collapse:collapse; margin-top:18px; font-size:12px; text-align:start}
+.chart-table th,.chart-table td{border-bottom:1px solid var(--line); padding:9px 7px; text-align:start; vertical-align:top}
+.chart-table th{color:var(--ink-2)}
+.chart-table td:not(:first-child){white-space:nowrap; font-variant-numeric:tabular-nums}
+.chart-detail summary{cursor:pointer; color:var(--accent-ink); font-size:13px; margin-top:14px}
+[data-reveal].animate__animated{--animate-duration:1.25s}
+@keyframes caseFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+[data-reveal].animate__fadeInUp{animation-name:caseFadeUp}
 
 /* ---------- author card (navy) ---------- */
 .author{
@@ -263,6 +296,8 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   text-transform:uppercase; margin-bottom:12px}
 .toc ol{margin:0; padding:0; list-style:none; counter-reset:toc}
 .toc li{counter-increment:toc; margin-bottom:2px}
+.toc li.case-intro{counter-increment:none}
+.toc li.case-intro a::before{content:'—'}
 .toc li a{
   display:flex; gap:10px; align-items:baseline; font-size:13px; color:var(--ink-2);
   text-decoration:none; padding:5px 0; border-radius:6px; transition:.15s;
@@ -296,6 +331,11 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 .progressbar{position:fixed; top:0; inset-inline-start:0; height:2px; background:var(--accent); width:0; z-index:200}
 
 @media(max-width:900px){
+  .case-hero,.story-grid{grid-template-columns:1fr}
+  .case-hero{gap:24px; margin-top:18px; padding:24px}
+  .case-hero .case-logo{width:120px; margin-bottom:18px}
+  .journey{grid-template-columns:1fr 1fr}
+  .case-flow{grid-template-columns:1fr 1fr}
   .hdr-in{padding:10px 16px; gap:12px; flex-wrap:wrap}
   .hnav{order:3; width:100%; margin-inline-start:0; overflow-x:auto; padding-bottom:2px}
   .hnav a{font-size:12px; padding:6px 9px}

@@ -94,6 +94,28 @@ h1.hero-t{
 .hero-heading{display:flex; align-items:center; gap:clamp(20px,4vw,55px); justify-content:space-between}
 .hero-heading .hero-t{flex:1}
 .case-logo{display:block; width:clamp(210px,39.9vw,483px); max-width:60%; height:auto; flex:none}
+.case-hero{margin-top:30px; padding:clamp(26px,4vw,54px); border-radius:28px; background:#f1e9e2; display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.8fr); gap:40px; align-items:center}
+.case-hero .case-logo{width:140px; max-width:100%; margin-bottom:28px}
+.case-hero h1{font-size:clamp(30px,3.6vw,48px); line-height:1.45; margin:0 0 18px; letter-spacing:-1px}
+.case-hero .lede{margin-bottom:22px}
+.case-visual{background:#fff; border:1px solid #e7ddd5; border-radius:20px; padding:18px; box-shadow:0 20px 45px rgba(23,35,51,.09)}
+.case-visual-head{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--ink-2); margin-bottom:15px}
+.case-option{padding:14px; margin-top:8px; border:1px solid var(--line); border-radius:12px; font-size:13px; background:#fff}
+.case-option strong{display:block; color:var(--ink); margin-bottom:3px}
+.case-option.selected{background:#f9f1eb; border-color:#d9b4a5}
+.case-visual small{display:block; color:var(--ink-3); margin-top:14px; line-height:1.7}
+.story-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
+.story-panel{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px; height:100%}
+.story-panel h3{font-size:19px; margin:0 0 10px}
+.story-panel p{color:var(--ink-2); margin:0; line-height:2}
+.evidence-image{display:block; width:100%; max-height:430px; object-fit:contain; object-position:top; background:#fff; border:1px solid var(--line); border-radius:14px}
+.story-caption{font-size:12px; color:var(--ink-3); line-height:1.8; margin-top:8px}
+.case-flow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:18px 0 28px}
+.case-flow div{padding:14px; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:10px; background:var(--panel); font-size:13px; color:var(--ink-2)}
+.case-flow strong{display:block; color:var(--ink); margin-bottom:4px}
+.journey{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px}
+.journey div{border-top:2px solid var(--accent); padding:13px 4px; color:var(--ink-2); font-size:13px}
+.journey b{display:block; color:var(--ink); font-size:15px; margin-bottom:5px}
 .lede{font-size:16.5px; color:var(--ink-2); line-height:1.95; margin:0 0 30px; max-width:760px}
 .meta{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px}
 .metaitem{
@@ -220,6 +242,17 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 .chart .lbl{font-size:12px; fill:var(--ink); font-family:'Vazirmatn',sans-serif}
 .chart .val{font-size:11.5px; fill:var(--ink-2); font-family:'Vazirmatn',sans-serif}
 .chart .grid line{stroke:var(--line-2); stroke-width:1}
+.chart .lbl{direction:rtl; unicode-bidi:plaintext}
+html[data-lang="en"] .chart .lbl{direction:ltr}
+.chart .val{direction:ltr; unicode-bidi:plaintext}
+.chart-table{width:100%; border-collapse:collapse; margin-top:18px; font-size:12px; text-align:start}
+.chart-table th,.chart-table td{border-bottom:1px solid var(--line); padding:9px 7px; text-align:start; vertical-align:top}
+.chart-table th{color:var(--ink-2)}
+.chart-table td:not(:first-child){white-space:nowrap; font-variant-numeric:tabular-nums}
+.chart-detail summary{cursor:pointer; color:var(--accent-ink); font-size:13px; margin-top:14px}
+[data-reveal].animate__animated{--animate-duration:1.25s}
+@keyframes caseFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+[data-reveal].animate__fadeInUp{animation-name:caseFadeUp}
 
 /* ---------- author card (navy) ---------- */
 .author{
@@ -263,6 +296,8 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   text-transform:uppercase; margin-bottom:12px}
 .toc ol{margin:0; padding:0; list-style:none; counter-reset:toc}
 .toc li{counter-increment:toc; margin-bottom:2px}
+.toc li.case-intro{counter-increment:none}
+.toc li.case-intro a::before{content:'—'}
 .toc li a{
   display:flex; gap:10px; align-items:baseline; font-size:13px; color:var(--ink-2);
   text-decoration:none; padding:5px 0; border-radius:6px; transition:.15s;
@@ -296,6 +331,11 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 .progressbar{position:fixed; top:0; inset-inline-start:0; height:2px; background:var(--accent); width:0; z-index:200}
 
 @media(max-width:900px){
+  .case-hero,.story-grid{grid-template-columns:1fr}
+  .case-hero{gap:24px; margin-top:18px; padding:24px}
+  .case-hero .case-logo{width:120px; margin-bottom:18px}
+  .journey{grid-template-columns:1fr 1fr}
+  .case-flow{grid-template-columns:1fr 1fr}
   .hdr-in{padding:10px 16px; gap:12px; flex-wrap:wrap}
   .hnav{order:3; width:100%; margin-inline-start:0; overflow-x:auto; padding-bottom:2px}
   .hnav a{font-size:12px; padding:6px 9px}
@@ -388,40 +428,72 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <section class="document-intro sec" style="padding-top:44px">
   <div class="kicker"><span class="fa">سند کامل</span><span class="en">The complete document</span></div>
   <h1 class="hero-t" style="font-size:32px">
-    <span class="fa">همه پرسش‌ها، به ترتیب</span>
-    <span class="en">Every question, in order</span>
+    <span class="fa">از مسئله تا آزمون راهکار</span>
+    <span class="en">From the problem to testing the solution</span>
   </h1>
-  <p class="lede"><span class="fa">سیزده فصل در چهار بخش. برای خواندن سریع‌تر، از فهرست زیر شروع کنید یا به
+  <p class="lede"><span class="fa">این سند مسیر تصمیم محصول را از مشاهده تجربه فعلی تا طراحی و برنامه آزمون دنبال می‌کند. برای رفتن به هر بخش از فهرست استفاده کنید یا به
   <a href="index.html">خلاصه</a> برگردید.</span>
   <span class="en">Thirteen chapters across four parts. For a faster read, start from the contents
   or go back to the <a href="index.html">overview</a>.</span></p>
-  <div class="exec-box">
-    <div class="exec-kicker"><span class="fa">خلاصه در یک صفحه</span><span class="en">Summary in one page</span></div>
-    <p class="exec-q fa"><strong>سؤال پروژه:</strong> آیا می‌شود به خریدار کمک کرد تفاوت پیشنهادها را با توجه به اولویت خودش بفهمد، بدون اینکه به‌جای او تصمیم بگیریم؟</p>
-    <p class="exec-q en"><strong>The project question:</strong> can a buyer be helped to understand the differences between offers according to their own priority, without deciding for them?</p>
-    <ul class="fa">
-      <li><strong>مسئله:</strong> خریدار بیمه شخص ثالث قیمت را راحت‌تر از همه مقایسه می‌کند، اما سقف تعهد، شیوه پرداخت و تجربه خسارت را نمی‌بیند. این رفتارها هنوز در بیمه‌بازار اندازه‌گیری نشده‌اند (<a href="#ch2">فصل ۲</a>).</li>
-      <li><strong>شواهد:</strong> ۷۱۴ نظر کاربران بیمه‌بازار؛ قیمت پرتکرارترین موضوع (۲۴.۴٪) و همه ۱۲ نظر منفی درباره پرداخت خسارت. نرخ پایه هر طبقه خودرو یکسان است (F1) و تفاوت قیمت از تخفیف، پوشش و شرایط فروش می‌آید (<a href="#ch5">فصل ۵</a>، <a href="#ch6">فصل ۶</a>).</li>
-      <li><strong>پیشنهاد:</strong> راهنمای اختیاری چهارسؤالی برای ثالث در وب موبایل که یک گزینه را با دلیل و محدودیت‌هایش نشان می‌دهد و فهرست کامل را در دسترس نگه می‌دارد (<a href="#ch10">فصل ۱۰</a>).</li>
-      <li><strong>سنجش:</strong> ابتدا اندازه‌گیری مسیر فعلی، سپس آزمون کاربردپذیری و A/B روی نرخ تبدیل مقایسه به خرید، با محافظ‌های قیمت، پوشش، تمرکز بیمه‌گر و شکایت (<a href="#ch12">فصل ۱۲</a>).</li>
-      <li><strong>وضعیت:</strong> سند و نمونه قابل کلیک آماده است؛ قیمت‌ها و قواعد نمونه‌اند و وزن‌ها، آستانه‌ها و داده ناقص هنوز تصمیم بازند (<a href="#ch9">فصل ۹</a>، <a href="#ch13">فصل ۱۳</a>).</li>
-    </ul>
-    <ul class="en">
-      <li><strong>Problem:</strong> a third-party insurance buyer compares price most easily, but cannot see the liability cap, payment terms or claim experience. These behaviours have not yet been measured at BimehBazaar (<a href="#ch2">chapter 2</a>).</li>
-      <li><strong>Evidence:</strong> 714 BimehBazaar user reviews; price is the most frequent theme (24.4%) and all 12 negative reviews concern claim payment. The base tariff is identical within each vehicle class (F1); price differences come from discounts, coverage and sales terms (<a href="#ch5">chapter 5</a>, <a href="#ch6">chapter 6</a>).</li>
-      <li><strong>Proposal:</strong> an optional four-question guide for third-party cover on mobile web that shows one option with its reason and limits, and keeps the full list available (<a href="#ch10">chapter 10</a>).</li>
-      <li><strong>Measurement:</strong> first measure the current flow, then usability testing and an A/B test on comparison-to-purchase conversion, with price, coverage, insurer-concentration and complaint guardrails (<a href="#ch12">chapter 12</a>).</li>
-      <li><strong>Status:</strong> document and clickable demo are ready; prices and rules are illustrative, and weights, thresholds and missing-data policy remain open (<a href="#ch9">chapter 9</a>, <a href="#ch13">chapter 13</a>).</li>
-    </ul>
-    <p class="meta"><span class="fa">این خلاصه از فصل‌های همین سند استخراج شده است؛ جزئیات، شواهد و محدودیت‌ها در فصل‌ها آمده‌اند.</span><span class="en">This summary is drawn from the chapters of this document; details, evidence and limitations are in the chapters.</span></p>
-  </div>
 </section>
 <div class="document-layout">
-  <nav class="toc" aria-label="Contents"><div class="toc-title"><span class="fa">فهرست</span><span class="en">Contents</span></div><ol><div class="part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><li><a href="#ch1"><span class="fa">ورودی منبع و پرسش‌های فاز ۱</span><span class="en">Source Intake & Phase 1 Questions</span></a></li><li><a href="#ch2"><span class="fa">صورت مسئله</span><span class="en">Problem Statement</span></a></li><li><a href="#ch3"><span class="fa">نقشه ذی‌نفعان</span><span class="en">Stakeholder Map</span></a></li><li><a href="#ch4"><span class="fa">بوم JTBD</span><span class="en">JTBD Canvas</span></a></li><li><a href="#ch5"><span class="fa">طرح پژوهش کاربر</span><span class="en">User Research Plan</span></a></li><div class="part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><li><a href="#ch6"><span class="fa">آزمون F1: یکسانی تعرفه</span><span class="en">F1: Tariff Verification</span></a></li><li><a href="#ch7"><span class="fa">تحلیل رقبا و بنچمارک</span><span class="en">Competitive Analysis & Benchmark</span></a></li><li><a href="#ch8"><span class="fa">راهکارها و اولویت‌بندی</span><span class="en">Solutions & Prioritization</span></a></li><div class="part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><li><a href="#ch9"><span class="fa">مشخصات موتور Smart Pick</span><span class="en">Smart Pick Scoring Spec</span></a></li><li><a href="#ch10"><span class="fa">سند نیازمندی‌های محصول (PRD)</span><span class="en">Product Requirements Document</span></a></li><li><a href="#ch11"><span class="fa">وایرفریم و پرسش‌های تیم</span><span class="en">Wireframe & Team Questions</span></a></li><div class="part"><span class="fa">بخش چهارم · اعتبارسنجی</span><span class="en">Part Four · Validation</span></div><li><a href="#ch12"><span class="fa">برنامه آزمون و ثبت رویدادها</span><span class="en">Test Plan & Instrumentation</span></a></li><li><a href="#ch13"><span class="fa">ثبت مفروضات و داده‌ها</span><span class="en">Assumptions & Data Register</span></a></li></ol></nav>
-  <div class="document-content"><section class="chapter" id="ch1"><div class="chapter-head"><span class="chapter-num">1</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">ورودی منبع و پرسش‌های فاز ۱</span><span class="en">Source Intake & Phase 1 Questions</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> این فصل نشان می‌دهد شواهد از کجا آمده‌اند و کدام پرسش‌ها پاسخ گرفته‌اند. خروجی: مرز روشن میان آنچه می‌دانیم و آنچه فرض است.</span><span class="en"><strong>At a glance:</strong> Where the evidence came from and which questions it answers. Output: a clear line between what is known and what is assumed.</span></div><div class="chapter-body fa">
+  <nav class="toc" aria-label="Contents"><div class="toc-title"><span class="fa">فهرست</span><span class="en">Contents</span></div><ol><li class="case-intro"><a href="#case-narrative"><span class="fa">روایت یکپارچهٔ پروژه</span><span class="en">Reading the case</span></a></li><div class="part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><li><a href="#ch1"><span class="fa">ورودی منبع و پرسش‌های فاز ۱</span><span class="en">Source Intake & Phase 1 Questions</span></a></li><li><a href="#ch2"><span class="fa">صورت مسئله</span><span class="en">Problem Statement</span></a></li><li><a href="#ch3"><span class="fa">نقشه ذی‌نفعان</span><span class="en">Stakeholder Map</span></a></li><li><a href="#ch4"><span class="fa">بوم JTBD</span><span class="en">JTBD Canvas</span></a></li><li><a href="#ch5"><span class="fa">طرح پژوهش کاربر</span><span class="en">User Research Plan</span></a></li><div class="part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><li><a href="#ch6"><span class="fa">آزمون F1: یکسانی تعرفه</span><span class="en">F1: Tariff Verification</span></a></li><li><a href="#ch7"><span class="fa">تحلیل رقبا و بنچمارک</span><span class="en">Competitive Analysis & Benchmark</span></a></li><li><a href="#ch8"><span class="fa">راهکارها و اولویت‌بندی</span><span class="en">Solutions & Prioritization</span></a></li><div class="part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><li><a href="#ch9"><span class="fa">مشخصات موتور Smart Pick</span><span class="en">Smart Pick Scoring Spec</span></a></li><li><a href="#ch10"><span class="fa">سند نیازمندی‌های محصول (PRD)</span><span class="en">Product Requirements Document</span></a></li><li><a href="#ch11"><span class="fa">وایرفریم و پرسش‌های تیم</span><span class="en">Wireframe & Team Questions</span></a></li><div class="part"><span class="fa">بخش چهارم · اعتبارسنجی</span><span class="en">Part Four · Validation</span></div><li><a href="#ch12"><span class="fa">برنامه آزمون و ثبت رویدادها</span><span class="en">Test Plan & Instrumentation</span></a></li><li><a href="#ch13"><span class="fa">ثبت مفروضات و داده‌ها</span><span class="en">Assumptions & Data Register</span></a></li></ol></nav>
+  <div class="document-content"><section class="chapter" id="case-narrative"><div class="chapter-head"><div><h2><span class="fa">روایت یکپارچهٔ پروژه</span><span class="en">Reading the case</span></h2></div></div>
+        <div class="chapter-glance"><span class="fa">این بازنویسی بر پایهٔ اسناد پروژه است؛ ارجاع هر بخش به فصل مرتبط وصل است. ادعاهای مربوط به تعرفه، بنچمارک و عملکرد بیمه‌گران هنوز به بررسی منبع اولیه نیاز دارند.</span><span class="en">The detailed English chapters follow below; the integrated rewrite is currently available in Persian. Tariff, benchmark and insurer-performance claims still need primary-source verification.</span></div>
+        <div class="case-flow" aria-label="Case structure"><div><strong><span class="fa">مسئله و فرض‌ها</span><span class="en">Problem and hypotheses</span></strong><span class="fa">نیاز به انتخاب آگاهانه</span><span class="en">Informed choice</span></div><div><strong><span class="fa">شواهد</span><span class="en">Evidence</span></strong><span class="fa">مسیر موجود و نظرهای عمومی</span><span class="en">Current flow and public reviews</span></div><div><strong><span class="fa">تصمیم و طراحی</span><span class="en">Decision and design</span></strong><span class="fa">راهنمای اختیاری و دلیل پیشنهاد</span><span class="en">Optional guide and rationale</span></div><div><strong><span class="fa">اعتبارسنجی</span><span class="en">Validation</span></strong><span class="fa">آزمون کاربردپذیری و مقایسه</span><span class="en">Usability and comparison tests</span></div></div>
+        <div class="chapter-body fa"><h3>۱. شناخت مسئله: خریدار می‌خواهد چه چیزی را بفهمد؟</h3>
+<p>موقع خرید یا تمدید بیمه، عددی که راحت‌تر از همه مقایسه می‌شود قیمت است. اما دو پیشنهاد ممکن است در سقف تعهد مالی، شیوهٔ پرداخت یا دسترسی به خدمات خسارت فرق داشته باشند (<a href="#ch2">سند ۰۲</a> §۲؛ <a href="#ch9">سند ۰۷ب</a> §۲). فرض ما این است که اگر این تفاوت‌ها روشن نباشند، بعضی خریداران بیشتر به قیمت یا نام بیمه‌گر تکیه می‌کنند، از پشتیبانی کمک می‌گیرند یا تصمیمشان را عقب می‌اندازند. <strong>هیچ‌کدام از این رفتارها هنوز به‌عنوان الگوی رایج در بیمه‌بازار اندازه‌گیری نشده است</strong> (F2، F3؛ <a href="#ch2">سند ۰۲</a> §۳).</p>
+<blockquote>
+<p>وقتی می‌خواهم بیمه بخرم یا تمدید کنم، می‌خواهم بفهمم گزینه‌ها در چیزهایی که برای من مهم‌اند چه فرقی دارند؛ مثلاً حالا چقدر باید بپردازم و اگر خسارتی پیش بیاید، هر گزینه تا چه مبلغی جبران می‌کند. (<a href="#ch4">سند ۰۴</a> §۴؛ JTBD، فرضیه)</p>
+</blockquote>
+<p>این جمله صورت‌بندی اولیهٔ نیاز کاربر (JTBD) است، نه نقل‌قول از مصاحبه (<a href="#ch4">سند ۰۴</a> §۱۳). برای پژوهش، دو رفتار را بررسی می‌کنیم: کسانی که عمدتاً بر اساس قیمت تصمیم می‌گیرند و کسانی که قبل از انتخاب، دربارهٔ چند گزینه تحقیق می‌کنند. این‌ها رفتارهای احتمالی‌اند، نه پرسونای تأییدشده با سن یا مشخصات ثابت (<a href="#ch2">سند ۰۲</a> §۴).</p>
+<p><strong>پژوهش انجام‌شده:</strong> چون به نمونه‌ای از خریداران واقعی بیمه‌بازار دسترسی نداشتیم، مصاحبه انجام نشد. به‌جای آن، نظرهای عمومی دربارهٔ شرکت‌های بیمه با کلیدواژه بررسی شد (<a href="#ch5">سند ۰۵</a> §۱–§۲؛ V25). در این نظرها، قیمت بیشتر از سایر موضوع‌ها تکرار شد و شماری از خریداران گفتند هنوز تجربهٔ دریافت خسارت ندارند (<a href="#ch5">سند ۰۵</a> §۳؛ V27–V29). به مدارک و تأیید اصالت بیمه‌نامه هم اشاره شده بود (۴۹ نظر، ۶٫۹٪)؛ مسئله‌ای که ممکن است پس از خرید پیش بیاید، نه لزوماً هنگام مقایسه (<a href="#ch5">سند ۰۵</a> §۳.۴). این داده عمدتاً دربارهٔ ثالث است، نظرهایش اغلب کوتاه و مثبت‌اند و تجربهٔ کسانی را که خرید را کامل نکرده‌اند پوشش نمی‌دهد (<a href="#ch5">سند ۰۵</a> §۲.۲). فراوانی یک واژه هم معادل اهمیت آن برای کاربر نیست (<a href="#ch5">سند ۰۵</a> §۵).</p>
+<p><strong>افراد و تیم‌های درگیر:</strong> خریدار و تمدیدکننده مخاطب اصلی طراحی‌اند. محصول و طراحی باید علت پیشنهاد را روشن کنند؛ فنی و داده باید اعتبار داده و امکان اجرای قواعد را بسنجند؛ پشتیبانی باید بتواند پیشنهاد را توضیح دهد. مالی، شبکهٔ فروش و بیمه‌گران برای بررسی اثر رتبه‌بندی بر دیده‌شدن پیشنهادها و کارمزد درگیر می‌شوند. حقوقی نیز باید ادعاهای محصول و شیوهٔ استفاده از داده را بازبینی کند (<a href="#ch3">سند ۰۳</a> §۴–§۵). این تقسیم نقش پیشنهادی است و ساختار داخلی بیمه‌بازار را توصیف نمی‌کند (<a href="#ch3">سند ۰۳</a> §۱). نشانه‌ای از وجود کارمزد داریم (V14)، اما نه از مقاومت شرکا یا اثر کارمزد بر رتبه‌بندی فعلی.</p>
+<h3>۲. شواهد و بازار: قرار است چه چیزی به تجربهٔ موجود اضافه شود؟</h3>
+<p>در صفحه‌های بررسی‌شدهٔ بیمه‌بازار، ابزار مقایسه، مرتب‌سازی پیشنهادی، پیشنهاد ویژه و اطلاعاتی دربارهٔ بعضی شرایط اقساط و خسارت دیده شد (<a href="#ch7">سند ۰۶</a> §۲.۱؛ V10–V11). در صفحهٔ اصلی هم مسیر تمدید، پرداخت اقساط و پیگیری سفارش جداست (V13–V14). بنابراین پروژه قرار نیست مقایسه یا پیشنهاد را از صفر بسازد. تفاوتی که می‌خواهیم بیازماییم این است: <strong>آیا کاربر می‌فهمد پاسخ خودش چطور روی پیشنهاد اثر گذاشته و چرا این گزینه برای او مطرح شده است؟</strong> منطق پیشنهاد فعلی از بیرون روشن نیست (<a href="#ch7">سند ۰۶</a> §۲.۴).</p>
+<p>بررسی منتشرشده دربارهٔ ثالث از یکسانی <strong>نرخ پایه</strong> برای یک مدل/طبقه خودرو پشتیبانی می‌کند، نه یکسانی مبلغی که کاربر می‌پردازد (<a href="#ch6">سند ۰۱ب</a> §۱–§۲؛ F1). بیمه مرکزی نرخ پایه را به‌تفکیک طبقهٔ خودرو ابلاغ می‌کند، نه یک نرخ واحد برای همهٔ خودروها. جدول قیمت پراید نمونه‌هایی از تفاوت مبلغ اعلامی شرکت و مبلغ نمایش‌داده‌شده در بیمه‌بازار دارد (<a href="#ch6">سند ۰۱ب</a> §۳). استعلام زنده با ورودی‌های ثابت و دو سقف پوشش انجام نشد (V40)؛ پس سهم تغییر سقف پوشش در اختلاف مبلغ را نمی‌توان از آن جدول جدا کرد. اعداد صفحه (سقف ۷۰ میلیون تا ۱٫۴ میلیارد تومان، تا ۱۱ قسط، اختلاف تا ۱۴٫۵٪) مشاهدهٔ مستقیم snapshot در ۱۱ دسامبر ۲۰۲۶ است و پیش از نقل نهایی نیازمند تأیید مجدد صفحه است.</p>
+<p>بررسی ازکی و نمونه‌های خارجی برای الهام طراحی مفید است، نه برای اثبات اینکه رقیبی این قابلیت را ندارد یا بازار آمادهٔ آن است (<a href="#ch7">سند ۰۶</a> §۳ و §۸). بعضی تجربه‌ها ممکن است فقط در مسیر خرید یا اپ دیده شوند و نمونه‌های خارجی جداگانه راستی‌آزمایی نشده‌اند (برچسب «پژوهش ثانویه»؛ نیازمند تأیید). مشورت با نماینده، پشتیبانی یا اطرافیان هم جایگزین‌های احتمالی‌اند که باید در پژوهش بررسی شوند (<a href="#ch4">سند ۰۴</a> §۸).</p>
+<p><strong>ترتیب پیشنهادی ساخت:</strong> اول نشانِ اطلاعات خسارت را روی تجربهٔ موجود بیازماییم. اگر تغییر جای کارت و نمایش بهتر شرایط اقساط مستقل از موتور شدنی باشند، آن‌ها هم قابل آزمون‌اند. بعد، در صورت وجود شواهد کافی، کارت پیشنهاد، راهنمای سقف پوشش و بخش «چرا این پیشنهاد؟» را به هم وصل کنیم (<a href="#ch8">سند ۰۷</a> §۶–§۷). راهنمای مدارک به مرحلهٔ بعد می‌رود؛ ذخیرهٔ پاسخ‌ها و یادآور تمدید فعلاً اولویت ندارند و خلاصه‌سازی نظرها برای نسخهٔ نخست کنار گذاشته شده است (<a href="#ch8">سند ۰۷</a> §۷).</p>
+<h3>۳. طراحی محصول: راهنما چطور کار می‌کند؟</h3>
+<p>نسخهٔ اول برای بیمهٔ شخص ثالث خودروی سواری شخصی، در وب موبایل و برای استعلامی با دست‌کم سه پیشنهاد طراحی شده است (<a href="#ch10">سند ۰۸</a> §۵؛ <a href="#ch12">سند ۱۰</a> §۵). بدنه و تکمیلی در دامنهٔ بررسی اولیه بودند، اما در نسخهٔ اول ساخته نمی‌شوند (<a href="#ch10">سند ۰۸</a> §۳).</p>
+<ol>
+<li>کاربر راهنما را باز می‌کند یا مستقیماً به مقایسه می‌رود. راهنما توضیح می‌دهد پاسخ‌ها برای چه استفاده می‌شوند و امکان برگشت، ویرایش یا انتخاب «نمی‌دانم» را می‌دهد (<a href="#ch10">سند ۰۸</a> §۷؛ <a href="#ch11">سند ۰۹</a> §۲).</li>
+<li>راهنما دربارهٔ <strong>اولویت انتخاب، شیوهٔ پرداخت، بودجه و سقف پوشش</strong> می‌پرسد. در نمونه، حداقل تعداد اقساط می‌تواند گزینه‌ای را از رتبه‌بندی راهنما خارج کند و در فهرست کامل جداگانه نشان دهد؛ بودجه می‌تواند هشدار بدهد و انتخاب پوشش بالاتر بر امتیاز تناسب پوشش اثر می‌گذارد (<a href="#ch10">سند ۰۸</a> §۷؛ <a href="#ch11">سند ۰۹</a> §۳).</li>
+<li>کاربر یک پیشنهاد با توضیح می‌بیند: چه چیزی باعث شده این گزینه پیشنهاد شود، چه محدودیتی دارد و کجا می‌توان جزئیات را دید. برای استعلام منقضی یا اطلاعات ناکافی، بازگشت به مقایسه به‌عنوان یک رفتار پیشنهادی مطرح است و پیاده‌سازی آن در پروتوتایپ و تصمیم نهایی محصول هنوز نیاز به بررسی دارد (<a href="#ch10">سند ۰۸</a> §۷؛ <a href="#ch11">سند ۰۹</a> §۲).</li>
+<li>کاربر می‌تواند گزینهٔ دیگری انتخاب کند یا از پشتیبانی کمک بگیرد. نمایش اقساط داخل دامنه است؛ انجام پرداخت اقساطی از داخل راهنما نیست (<a href="#ch10">سند ۰۸</a> §۳). راهنمای مدارک پس از خرید قابلیت مرحلهٔ بعد است (<a href="#ch8">سند ۰۷</a> §۷).</li>
+</ol>
+<p><strong>جای ورود راهنما تصمیم باز است:</strong> سند نیازمندی‌ها در ابتدا ورود پیش از قیمت‌ها را پیشنهاد می‌کرد (استدلال لنگر قیمت)؛ نمونهٔ قابل کلیک و وایرفریم آن را کنار فهرست نتایج می‌گذارند. این دو چیدمان باید جداگانه سنجیده شوند (<a href="#ch10">سند ۰۸</a> §۵؛ <a href="#ch11">سند ۰۹</a> §۲).</p>
+<p><strong>منطق پیشنهاد:</strong> چهار عامل از هم جدا می‌مانند: اطلاعات منتشرشده دربارهٔ رسیدگی به خسارت، تناسب سقف پوشش، قیمت نسبی و دسترسی به خدمات. برای جلوگیری از دوباره‌شماری، امتیاز پوشش دوباره قیمت یا خسارت را حساب نمی‌کند (<a href="#ch9">سند ۰۷ب</a> §۶-الف). تخفیف یا کارمزد نباید به‌عنوان امتیاز تجاری مستقل به رتبه اضافه شود؛ در عین حال، مبلغی که واقعاً به کاربر نمایش داده می‌شود باید شفاف بماند (<a href="#ch9">سند ۰۷ب</a> §۲). وزن‌ها، اعتبار شاخص‌ها و روش برخورد با دادهٔ ناقص هنوز نهایی نیستند (<a href="#ch9">سند ۰۷ب</a> §۴ و §۶-الف). «اطلاعات نداریم» نباید به‌عنوان «کیفیت پایین است» به کاربر اعلام شود (<a href="#ch9">سند ۰۷ب</a> §۴).</p>
+<p><strong>وضعیت نمونه:</strong> نمونهٔ قابل کلیک، رفتار طراحی را نشان می‌دهد. قیمت، سقف پوشش، اقساط و بعضی قواعد نمایشی‌اند؛ از آن نمی‌توان دربارهٔ کیفیت واقعی یک بیمه‌گر یا درستی یک پیشنهاد نتیجه گرفت (<a href="#ch11">سند ۰۹</a> §۳). پیش از انتشار، منبع و تاریخ اطلاعات، برچسب‌های تبلیغاتی، توضیح توصیه، دسترس‌پذیری و حداقل‌بودن دادهٔ جمع‌آوری‌شده باید بررسی شوند. قواعد رتبه‌بندی و نقش عوامل تجاری نیز باید برای بازبینی مستقل ثبت شوند (<a href="#ch11">سند ۰۹</a> §۴–§۵).</p>
+<h3>۴. اعتبارسنجی: از کجا می‌فهمیم راهنما مفید است؟</h3>
+<p>اول، مسیر فعلی را اندازه می‌گیریم: شروع استعلام، ورود اطلاعات، انتخاب سقف، دیدن مقایسه، شروع پرداخت و خرید. تعریف رهاسازی، بازهٔ زمانی مشاهده و نحوهٔ اتصال نشست‌ها باید پیش از تحلیل روشن شود. این داده نشان می‌دهد خروج در کدام مرحله رخ داده، اما به‌تنهایی علت آن را نمی‌گوید (<a href="#ch12">سند ۱۰</a> §۱ و §۲).</p>
+<p>بعد، در آزمون کاربردپذیری می‌سنجیم آیا کاربر دلیل پیشنهاد و تفاوت پوشش‌ها را درست می‌فهمد و می‌تواند بدون راهنما ادامه دهد. آزمون محدود دکمهٔ راهنما، با اطلاع‌رسانی روشن دربارهٔ در دسترس نبودن قابلیت، می‌تواند نشانه‌ای از علاقه بدهد؛ کلیک کم به‌تنهایی نبود نیاز را ثابت نمی‌کند (<a href="#ch12">سند ۱۰</a> §۴).</p>
+<p>در آزمون A/B، گروه کنترل تجربهٔ جاری را می‌بیند و گروه آزمون همان تجربه را همراه با کارت پیشنهاد و دلیل آن. قیمت‌ها و فهرست کامل در هر دو گروه حفظ می‌شوند. <strong>شاخص اصلی آزمایش، سهم کاربران واجد شرایطی است که بعد از دیدن مقایسه خرید موفق دارند</strong> (<code>comparison_to_purchase_rate</code>؛ <a href="#ch12">سند ۱۰</a> §۳.۱). معیار بلندمدت محصول، سهم خریدارانی است که انتخابشان را متناسب با نیاز خود ارزیابی می‌کنند (شاخص ستاره قطبی؛ <a href="#ch10">سند ۰۸</a> §۴). این خوداظهاری جای سنجش تناسب واقعی بیمه‌نامه یا تجربهٔ خسارت را نمی‌گیرد.</p>
+<p>کنار تبدیل، قیمت پرداختی، سطح پوشش، تمرکز خرید روی چند بیمه‌گر و شکایت پس از خرید را پایش می‌کنیم (<a href="#ch12">سند ۱۰</a> §۳.۳). اگر تمرکز بالا برود، دلیلش باید جداگانه بررسی شود؛ تمرکز بیشتر به‌تنهایی شاهد سوگیری تجاری نیست (<a href="#ch12">سند ۱۰</a> §۳.۳). آستانه‌ها، حجم نمونه و قاعدهٔ توقف قبل از اجرا با دادهٔ واقعی تعیین می‌شوند (<a href="#ch12">سند ۱۰</a> §۵–§۶). اگر نتیجه نامطمئن باشد، نبودِ اثر را اعلام نمی‌کنیم. نتیجهٔ این آزمون هم فقط به نسخهٔ آزموده‌شده و دامنهٔ ثالث موبایل مربوط است (<a href="#ch12">سند ۱۰</a> §۸).</p>
+<h3>پیوست: ردپای شواهد، اعداد و تصمیم‌های باز</h3>
+<h4>شواهد قابل پیگیری در سند اصلی</h4>
+<ul>
+<li><strong>صفحهٔ اصلی بیمه‌بازار (<code>V13–V14</code>، ۸ دسامبر ۲۰۲۶):</strong> ۲۸ نام در صفحه دیده شد؛ این عدد تعداد کل شرکت‌های قابل خرید نیست. تمدید، اقساط، پیگیری و همکاری با پرداخت کارمزد در صفحه معرفی شده‌اند (<a href="#ch13">سند ۰۱</a>؛ V13–V14). وعدهٔ صدور همان‌روز تا ساعت ۲۱ (V11)، وعدهٔ صفحه است، نه عملکرد اندازه‌گیری‌شده. فایل‌های مرجع: <code>2026-12-08-bimebazar-homepage.mhtml</code> و نسخهٔ متنی هم‌نام.</li>
+<li><strong>بررسی تعرفه (<code>F1</code>، سند <code>۰۱ب</code>، ۱۱ دسامبر ۲۰۲۶):</strong> صفحهٔ پراید سقف تعهد مالی را از ۷۰ میلیون تا ۱٫۴ میلیارد تومان نشان می‌دهد. در یک نمونه، قیمت شرکت ۱۱٬۲۴۷٬۱۹۸ و قیمت بیمه‌بازار ۹٬۸۳۰٬۰۴۰ تومان بوده است (<a href="#ch6">سند ۰۱ب</a> §۳). استعلام هم‌شرایط برای جدا کردن اثر سقف انجام نشده (<code>V40</code>). این اعداد مشاهدهٔ snapshot هستند و نیازمند تأیید مجدد صفحه‌اند.</li>
+<li><strong>پژوهش نظرها (<code>Q2</code>، <code>V27–V29</code>، <code>reviews_raw.jsonl</code>):</strong> ۷۳۷ ردیف خام، ۷۱۴ نظر پس از پاک‌سازی، ۹ شرکت (<a href="#ch5">سند ۰۵</a> §۲.۱؛ V25). قیمت در ۱۷۴ نظر (۲۴٫۴٪)، خسارت در ۱۰۸ نظر (۱۵٫۱٪)، مدارک یا اصالت در ۴۹ نظر (۶٫۹٪) و سختی مقایسه در ۶ نظر (۰٫۸٪) ذکر شده است (<a href="#ch5">سند ۰۵</a> §۳.۲). در میان ۱۲ نظر منفی، ۱۰ اشارهٔ صریح به پرداخت خسارت گزارش شده (<a href="#ch5">سند ۰۵</a> §۳.۳). ۲۳ نفر گفته‌اند تجربهٔ دریافت خسارت ندارند و ۱۹ نفر از آن‌ها بااین‌حال گزینهٔ «پیشنهاد می‌کنم» را انتخاب کرده‌اند (V29). ۶۶۴ از ۶۷۶ نظر برچسب‌دار مثبت‌اند؛ این ترکیب بسیار مثبت است، ولی علتش از داده معلوم نیست (<a href="#ch5">سند ۰۵</a> §۳.۱). بازبینی دستی نظرهای بلند می‌تواند کیفیت کدگذاری را روشن‌تر کند.</li>
+<li><strong>اطلاعات عملکرد بیمه‌گرها:</strong> توانگری، رضایت، رسیدگی به شکایت و زمان پاسخ در صفحات شرکت‌ها گزارش شده‌اند (<a href="#ch9">سند ۰۷ب</a> §۲). این‌ها شاخص‌های غیرمستقیم‌اند، نه ضمانت کیفیت پرداخت خسارت. به‌دلیل مشاهدهٔ ناسازگاری محتوایی، داده باید با منبع اصلی و دورهٔ گزارش تطبیق داده شود و تا آن زمان جدول CR صرفاً نمونه است. داده‌های اسپانیا و فرانسه (<code>V17</code>، <code>V19</code>) فقط برای زمینه‌اند، نه تأیید رفتار کاربر ایرانی (<a href="#ch2">سند ۰۲</a> §۲). [نیازمند تأیید: بازهٔ زمانی پرتفوی Mendeley و آمار دقیق freMTPL2freq]</li>
+</ul>
+<h4>فرض‌ها و اعداد برنامه‌ریزی</h4>
+<ul>
+<li><strong><code>F2</code>، رهاسازی در مقایسه:</strong> آزموده نشده. <strong><code>F3</code>، دشواری فهم اصطلاحات:</strong> نظرها دربارهٔ ناآگاهی از کیفیت خسارت سرنخ می‌دهند، اما فهم فرانشیز یا استثناها را اندازه نمی‌گیرند. <strong><code>F4</code>، ارزش توضیح پیشنهاد:</strong> با این داده‌ها قابل طرح است، نه تأیید (<a href="#ch13">سند ۰۱</a>؛ F2–F4).</li>
+<li><strong><code>N1–N7</code>:</strong> ۱٫۲ میلیون نشست، ۱۸۰ هزار استعلام، ۱۱٪ تبدیل استعلام به خرید، ۶۲٪ رهاسازی مقایسه، ۴٬۲۰۰ تماس مرتبط، ۸٫۵ میلیون تومان میانگین حق بیمه و ۷۸٪ سهم موبایل، همگی فرض‌های کاری‌اند (<a href="#ch13">سند ۰۱</a>؛ N1–N7). نرخ جهانی رهاسازی سبد خرید (<code>E4</code>) با رهاسازی صفحهٔ مقایسه یکی نیست؛ برآورد اثر تجاری با این اعداد جای دادهٔ واقعی را نمی‌گیرد.</li>
+<li><strong>امتیاز نمونه (<code>۰۷ب</code>):</strong> وزن‌های نمایشی به‌ترتیب خسارت، پوشش، قیمت و دسترسی ۴۰، ۳۵، ۱۵ و ۱۰ درصدند (<a href="#ch9">سند ۰۷ب</a> §۵). نسبت خسارت تفسیر یک‌طرفه ندارد؛ جریمه‌هایی که در محاسبهٔ نمونه به آن وصل شده‌اند معتبرسازی نشده‌اند (<a href="#ch9">سند ۰۷ب</a> §۲). برآورد ساخت موتور قاعده‌محور (<code>E5</code>)، ۲ تا ۴ اسپرینت، و هدف تأخیر زیر ۱۵۰ میلی‌ثانیه نیز برآورد مهندسی‌اند، نه تعهد (<a href="#ch13">سند ۰۱</a>؛ E5).</li>
+<li><strong>آزمایش (<code>Q7</code>):</strong> سناریوی اولیهٔ ۱۱٪ تا ۱۲٫۵٪ و نمونهٔ تقریبی ۱۴٬۴۶۸ نفر صرفاً برای برنامه‌ریزی است (<a href="#ch12">سند ۱۰</a> §۵.۳). عدد ۱۱٪ به «استعلام تا خرید» مربوط است، نه «مقایسه تا خرید»؛ بنابراین باید محاسبه با نرخ پایه و ترافیک واجد شرایط تکرار شود. هدف ۱۴٪ در ثبت مفروضات (<code>T1</code>) هم مربوط به استعلام تا خرید است و با هدف نمونهٔ آزمایش یکی نیست (<a href="#ch13">سند ۰۱</a>؛ T1). آستانه‌های محافظ نمونه: نسبت قیمت ۱٫۰۵، افزایش نسبی تمرکز ۱۵٪، کاهش پوشش ۱۰٪ و شکایت ۲۰٪؛ همه نیازمند بازبینی پیش از اجرا هستند (<a href="#ch12">سند ۱۰</a> §۳.۳).</li>
+</ul>
+<h4>تصمیم‌هایی که هنوز باید یکدست شوند</h4>
+<ul>
+<li><strong>جای ورود به راهنما:</strong> سند نیازمندی‌ها ابتدا ورودی را پیش از نمایش قیمت‌ها می‌گذاشت؛ وایرفریم آن را کنار فهرست نتایج قرار می‌دهد. در نسخهٔ فعلی، <a href="#ch10">سند ۰۸</a> این را «تصمیم باز» ثبت کرده و نمونه کنار فهرست است. این دو چیدمان را باید جداگانه سنجید. اگر آزمایش فقط کارت نتیجه را اضافه کند، اثر پرسش‌نامه و جای ورودی را اندازه نمی‌گیرد (<a href="#ch10">سند ۰۸</a> §۵؛ <a href="#ch11">سند ۰۹</a> §۲).</li>
+<li><strong>قواعد نسخهٔ نخست:</strong> روشن شود آیا نشان خسارت و نمایش اقساط مستقل از موتور قابل انتشارند؛ دادهٔ ناقص و استعلام منقضی چطور مدیریت می‌شوند؛ و کدام وزن‌ها و ادعاهای مربوط به خسارت قابل دفاع‌اند (<a href="#ch9">سند ۰۷ب</a> §۴ و §۶-الف؛ <a href="#ch10">سند ۰۸</a> §۱۰).</li>
+<li><strong>روش آزمایش:</strong> واحد تخصیص و تحلیل باید سازگار باشد تا یک فرد در چند نشست به دو گروه نیفتد. آزمایش به خط پایهٔ واقعی، تعریف ثابت کاربر واجد شرایط، ثبت درست رویدادها و قواعد ازپیش‌تعیین‌شده برای توقف و تحلیل نیاز دارد (<a href="#ch12">سند ۱۰</a> §۵–§۶).</li>
+</ul></div></section><section class="chapter" id="ch1"><div class="chapter-head"><span class="chapter-num">1</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">ورودی منبع و پرسش‌های فاز ۱</span><span class="en">Source Intake & Phase 1 Questions</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> این فصل نشان می‌دهد شواهد از کجا آمده‌اند و کدام پرسش‌ها پاسخ گرفته‌اند. خروجی: مرز روشن میان آنچه می‌دانیم و آنچه فرض است.</span><span class="en"><strong>At a glance:</strong> Where the evidence came from and which questions it answers. Output: a clear line between what is known and what is assumed.</span></div><div class="chapter-body fa">
 <p><strong>پروژه:</strong> طراحی سرویس پیشنهاد شخصی‌سازی‌شده بیمه (Recommender System)
 <strong>منبع:</strong> snapshot صفحه اصلی بیمه‌بازار در ۲۰۲۶-۱۲-۰۸؛ فایل اصلی MHTML و متن استخراج‌شده در <code>2026-12-08-bimebazar-homepage.*</code>
-<strong>محدودیت:</strong> این منبع فقط صفحه اصلی است. صفحه مقایسه، استعلام قیمت، قیف خرید و مستند داخلی شرکت را نداریم.</p>
+<strong>محدودیت:</strong> این منبع فقط صفحه اصلی است. تصاویر جداگانه‌ای از نتایج مقایسه شخص ثالث، بدنه و مسافرتی در آذر ثبت شده‌اند؛ اما به داده‌های قیف خرید، پرداخت و صدور یا مستندات داخلی شرکت دسترسی نداریم.</p>
 <h3 id="ch1-h1">۱. فاز ۰ چه چیزی به مجموعه داده اضافه می‌کند؟</h3>
 <h4>مشاهدات تأییدشده از snapshot</h4>
 <ul>
@@ -462,11 +534,11 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 - اجتماعی: بتوانم انتخابم را برای خانواده/همکار توضیح بدهم.
 - زمینه: بیمه‌نامه در آستانه انقضا، خودروی جدید، خسارت قبلی، بودجه محدود، خرید اقساطی.</p>
 <h4>تصمیم موقت Phase 1</h4>
-<p>فعلاً مسئله را به «کمک به انتخاب آگاهانه میان پیشنهادهای بیمه، با توضیح تفاوت‌های مرتبط با نیاز کاربر» محدود می‌کنیم. نه «ساخت الگوریتم AI» و نه «پیدا کردن ارزان‌ترین بیمه». محصول اول باید مقایسه و توضیح‌پذیری را روشن کند. تصمیم این‌که ثالث، بدنه یا تکمیلی تنها دامنه MVP باشد را به بعد می‌گذاریم.</p>
+<p>مسئله را به «کمک به انتخاب آگاهانه میان پیشنهادهای بیمه، با توضیح تفاوت‌های مرتبط با نیاز کاربر» محدود می‌کنیم. دامنه نمونه اولیه بیمه شخص ثالث است؛ تصمیم درباره گسترش به رشته‌های دیگر به پژوهش و داده بیشتر نیاز دارد.</p>
 <h3 id="ch1-h3">۳. چه باید پاسخ داده شود تا Phase 0 و Phase 1 قابل دفاع باشند؟</h3>
 <h4>تکمیل Phase 0: داده/مدرک موردنیاز</h4>
 <ol start="۱">
-<li>اسکرین‌شات صفحه مقایسه، شامل قیمت، پوشش‌ها، فرانشیز/استثناها و ترتیب نمایش.</li>
+<li>تصاویر نتایج مقایسه موجودند؛ برای بررسی دقیق‌تر باید پوشش‌ها، استثناها و ترتیب نمایش با شرایط همان استعلام ثبت شوند.</li>
 <li>استعلام یک مورد ثابت از ۳ بیمه‌گر برای آزمون F1؛ ثبت ورودی‌های یکسان، پوشش‌ها، مبلغ نهایی و زمان/تاریخ.</li>
 <li>مسیر خرید واقعی از ورود تا نتیجه، پرداخت و صدور؛ به‌علاوه مسیر تمدید اگر در دسترس است.</li>
 <li>منبع قابل اتکا برای قواعد قیمت‌گذاری/تعرفه و شرایط اعتبار؛ سایت اصلی به‌تنهایی کافی نیست.</li>
@@ -484,7 +556,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <li><strong>مرز راه‌حل و ریسک:</strong> سرویس صرفاً پیشنهاد/توضیح می‌دهد یا رتبه‌بندی می‌کند؟ چه disclosures و کنترل بی‌طرفی لازم است؟</li>
 </ol>
 <h3 id="ch1-h4">۴. گام بعدی پیشنهادی</h3>
-<p>گام بعدی پیشنهادی: جمع‌آوری شواهد جریان فعلی و آزمون F1 (انجام‌شده در سند ۰۱ب)، سپس ۵–۸ گفت‌وگوی اکتشافی با خریداران و تمدیدکنندگان از دست‌کم دو گروه زمینه‌ای. پس از آن صورت مسئله، stakeholder map و JTBD با شواهد واقعی بازنویسی می‌شود. عدد ۵–۸ یک پیشنهاد کیفی برای اکتشاف است، نه برآورد آماری.</p>
+<p>گام بعدی پیشنهادی: تکمیل بررسی جریان فعلی و سپس ۵ تا ۸ گفت‌وگوی اکتشافی با خریداران و تمدیدکنندگان. مصاحبه‌ای در این پروژه انجام نشده است. این تعداد پیشنهادی برای پژوهش کیفی است، نه برآورد آماری.</p>
 <h3 id="ch1-h5">پیوندها</h3>
 <ul>
 <li>۰۰ — Master Index</li>
@@ -494,7 +566,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 </ul></div><div class="chapter-body en">
 <p><strong>Project:</strong> Design of a personalized insurance recommendation service (Recommender System)
 <strong>Source:</strong> BimehBazaar homepage snapshot on 2026-12-08; the original MHTML file and extracted text are in <code>2026-12-08-bimebazar-homepage.*</code>
-<strong>Limitation:</strong> this source is only the homepage. We do not have the comparison page, the price quote, the purchase funnel, or internal company documentation.</p>
+<strong>Limitation:</strong> this source is only the homepage. Separate screenshots of third-party, body and travel comparison results were captured in December; purchase-funnel data, payment and issuance records, and internal company documentation remain unavailable.</p>
 <h3>1. What does Phase 0 add to the dataset?</h3>
 <h4>Verified observations from the snapshot</h4>
 <ul>
@@ -535,11 +607,11 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 - Social: being able to explain my choice to family/colleagues.
 - Context: policy near expiry, new car, prior claim, limited budget, installment purchase.</p>
 <h4>Provisional Phase 1 decision</h4>
-<p>For now we limit the problem to "helping make an informed choice among insurance offers, with an explanation of the differences relevant to the user's need". Not "building an AI algorithm", and not "finding the cheapest insurance". The product has to clarify comparison and explainability first. Whether third-party, body or supplementary is the sole MVP domain can wait.</p>
+<p>The problem is limited to helping people make an informed choice, with explanations relevant to their needs. The prototype focuses on third-party motor insurance; expansion to other products requires further research and data.</p>
 <h3>3. What must be answered for Phase 0 and Phase 1 to be defensible?</h3>
 <h4>Completing Phase 0: required data/evidence</h4>
 <ol>
-<li>A screenshot of the comparison page, including price, coverages, deductible/exclusions and display order.</li>
+<li>Comparison screenshots are available; a more detailed review requires recording coverage, exclusions and display order for the same quote.</li>
 <li>A quote for one fixed case from 3 insurers to test F1; recording identical inputs, coverages, final amount and time/date.</li>
 <li>The actual purchase path from entry to result, payment and issuance; plus the renewal path if it is available.</li>
 <li>A reliable source for pricing/tariff rules and credit terms; the main site alone is not enough.</li>
@@ -564,7 +636,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <li><a href="document.html#ch13">01 — Assumptions &amp; Data Register</a></li>
 <li>Raw source: <code>2026-12-08-bimebazar-homepage.mhtml</code></li>
 <li>Searchable text: <code>2026-12-08-bimebazar-homepage.txt</code></li>
-</ul></div></section><section class="chapter" id="ch2"><div class="chapter-head"><span class="chapter-num">2</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">صورت مسئله</span><span class="en">Problem Statement</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> خریدار قیمت را راحت‌تر از همه مقایسه می‌کند، اما تفاوت سقف تعهد، شیوه پرداخت و تجربه خسارت را نمی‌بیند. این فرض هنوز با داده رفتاری بیمه‌بازار اندازه‌گیری نشده است.</span><span class="en"><strong>At a glance:</strong> A buyer compares price most easily, but cannot see differences in the liability cap, payment terms or claim experience. This assumption has not yet been measured with BimehBazaar behavioural data.</span></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch2"><div class="chapter-head"><span class="chapter-num">2</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">صورت مسئله</span><span class="en">Problem Statement</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> فرض پروژه این است که تشخیص اهمیت تفاوت سقف تعهد، شرایط پرداخت و شاخص‌های خدمات برای نیاز شخصی می‌تواند دشوار باشد. این فرض با داده رفتاری بیمه‌بازار سنجیده نشده است.</span><span class="en"><strong>At a glance:</strong> The project hypothesises that relating liability limits, payment terms and service indicators to personal needs can be difficult. This has not been measured with BimehBazaar behavioural data.</span></div><div class="chapter-body fa">
 <p><strong>وضعیت:</strong> پیش‌نویس. هر ادعا با برچسب آمده: <strong>[تأییدشده]</strong> (از منبع زنده یا داده اندازه‌گیری‌شده)، <strong>[فرض]</strong> (در سند ۰۱ ثبت شده، هنوز تأیید نشده)، یا <strong>[آنالوگ]</strong> (از کشور/دوره دیگر).
 <strong>مرجع اعداد:</strong> هر عددی فقط از سند ۰۱ می‌آید.</p>
 <hr />
@@ -2243,7 +2315,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <p>این پیکره <strong>نمونه تصادفی از کاربران بیمه‌بازار نیست</strong> و سه انحراف ساختاری دارد که باید صریح گفته شوند:</p>
 <ol start="۱">
 <li><strong>بقا (survivorship):</strong> فقط کسی نظر می‌دهد که خرید را <strong>کامل</strong> کرده. کسی که در مرحله مقایسه رها کرده در این داده نیست. یعنی <strong>F2 (ریزش در مقایسه) با این داده قابل سنجش نیست</strong>، دقیقاً همان جایی که مهم‌ترین است.</li>
-<li><strong>میزبانی پلتفرم:</strong> نظرات روی دامنه‌ای منتشر شده که از فروش کمیسیون می‌گیرد. ۹۸.۲٪ نظرات «پیشنهاد می‌کنم» هستند؛ این نرخ برای هر پلتفرم نظری غیرعادی است و نشان می‌دهد <strong>فیلتر یا میانجی‌گری وجود دارد</strong>. پس توزیع احساسات را نمی‌توان به کل کاربران تعمیم داد.</li>
+<li><strong>میزبانی پلتفرم:</strong> نظرات روی دامنه‌ای منتشر شده که از فروش کمیسیون می‌گیرد. ۹۸.۲٪ نظرهای برچسب‌دار «پیشنهاد می‌کنم» هستند؛ علت این ترکیب و وجود یا نبود میانجی‌گری معلوم نیست. توزیع احساسات را نمی‌توان به کل کاربران تعمیم داد.</li>
 <li><strong>مرجع داوری، شرکت بیمه است نه پلتفرم:</strong> کاربر در این صفحه «کدام شرکت» را داوری می‌کند، نه «تجربه مقایسه در بیمه‌بازار» را. پس داده درباره <strong>معیار انتخاب</strong> حرف می‌زند، نه درباره رابط مقایسه.</li>
 </ol>
 <p><strong>پیامد:</strong> این پیکره برای «کشف محورهای تصمیم» معتبر است؛ برای «برآورد نرخ» نیست.</p>
@@ -2310,7 +2382,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <tr>
 <td>نظر با «پیشنهاد می‌کنم»</td>
 <td>۶۶۴ از ۶۷۶ دارای برچسب (۹۸.۲٪)</td>
-<td>توزیع به‌شدت مثبت؛ فیلترشده</td>
+<td>توزیع به‌شدت مثبت؛ علت نامعلوم</td>
 </tr>
 <tr>
 <td>نظر با «پیشنهاد نمی‌کنم»</td>
@@ -2550,7 +2622,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <p>This corpus <strong>is not a random sample of BimehBazaar users.</strong> It has three structural biases that must be stated plainly:</p>
 <ol>
 <li><strong>Survivorship:</strong> only someone who <strong>completed</strong> a purchase leaves a review. Someone who abandoned at the comparison stage is not in this data. That means <strong>F2 (drop-off at comparison) cannot be measured with this data</strong>, and that is exactly where it matters most.</li>
-<li><strong>Platform hosting:</strong> the reviews sit on a domain that earns commission on sales. 98.2% of reviews are "I recommend"; that rate is abnormal for any review platform and indicates that <strong>filtering/moderation exists</strong>. So the sentiment distribution cannot be generalised to all users.</li>
+<li><strong>Platform hosting:</strong> the reviews sit on a domain that earns commission on sales. 98.2% of labelled reviews are "I recommend"; the cause of that mix and whether moderation affected it are unknown. Sentiment cannot be generalised to all users.</li>
 <li><strong>The unit being judged is the insurer, not the platform:</strong> on this page the user is judging "which company", not "the comparison experience on BimehBazaar". So the data speaks to <strong>selection criteria</strong>, not to the comparison interface.</li>
 </ol>
 <p><strong>Consequence:</strong> this corpus is valid for "discovering decision dimensions"; it is not valid for "estimating rates".</p>
@@ -2617,7 +2689,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <tr>
 <td>Reviews marked "I recommend"</td>
 <td>664 of 676 labelled (98.2%)</td>
-<td>Distribution heavily positive; filtered</td>
+<td>Distribution heavily positive; cause unknown</td>
 </tr>
 <tr>
 <td>Reviews marked "I do not recommend"</td>
@@ -7238,11 +7310,11 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td>پرداخت</td>
-<td>اگر «اقساطی با حداقل ۶ قسط» انتخاب شود، شرکت‌های با کمتر از ۶ قسط از فهرست کنار می‌روند</td>
+<td>اگر «اقساطی با حداقل ۶ قسط» انتخاب شود، شرکت‌های با اقساط کمتر از رتبه‌بندی کنار می‌روند، اما جداگانه قابل انتخاب می‌مانند.</td>
 </tr>
 <tr>
 <td>بودجه</td>
-<td>اگر قسط ماهانه از بودجه بیشتر باشد، روی پیشنهاد برچسب هشدار می‌خورد</td>
+<td>مبلغ فرضی هر قسط از تقسیم قیمت بر تعداد اقساط تخمین زده می‌شود؛ اگر از بودجه ماهانه بیشتر باشد، پیشنهاد هشدار می‌گیرد. این محاسبه شرایط واقعی پرداخت را تأیید نمی‌کند.</td>
 </tr>
 <tr>
 <td>سقف پوشش</td>
@@ -7385,11 +7457,11 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td>Payment</td>
-<td>If "installments, 6+" is chosen, insurers offering fewer than 6 installments are removed from the list</td>
+<td>If "installments, 6+" is chosen, insurers offering fewer installments are excluded from ranking but remain separately selectable.</td>
 </tr>
 <tr>
 <td>Budget</td>
-<td>If the monthly installment exceeds the budget, the offer carries a warning label</td>
+<td>The demo estimates an installment by dividing price by the number of installments; it flags estimates above the monthly budget. This does not verify real payment terms.</td>
 </tr>
 <tr>
 <td>Coverage ceiling</td>
@@ -7835,7 +7907,7 @@ Select ← Pay ← Issue policy
 </tr>
 </tbody>
 </table></div>
-<p>حداقل اثر قابل‌تشخیص (MDE) ۱۱٪ → ۱۲.۵٪ (۱۳.۶٪ نسبی) انتخاب شده است. T1 (۱۴٪) خوش‌بینانه است و اگر اثر واقعی کوچک باشد آزمون را زیرقدرت می‌کند؛ ۱۲.۵٪ حداقلی است که هنوز ارزش تجاری دارد.</p>
+<p>سناریوی محاسبه از ۱۱٪ تا ۱۲.۵٪ (۱۳.۶٪ نسبی) صرفاً نمونه است. خط پایه به قیف دیگری مربوط است و حداقل اثر ارزشمند تجاری هنوز تأیید نشده؛ پیش از اجرا باید هر دو تعیین و حجم نمونه دوباره محاسبه شود.</p>
 <h4>۵.۴ مدت اجرا</h4>
 <p>با N2=۱۸۰٬۰۰۰ استعلام در ماه و سهم موبایل ۷۸٪ → ۱۴۰٬۴۰۰ استعلام موبایلی در ماه.</p>
 <ul>
@@ -7890,12 +7962,12 @@ Select ← Pay ← Issue policy
 <td><code>comparison_to_purchase_rate</code> ↑ حداقل ۱۳.۶٪ نسبی، با p&lt;۰.۰۵ <strong>و</strong> هیچ محافظی نقض نشده</td>
 </tr>
 <tr>
-<td><strong>برد مشروط</strong></td>
-<td>تبدیل ↑ ولی <code>recommendation_override_rate</code> &gt; ۸۰٪ → اثر واقعی نیست، اثر «برجستگی بصری» است؛ نیاز به آزمون دوم</td>
+<td><strong>نیازمند بررسی بیشتر</strong></td>
+<td>تبدیل ↑ ولی <code>recommendation_override_rate</code> &gt; ۸۰٪ → آستانه پیشنهادی؛ علت مشخص نیست و برای بررسی سازوکار به آزمون دیگر نیاز است.</td>
 </tr>
 <tr>
 <td><strong>باخت</strong></td>
-<td>تبدیل بدون تغییر معنادار، یا افزایش محافظ‌ها</td>
+<td>بازه اطمینان اثر مطلوبِ ازپیش‌تعریف‌شده را رد کند، یا محافظ‌های تعیین‌شده نقض شوند.</td>
 </tr>
 <tr>
 <td><strong>نیازمند بررسی</strong></td>
@@ -7925,7 +7997,7 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td>اثر تازگی (novelty)</td>
-<td>دو هفته + بررسی روند روزانه؛ اگر اثر در هفته دوم فرو ریخت، اثر تازگی است</td>
+<td>دو هفته و بررسی روند روزانه؛ تغییر هفته دوم نشانه‌ای برای بررسی است، نه اثبات اثر تازگی.</td>
 </tr>
 <tr>
 <td>سوگیری انتخاب در تخصیص</td>
@@ -8326,7 +8398,7 @@ Select ← Pay ← Issue policy
 </tr>
 </tbody>
 </table></div>
-<p>The minimum detectable effect (MDE) is set at 11% → 12.5% (13.6% relative). T1 (14%) is optimistic and underpowers the test if the true effect is small; 12.5% is the minimum that still has commercial value.</p>
+<p>The 11% → 12.5% (13.6% relative) scenario is illustrative. The baseline concerns a different funnel and the minimum commercially worthwhile effect is not yet validated; both must be established and the sample size recalculated before launch.</p>
 <h4>5.4 Run duration</h4>
 <p>With N2=180,000 quotes per month and a mobile share of 78% → 140,400 mobile quotes per month.</p>
 <ul>
@@ -8381,12 +8453,12 @@ Select ← Pay ← Issue policy
 <td><code>comparison_to_purchase_rate</code> ↑ at least 13.6% relative, with p&lt;0.05 <strong>and</strong> no guardrail breached</td>
 </tr>
 <tr>
-<td><strong>Conditional win</strong></td>
-<td>conversion ↑ but <code>recommendation_override_rate</code> &gt; 80% → not a real effect, a "visual salience" effect; needs a second test</td>
+<td><strong>Further investigation</strong></td>
+<td>conversion ↑ but <code>recommendation_override_rate</code> &gt; 80% → illustrative threshold; the mechanism is unknown and needs a separate test</td>
 </tr>
 <tr>
 <td><strong>Loss</strong></td>
-<td>conversion with no significant change, or guardrails increase</td>
+<td>the confidence interval excludes the predefined worthwhile effect, or a predefined guardrail is breached</td>
 </tr>
 <tr>
 <td><strong>Investigation required</strong></td>
@@ -8416,7 +8488,7 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td>novelty effect</td>
-<td>two weeks + daily trend review; if the effect collapses in week two, it is a novelty effect</td>
+<td>two weeks and daily trend review; a change in week two warrants investigation but does not prove novelty</td>
 </tr>
 <tr>
 <td>selection bias in assignment</td>

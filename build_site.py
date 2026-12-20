@@ -138,8 +138,8 @@ CHAPTER_SUMMARIES = {
  "این فصل نشان می‌دهد شواهد از کجا آمده‌اند و کدام پرسش‌ها پاسخ گرفته‌اند. خروجی: مرز روشن میان آنچه می‌دانیم و آنچه فرض است.",
  "Where the evidence came from and which questions it answers. Output: a clear line between what is known and what is assumed."),
 "02 — Q1a Problem Statement.md": (
- "خریدار قیمت را راحت‌تر از همه مقایسه می‌کند، اما تفاوت سقف تعهد، شیوه پرداخت و تجربه خسارت را نمی‌بیند. این فرض هنوز با داده رفتاری بیمه‌بازار اندازه‌گیری نشده است.",
- "A buyer compares price most easily, but cannot see differences in the liability cap, payment terms or claim experience. This assumption has not yet been measured with BimehBazaar behavioural data."),
+ "فرض پروژه این است که تشخیص اهمیت تفاوت سقف تعهد، شرایط پرداخت و شاخص‌های خدمات برای نیاز شخصی می‌تواند دشوار باشد. این فرض با داده رفتاری بیمه‌بازار سنجیده نشده است.",
+ "The project hypothesises that relating liability limits, payment terms and service indicators to personal needs can be difficult. This has not been measured with BimehBazaar behavioural data."),
 "03 — Q1b Stakeholder Map.md": (
  "خریدار مخاطب اصلی طراحی است؛ پشتیبانی، فنی و داده، مالی، شبکه فروش و حقوقی هرکدام نقشی دارند. این تقسیم نقش پیشنهادی است و ساختار داخلی بیمه‌بازار را توصیف نمی‌کند.",
  "The buyer is the primary audience for the design; support, engineering/data, finance, the sales network and legal each have a role. This division of roles is a proposal and does not describe BimehBazaar's internal structure."),
@@ -330,6 +330,28 @@ h1.hero-t{
 .hero-heading{display:flex; align-items:center; gap:clamp(20px,4vw,55px); justify-content:space-between}
 .hero-heading .hero-t{flex:1}
 .case-logo{display:block; width:clamp(210px,39.9vw,483px); max-width:60%; height:auto; flex:none}
+.case-hero{margin-top:30px; padding:clamp(26px,4vw,54px); border-radius:28px; background:#f1e9e2; display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.8fr); gap:40px; align-items:center}
+.case-hero .case-logo{width:140px; max-width:100%; margin-bottom:28px}
+.case-hero h1{font-size:clamp(30px,3.6vw,48px); line-height:1.45; margin:0 0 18px; letter-spacing:-1px}
+.case-hero .lede{margin-bottom:22px}
+.case-visual{background:#fff; border:1px solid #e7ddd5; border-radius:20px; padding:18px; box-shadow:0 20px 45px rgba(23,35,51,.09)}
+.case-visual-head{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--ink-2); margin-bottom:15px}
+.case-option{padding:14px; margin-top:8px; border:1px solid var(--line); border-radius:12px; font-size:13px; background:#fff}
+.case-option strong{display:block; color:var(--ink); margin-bottom:3px}
+.case-option.selected{background:#f9f1eb; border-color:#d9b4a5}
+.case-visual small{display:block; color:var(--ink-3); margin-top:14px; line-height:1.7}
+.story-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
+.story-panel{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px; height:100%}
+.story-panel h3{font-size:19px; margin:0 0 10px}
+.story-panel p{color:var(--ink-2); margin:0; line-height:2}
+.evidence-image{display:block; width:100%; max-height:430px; object-fit:contain; object-position:top; background:#fff; border:1px solid var(--line); border-radius:14px}
+.story-caption{font-size:12px; color:var(--ink-3); line-height:1.8; margin-top:8px}
+.case-flow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:18px 0 28px}
+.case-flow div{padding:14px; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:10px; background:var(--panel); font-size:13px; color:var(--ink-2)}
+.case-flow strong{display:block; color:var(--ink); margin-bottom:4px}
+.journey{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px}
+.journey div{border-top:2px solid var(--accent); padding:13px 4px; color:var(--ink-2); font-size:13px}
+.journey b{display:block; color:var(--ink); font-size:15px; margin-bottom:5px}
 .lede{font-size:16.5px; color:var(--ink-2); line-height:1.95; margin:0 0 30px; max-width:760px}
 .meta{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px}
 .metaitem{
@@ -456,6 +478,17 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 .chart .lbl{font-size:12px; fill:var(--ink); font-family:'Vazirmatn',sans-serif}
 .chart .val{font-size:11.5px; fill:var(--ink-2); font-family:'Vazirmatn',sans-serif}
 .chart .grid line{stroke:var(--line-2); stroke-width:1}
+.chart .lbl{direction:rtl; unicode-bidi:plaintext}
+html[data-lang="en"] .chart .lbl{direction:ltr}
+.chart .val{direction:ltr; unicode-bidi:plaintext}
+.chart-table{width:100%; border-collapse:collapse; margin-top:18px; font-size:12px; text-align:start}
+.chart-table th,.chart-table td{border-bottom:1px solid var(--line); padding:9px 7px; text-align:start; vertical-align:top}
+.chart-table th{color:var(--ink-2)}
+.chart-table td:not(:first-child){white-space:nowrap; font-variant-numeric:tabular-nums}
+.chart-detail summary{cursor:pointer; color:var(--accent-ink); font-size:13px; margin-top:14px}
+[data-reveal].animate__animated{--animate-duration:1.25s}
+@keyframes caseFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+[data-reveal].animate__fadeInUp{animation-name:caseFadeUp}
 
 /* ---------- author card (navy) ---------- */
 .author{
@@ -499,6 +532,8 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   text-transform:uppercase; margin-bottom:12px}
 .toc ol{margin:0; padding:0; list-style:none; counter-reset:toc}
 .toc li{counter-increment:toc; margin-bottom:2px}
+.toc li.case-intro{counter-increment:none}
+.toc li.case-intro a::before{content:'—'}
 .toc li a{
   display:flex; gap:10px; align-items:baseline; font-size:13px; color:var(--ink-2);
   text-decoration:none; padding:5px 0; border-radius:6px; transition:.15s;
@@ -532,6 +567,11 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 .progressbar{position:fixed; top:0; inset-inline-start:0; height:2px; background:var(--accent); width:0; z-index:200}
 
 @media(max-width:900px){
+  .case-hero,.story-grid{grid-template-columns:1fr}
+  .case-hero{gap:24px; margin-top:18px; padding:24px}
+  .case-hero .case-logo{width:120px; margin-bottom:18px}
+  .journey{grid-template-columns:1fr 1fr}
+  .case-flow{grid-template-columns:1fr 1fr}
   .hdr-in{padding:10px 16px; gap:12px; flex-wrap:wrap}
   .hnav{order:3; width:100%; margin-inline-start:0; overflow-x:auto; padding-bottom:2px}
   .hnav a{font-size:12px; padding:6px 9px}
@@ -710,7 +750,7 @@ CHARTS_JS = """
 function renderCharts(){
 if(typeof d3!=='undefined'){
   const fa=document.documentElement.dataset.lang!=='en';
-  const FA=n=>fa?String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(n);
+  const FA=n=>fa?String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace(/[.]/g,'٫').replace(/,/g,'٬'):String(n);
   document.querySelectorAll('.chart').forEach(el=>el.replaceChildren());
   const ACC='#C4775D', NAVY='#172333', INK2='#43536B', LINE='#E4E9EF';
 
@@ -720,18 +760,18 @@ if(typeof d3!=='undefined'){
     const data=[['قیمت',174],['خسارت',108],['پشتیبانی',56],['اعتماد',51],['مدرک',49],
                 ['سرعت',48],['اقساط',30],['نماینده',18],['تمدید',8],['سختی',6]];
     const labels=['Price','Claims','Support','Trust','Documents','Speed','Installments','Agent','Renewal','Difficulty'];
-    const W=Math.max(themes.clientWidth||680,450), BH=26, M={t:4,r:52,b:4,l:110};
+    const W=Math.max(themes.clientWidth||680,450), BH=38, M={t:4,r:60,b:4,l:125};
     const H=data.length*BH+M.t+M.b;
     const x=d3.scaleLinear().domain([0,180]).range([0,W-M.l-M.r]);
     const svg=d3.select(themes).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('height',H);
     const g=svg.append('g').attr('transform','translate('+M.l+','+M.t+')');
     data.forEach((d,i)=>{
       const y=i*BH;
-      g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+17).attr('text-anchor','end').text(fa?d[0]:labels[i]);
-      g.append('rect').attr('x',0).attr('y',y+5).attr('width',x(d[1])).attr('height',16)
+      g.append('text').attr('class','lbl').attr('x',-16).attr('y',y+23).attr('text-anchor',fa?'start':'end').text(fa?d[0]:labels[i]);
+      g.append('rect').attr('x',0).attr('y',y+10).attr('width',x(d[1])).attr('height',16)
         .attr('rx',4).attr('fill', i===0?ACC:'#CBD5E1')
-        .append('title').text(d=>d[0]+': '+d[1]+' mentions; coded from 714 reviews');
-      g.append('text').attr('class','val').attr('x',x(d[1])+8).attr('y',y+17)
+        .append('title').text((fa?d[0]:labels[i])+': '+FA(d[1])+(fa?' مورد':' mentions'));
+      g.append('text').attr('class','val').attr('x',x(d[1])+12).attr('y',y+23)
         .attr('text-anchor','start').text(FA(d[1]));
     });
   }
@@ -747,30 +787,32 @@ if(typeof d3!=='undefined'){
           {n:'آسیا/پارسیان/نوین/کوثر',list:12209383,plat:12209383,discount:'0.00%'},
           {n:'ایران',list:12522444,plat:11895069,discount:'−5.01%'}
         ];
-    const labels=['Saman','Razi / Sina / Moallem / Dey','Pardis','Dana / Alborz / Ma','Asia / Parsian / Kosar','Iran'];
-    const W=Math.max(price.clientWidth||680,560), BH=38, M={t:8,r:50,b:26,l:190};
+    const labels=['Saman','Razi / Sina / Moallem / Dey / Houshmand Farda / Mihan','Pardis','Dana / Alborz / Ma','Asia / Parsian / Novin / Kosar','Iran'];
+    const W=Math.max(price.clientWidth||680,560), BH=70, M={t:8,r:50,b:26,l:24};
     const H=data.length*BH+M.t+M.b;
     const x=d3.scaleLinear().domain([10400000,12600000]).range([0,W-M.l-M.r]);
     const svg=d3.select(price).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('height',H);
     const g=svg.append('g').attr('transform','translate('+M.l+','+M.t+')');
     data.forEach((d,i)=>{
-      const y=i*BH+18;
-      g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+4).attr('text-anchor','end').text(fa?d.n:labels[i]);
+      const y=i*BH+46;
+      g.append('text').attr('class','lbl').attr('x',fa?W-M.l-M.r:0).attr('y',y-24).attr('text-anchor',fa?'start':'start').text(fa?d.n:labels[i]);
       g.append('line').attr('x1',x(d.list)).attr('x2',x(d.plat)).attr('y1',y).attr('y2',y)
         .attr('stroke',LINE).attr('stroke-width',2);
       g.append('circle').attr('cx',x(d.list)).attr('cy',y).attr('r',4).attr('fill',INK2)
-        .append('title').text(d=>d.n+' | published list price: '+d.list.toLocaleString('en-US')+' toman');
+        .append('title').text((fa?d.n:labels[i])+' | '+(fa?'قیمت فهرست: ':'Published list price: ')+FA(d.list.toLocaleString('en-US')));
       g.append('circle').attr('cx',x(d.plat)).attr('cy',y).attr('r',5.5).attr('fill',ACC)
-        .append('title').text(d=>d.n+' | BimehBazaar price: '+d.plat.toLocaleString('en-US')+' toman');
+        .append('title').text((fa?d.n:labels[i])+' | '+(fa?'قیمت بیمه‌بازار: ':'BimehBazaar price: ')+FA(d.plat.toLocaleString('en-US')));
       const pct=(1-d.plat/d.list)*100;
       if(pct>0.4){
         g.append('text').attr('class','val').attr('x',(x(d.list)+x(d.plat))/2).attr('y',y-9)
-           .attr('text-anchor','middle').text(fa?d.discount:d.discount.replace('%','%'));
+           .attr('text-anchor','middle').text(fa?FA(d.discount).replace('%','٪'):d.discount);
       } else {
         g.append('text').attr('class','val').attr('x',x(d.list)+10).attr('y',y+4)
           .attr('text-anchor','start').text(fa?'بدون تخفیف':'No discount');
       }
     });
+    const number=n=>FA(n.toLocaleString('en-US'));
+    price.insertAdjacentHTML('beforeend', '<details class="chart-detail"><summary>'+(fa?'مشاهدهٔ جدول قیمت‌ها':'View the price table')+'</summary><div class="table-wrap"><table class="chart-table"><thead><tr><th>'+(fa?'بیمه‌گر':'Insurer')+'</th><th>'+(fa?'قیمت فهرست':'List price')+'</th><th>'+(fa?'قیمت بیمه‌بازار':'BimehBazaar price')+'</th></tr></thead><tbody>'+data.map((d,i)=>'<tr><td>'+(fa?d.n:labels[i])+'</td><td>'+number(d.list)+'</td><td>'+number(d.plat)+'</td></tr>').join('')+'</tbody></table></div></details>');
   }
 
   /* --- CR ranking --- */
@@ -779,18 +821,18 @@ if(typeof d3!=='undefined'){
     const data=[['البرز',0.813],['ایران',0.790],['سینا',0.695],['رازی',0.680],
                 ['تعاون',0.677],['پارسیان',0.655],['تجارت نو',0.435]];
     const labels=['Alborz','Iran','Sina','Razi','Taavon','Parsian','Tejarat No'];
-    const W=Math.max(cr.clientWidth||680,450), BH=30, M={t:6,r:56,b:6,l:110};
+    const W=Math.max(cr.clientWidth||680,450), BH=40, M={t:6,r:65,b:6,l:125};
     const H=data.length*BH+M.t+M.b;
     const x=d3.scaleLinear().domain([0,1]).range([0,W-M.l-M.r]);
     const svg=d3.select(cr).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('height',H);
     const g=svg.append('g').attr('transform','translate('+M.l+','+M.t+')');
     data.forEach((d,i)=>{
       const y=i*BH;
-      g.append('text').attr('class','lbl').attr('x',-10).attr('y',y+19).attr('text-anchor','end').text(fa?d[0]:labels[i]);
-      g.append('rect').attr('x',0).attr('y',y+6).attr('width',x(d[1])).attr('height',17)
+      g.append('text').attr('class','lbl').attr('x',-16).attr('y',y+24).attr('text-anchor',fa?'start':'end').text(fa?d[0]:labels[i]);
+      g.append('rect').attr('x',0).attr('y',y+11).attr('width',x(d[1])).attr('height',17)
         .attr('rx',4).attr('fill', i===0?ACC:'#CBD5E1')
-        .append('title').text(d=>d[0]+': CR '+d[1].toFixed(3)+' (preliminary; verify metric inputs, V32)');
-      g.append('text').attr('class','val').attr('x',x(d[1])+8).attr('y',y+19)
+        .append('title').text((fa?d[0]:labels[i])+': CR '+FA(d[1].toFixed(3)));
+      g.append('text').attr('class','val').attr('x',x(d[1])+12).attr('y',y+24)
         .attr('text-anchor','start').text(FA(d[1].toFixed(2)));
     });
   }
@@ -817,74 +859,62 @@ def build_index():
       <div class="tag"><span class="fa">%s</span><span class="en">%s</span></div>
       <div class="big"><span class="fa">%s</span><span class="en">%s</span></div>
       <p><span class="fa">%s</span><span class="en">%s</span></p>
-      <a href="%s"><span class="fa">دیدن شاهد</span><span class="en">See the evidence</span> ←</a>
-    </article>""" % (tag_fa, tag_en, big, big.translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹٪','0123456789%')), p_fa, p_en, href)
+      <a href="%s"><span class="fa">مشاهدهٔ شواهد</span><span class="en">See the evidence</span> ←</a>
+    </article>""" % (tag_fa, tag_en, big, big.translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹٪','0123456789%')).replace(' از ', ' of '), p_fa, p_en, href)
         for big, tag_fa, p_fa, tag_en, p_en, href in FINDINGS)
 
     content = """
-<section class="hero wrap">
-  <div class="kicker"><span class="fa">مدرسه بوژان · بهار ۱۴۰۵</span><span class="en">Bozhan School · Spring 2026</span></div>
-  <div class="hero-heading">
-  <h1 class="hero-t">
-    <span class="fa">طراحی سرویس پیشنهاد شخصی‌سازی‌شده بیمه<br>در بیمه‌بازار</span>
-    <span class="en">Designing a Personalised Insurance<br>Recommender for BimehBazaar</span>
-  </h1>
-  <img class="case-logo" src="assets/لوگو-فارسی-جدید-بیمه-بازار-2048.png" alt="Bimeh Bazar">
-  </div>
-  <p class="lede">
-    <span class="fa">در مجموعه ۷۱۴ نظر بیمه‌بازار، ۱۷۴ نظر به قیمت اشاره می‌کنند. این داده از خریدارانی است که نظر ثبت کرده‌اند، نه از همه کاربران.
-    پیشنهاد پروژه، راهنمایی اختیاری است که اولویت کاربر را می‌پرسد و دلیل نمایش هر گزینه را روشن می‌کند.</span>
-    <span class="en">In a corpus of 714 BimehBazaar reviews, 174 mention price. These are reviews left by buyers, not a representative sample of all users.
-    The project proposes an optional guide that asks about the user's priorities and explains why each offer is shown.</span>
-  </p>
-  <div class="meta">
-    <div class="metaitem">__ICO_FILE__
-      <div><span class="fa">موردکاوی</span><span class="en">Case study</span>
-      <b><span class="fa">بیمه‌بازار</span><span class="en">BimehBazaar</span></b></div></div>
-    <div class="metaitem">__ICO_CAR__
-      <div><span class="fa">دامنه MVP</span><span class="en">MVP scope</span>
-      <b><span class="fa">بیمه شخص ثالث</span><span class="en">Third-party motor</span></b></div></div>
-    <div class="metaitem">__ICO_SCALE__
-      <div><span class="fa">روش</span><span class="en">Method</span>
-      <b><span class="fa">قاعده‌محور و قابل‌توضیح</span><span class="en">Rule-based, explainable</span></b></div></div>
-    <div class="metaitem">__ICO_CAL__
-      <div><span class="fa">وضعیت</span><span class="en">Status</span>
-      <b><span class="fa">پیش‌نویس کاری</span><span class="en">Working draft</span></b></div></div>
-  </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">
-    <a class="cta" href="prototype.html">
-      <span class="fa">دیدن پروتوتایپ قابل کلیک</span><span class="en">Open the clickable prototype</span>
-      <svg class="fwd" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor"
-           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg>
-    </a>
-    <a class="cta ghost" href="document.html">
-      <span class="fa">خواندن سند کامل</span><span class="en">Read the full document</span>
-    </a>
+<section class="wrap">
+  <div class="case-hero">
+    <div>
+      <div class="kicker"><span class="fa">پروژه پایانی مدیریت محصول · بهار ۱۴۰۵</span><span class="en">Product management final project · Spring 2026</span></div>
+      <img class="case-logo" src="assets/لوگو-فارسی-جدید-بیمه-بازار-2048.png" alt="BimehBazaar">
+      <h1><span class="fa">انتخاب بیمه باید با نیاز آدم‌ها شروع شود</span><span class="en">Insurance choices should start with people’s needs</span></h1>
+      <p class="lede"><span class="fa">پیشنهادی برای بیمه‌بازار: راهنمایی اختیاری که به خریدار بیمه شخص ثالث کمک می‌کند تفاوت گزینه‌ها را با توجه به اولویت خودش بفهمد.</span><span class="en">A proposal for BimehBazaar: an optional guide that helps third-party insurance buyers understand their options in light of their own priorities.</span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="cta" href="prototype.html"><span class="fa">امتحان نمونه تعاملی</span><span class="en">Try the interactive prototype</span></a><a class="cta ghost" href="document.html"><span class="fa">مطالعه پروژه</span><span class="en">Read the project</span></a></div>
+    </div>
+    <div class="case-visual" aria-label="Illustrative guide preview">
+      <div class="case-visual-head"><strong><span class="fa">راهنمای انتخاب بیمه</span><span class="en">Insurance choice guide</span></strong><span><span class="fa">نمونه مفهومی</span><span class="en">Concept preview</span></span></div>
+      <div class="case-option"><strong><span class="fa">۱. اولویت شما چیست؟</span><span class="en">1. What matters to you?</span></strong><span class="fa">قیمت، پوشش یا کیفیت خدمات</span><span class="en">Price, coverage or service quality</span></div>
+      <div class="case-option selected"><strong><span class="fa">۲. یک پیشنهاد با دلیل</span><span class="en">2. A suggestion with a reason</span></strong><span class="fa">بر اساس پاسخ‌ها و با نمایش محدودیت‌ها</span><span class="en">Based on your answers, with its limitations</span></div>
+      <div class="case-option"><strong><span class="fa">۳. انتخاب با شماست</span><span class="en">3. The choice remains yours</span></strong><span class="fa">امکان بازگشت به گزینه‌های دیگر</span><span class="en">Review the other options</span></div>
+      <small><span class="fa">طرح پیشنهادی است و به بیمه‌بازار متصل نیست.</span><span class="en">A proposed concept, not connected to BimehBazaar.</span></small>
+    </div>
   </div>
 </section>
 
+<section class="wrap sec" id="story">
+  <div class="sec-h"><span class="n"><span class="fa">۰۱</span><span class="en">01</span></span><h2><span class="fa">وقتی چند قیمت پیش روی شماست</span><span class="en">When several prices are in front of you</span></h2></div>
+  <p class="sec-sub"><span class="fa">یک موقعیت فرضی برای توضیح مسئله؛ نه نقل‌قول مصاحبه.</span><span class="en">An illustrative situation, not an interview quotation.</span></p>
+  <div class="story-grid">
+    <div class="story-panel"><h3><span class="fa">کدام تفاوت برای من مهم است؟</span><span class="en">Which difference matters to me?</span></h3><p><span class="fa">خریداری را تصور کنید که برای خودروی خود چند پیشنهاد شخص ثالث دریافت کرده است. قیمت‌ها قابل مقایسه‌اند، اما او باید سقف تعهد، شرایط پرداخت و اطلاعات خدمات را هم در تصمیمش بسنجد. فرض پروژه این است که پیوند دادن این اطلاعات به اولویت شخصی می‌تواند به انتخاب آگاهانه کمک کند؛ اندازه و شدت این نیاز هنوز سنجیده نشده است.</span><span class="en">Imagine a driver comparing several third-party offers. Prices can be compared, but the buyer must also weigh liability limits, payment terms and service information. This project hypothesises that connecting those details to personal priorities can support an informed choice; the scale of that need has not yet been measured.</span></p></div>
+    <div><img class="evidence-image" src="assets/screenshots/third-party-comparison.png" alt=""><p class="story-caption"><span class="fa">نمونه‌ای از صفحه نتایج شخص ثالث بیمه‌بازار، ثبت‌شده در آذر. این تصویر یک مشاهده از مسیر است، نه آزمون رفتار کاربران.</span><span class="en">A captured third-party results page from December. This is an observation of the flow, not a user-behaviour study.</span></p></div>
+  </div>
+  <div class="journey"><div><b><span class="fa">وضعیت موجود</span><span class="en">Today</span></b><span class="fa">دیدن فهرست و اطلاعات پیشنهادها</span><span class="en">See offers and their details</span></div><div><b><span class="fa">پرسش</span><span class="en">Question</span></b><span class="fa">کدام معیار با نیاز من مرتبط است؟</span><span class="en">Which criteria matter to me?</span></div><div><b><span class="fa">راهکار</span><span class="en">Proposal</span></b><span class="fa">راهنمای اختیاری و پیشنهاد توضیح‌پذیر</span><span class="en">An optional, explainable guide</span></div><div><b><span class="fa">اعتبارسنجی</span><span class="en">Validation</span></b><span class="fa">آزمون فهم و مقایسه با مسیر فعلی</span><span class="en">Test comprehension against the current flow</span></div></div>
+</section>
+
 <section class="wrap sec">
-  <div class="sec-h"><span class="n">۰۱</span><h2><span class="fa">چهار یافته‌ای که مسئله را می‌سازند</span><span class="en">Four findings that define the problem</span></h2></div>
-  <p class="sec-sub"><span class="fa">هر عدد به شاهد خودش وصل است؛ روی هر کارت بزنید تا به سند بروید.</span>
-  <span class="en">Every number links to its evidence. Tap a card to jump into the document.</span></p>
+  <div class="sec-h"><span class="n"><span class="fa">۰۲</span><span class="en">02</span></span><h2><span class="fa">شواهد چه می‌گویند؟</span><span class="en">What does the evidence say?</span></h2></div>
+  <p class="sec-sub"><span class="fa">این داده‌ها نشانه‌هایی برای بررسی‌اند، نه اثبات رفتار همه خریداران. هر کارت به جزئیات و محدودیت‌هایش وصل است.</span>
+  <span class="en">These observations guide investigation; they do not establish the behaviour of all buyers. Each card links to its evidence and limitations.</span></p>
   <div class="cards">%s</div>
 </section>
 
 <div class="wrap"><div class="divider"></div></div>
 
 <section class="wrap sec">
-  <div class="sec-h"><span class="n">۰۲</span><h2><span class="fa">داده‌ها در یک نگاه</span><span class="en">The data at a glance</span></h2></div>
-  <p class="sec-sub"><span class="fa">سه نمودار، همه بر پایه داده واقعی پروژه.</span>
-  <span class="en">Three charts, all bound to real project data.</span></p>
+  <div class="sec-h"><span class="n"><span class="fa">۰۳</span><span class="en">03</span></span><h2><span class="fa">داده‌ها در یک نگاه</span><span class="en">The data at a glance</span></h2></div>
+  <p class="sec-sub"><span class="fa">داده‌های گردآوری‌شده و یک امتیاز نمونه؛ هر نمودار محدودیت خود را دارد.</span>
+  <span class="en">Collected data and one illustrative score; each chart has its own limitations.</span></p>
   <div class="chart-card" data-reveal>
     <div class="chart-title"><span class="fa">محورهای تصمیم در ۷۱۴ نظر کاربران</span><span class="en">Decision axes across 714 reviews</span></div>
-    <p class="chart-note"><span class="fa">کدگذاری دستی ۷۱۴ نظر ثبت‌شده در صفحات بیمه‌گران. یک نظر ممکن است چند محور داشته باشد؛ نمونه، نماینده همه خریداران نیست.</span><span class="en">Manual coding of 714 reviews on insurer pages. A review may contain multiple themes; the sample is not representative of all buyers.</span></p>
+    <p class="chart-note"><span class="fa">کدگذاری مبتنی بر کلیدواژه در ۷۱۴ نظر ثبت‌شده در صفحات بیمه‌گران. یک نظر ممکن است چند محور داشته باشد؛ شمارش‌ها نیازمند بازبینی و نمونه غیرنماینده است.</span><span class="en">Keyword coding of 714 reviews on insurer pages. A review may contain multiple themes; counts require review and the sample is not representative.</span></p>
     <div id="chart-themes" class="chart"></div>
   </div>
   <div class="chart-card" data-reveal>
     <div class="chart-title"><span class="fa">قیمت فهرست در برابر قیمت بیمه‌بازار</span><span class="en">List price vs BimehBazaar price</span></div>
-    <p class="chart-note"><span class="fa">جدول منتشرشده برای مدل ۱۴۰۴. قیمت فهرست در ۵ گروه از ۶ گروه یکسان است و در گروه ششم متفاوت. قیمت‌ها را به همه خودروها تعمیم ندهید.</span>
-    <span class="en">Published table for model year 1404. List price matches in 5 of 6 groups and differs in the sixth. Do not generalise these prices to other vehicles.</span></p>
+    <p class="chart-note"><span class="fa">جدول منتشرشده برای مدل ۱۴۰۴؛ نقطهٔ تیره قیمت فهرست و نقطهٔ آجری قیمت بیمه‌بازار است. محور از صفر شروع نمی‌شود؛ مقدار دقیق در جدول زیر نمودار آمده است. قیمت‌ها را به همه خودروها تعمیم ندهید.</span>
+    <span class="en">Published table for model year 1404; dark dots show list price and terracotta dots show BimehBazaar price. The axis does not start at zero; exact values appear in the table below. Do not generalise to other vehicles.</span></p>
     <div id="chart-price" class="chart"></div>
   </div>
   <div class="chart-card" data-reveal>
@@ -898,14 +928,14 @@ def build_index():
 <div class="wrap"><div class="divider"></div></div>
 
 <section class="wrap sec">
-  <div class="sec-h"><span class="n">۰۳</span><h2><span class="fa">از کجا شروع کنیم</span><span class="en">Where to start</span></h2></div>
+  <div class="sec-h"><span class="n"><span class="fa">۰۴</span><span class="en">04</span></span><h2><span class="fa">از کجا شروع کنیم</span><span class="en">Where to start</span></h2></div>
   <p class="sec-sub"><span class="fa">سه مسیر، بسته به اینکه چقدر وقت دارید.</span><span class="en">Three paths, depending on how much time you have.</span></p>
   <div class="cards">
     <article class="card" data-reveal>
       <div class="tag"><span class="fa">۲ دقیقه</span><span class="en">2 minutes</span></div>
       <div class="big" style="font-size:18px"><span class="fa">پروتوتایپ را امتحان کنید</span><span class="en">Try the prototype</span></div>
-      <p><span class="fa">چهار سؤال، سه پیشنهاد، و دلیل هر پیشنهاد. منطق نمونه از سند ۰۷ب.</span>
-      <span class="en">Four questions, three offers, a reason for each. Illustrative logic from spec 07b.</span></p>
+      <p><span class="fa">چهار سؤال، یک پیشنهاد توضیح‌پذیر و گزینه‌های دیگر. منطق نمونه از سند ۰۷ب.</span>
+      <span class="en">Four questions, an explained suggestion and other offers. Illustrative logic from spec 07b.</span></p>
       <a href="prototype.html"><span class="fa">باز کردن</span><span class="en">Open</span> ←</a>
     </article>
     <article class="card" data-reveal>
@@ -927,12 +957,12 @@ def build_index():
 
 <section class="wrap sec">
   <div class="author" data-reveal>
-    <div class="avatar"><span class="fa">م</span><span class="en">M</span></div>
+    <img class="avatar" src="assets/my-linkedin-profile-compressed.png" alt="">
     <div>
       <div class="who"><span class="fa">%s</span><span class="en">%s</span></div>
       <div class="role"><span class="fa">طراح محصول، تهران</span><span class="en">Product Designer, Tehran</span></div>
-      <p><span class="fa">به‌صورت قراردادی در تیم‌های کوچک سه تا پنج نفره کار می‌کنم. از ۱۳۹۷ در وردپرس و سئو بوده‌ام و بیش از ۵۰ سایت تحویل داده‌ام. این پروژه تمرین گذار از طراحی رابط به تصمیم درباره این‌که چه چیزی ساخته شود و چرا است.</span>
-      <span class="en">I work on contract in small teams of three to five. I have been in WordPress and SEO since 2018 and delivered over 50 sites. This project is practice for the shift from designing interfaces to deciding what gets built and why.</span></p>
+      <p><span class="fa">طراح محصول در مسیر ورود به مدیریت محصول، با تجربهٔ کار با مشتریان و محصولات دیجیتال از سال ۱۳۹۷. در طراحی داشبوردهای B2B، تجارت الکترونیک، کشف محصول و جریان‌های عملیاتی، از تعریف مسئله و تجربهٔ کاربری تا اجرا و بررسی بده‌بستان‌های محصول فعالیت کرده‌ام.</span>
+      <span class="en">Product designer transitioning into product management, with client and product work across digital products since 2018. Experienced in B2B dashboards, e-commerce, product discovery and operational workflows, from problem framing and UX to implementation and product tradeoffs.</span></p>
       <div class="links">
         <a href="%s" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21h-4V9z"/></svg>
@@ -974,7 +1004,22 @@ def build_document():
             % (s["id"], s["num"], s["part_fa"], s["part_en"],
                s["title_fa"], s["title_en"], glance_html, s["html"], s["en_body"]))
 
-    toc, last = [], None
+    rewrite_path = os.path.join(PROJECT, "bimebazar-rewrite-fa-cited.md")
+    if os.path.isfile(rewrite_path):
+        rewrite = open(rewrite_path, encoding="utf-8").read()
+        rewrite = re.sub(r"^.*?(?=## ۱\. شناخت مسئله)", "", rewrite, count=1, flags=re.S)
+        rewrite = rewrite.replace("قیمت در 174 نظر", "قیمت در ۱۷۴ نظر")
+        rewrite = rewrite.replace("تا آن زمان جدول CR نمونه‌ای (illustrative) است", "تا آن زمان جدول CR صرفاً نمونه است")
+        md.reset()
+        rewrite_html = shift_headings(md.convert(rewrite))
+        ref_targets = {"۰۱": "ch13", "۰۱ب": "ch6", "۰۲": "ch2", "۰۳": "ch3", "۰۴": "ch4", "۰۵": "ch5", "۰۶": "ch7", "۰۷": "ch8", "۰۷ب": "ch9", "۰۸": "ch10", "۰۹": "ch11", "۱۰": "ch12"}
+        rewrite_html = re.sub(r"سند (۰۱ب|۰۷ب|۰[۱-۹]|۱۰)", lambda match: '<a href="#%s">%s</a>' % (ref_targets[match.group(1)], match.group(0)), rewrite_html)
+        body.insert(0, '''<section class="chapter" id="case-narrative"><div class="chapter-head"><div><h2><span class="fa">روایت یکپارچهٔ پروژه</span><span class="en">Reading the case</span></h2></div></div>
+        <div class="chapter-glance"><span class="fa">این بازنویسی بر پایهٔ اسناد پروژه است؛ ارجاع هر بخش به فصل مرتبط وصل است. ادعاهای مربوط به تعرفه، بنچمارک و عملکرد بیمه‌گران هنوز به بررسی منبع اولیه نیاز دارند.</span><span class="en">The detailed English chapters follow below; the integrated rewrite is currently available in Persian. Tariff, benchmark and insurer-performance claims still need primary-source verification.</span></div>
+        <div class="case-flow" aria-label="Case structure"><div><strong><span class="fa">مسئله و فرض‌ها</span><span class="en">Problem and hypotheses</span></strong><span class="fa">نیاز به انتخاب آگاهانه</span><span class="en">Informed choice</span></div><div><strong><span class="fa">شواهد</span><span class="en">Evidence</span></strong><span class="fa">مسیر موجود و نظرهای عمومی</span><span class="en">Current flow and public reviews</span></div><div><strong><span class="fa">تصمیم و طراحی</span><span class="en">Decision and design</span></strong><span class="fa">راهنمای اختیاری و دلیل پیشنهاد</span><span class="en">Optional guide and rationale</span></div><div><strong><span class="fa">اعتبارسنجی</span><span class="en">Validation</span></strong><span class="fa">آزمون کاربردپذیری و مقایسه</span><span class="en">Usability and comparison tests</span></div></div>
+        <div class="chapter-body fa">%s</div></section>''' % rewrite_html)
+
+    toc, last = ['<li class="case-intro"><a href="#case-narrative"><span class="fa">روایت یکپارچهٔ پروژه</span><span class="en">Reading the case</span></a></li>'] if os.path.isfile(rewrite_path) else [], None
     for s in sections:
         if s["part_fa"] != last:
             toc.append('<div class="part"><span class="fa">%s</span><span class="en">%s</span></div>'
@@ -987,10 +1032,10 @@ def build_document():
 <section class="document-intro sec" style="padding-top:44px">
   <div class="kicker"><span class="fa">سند کامل</span><span class="en">The complete document</span></div>
   <h1 class="hero-t" style="font-size:32px">
-    <span class="fa">همه پرسش‌ها، به ترتیب</span>
-    <span class="en">Every question, in order</span>
+    <span class="fa">از مسئله تا آزمون راهکار</span>
+    <span class="en">From the problem to testing the solution</span>
   </h1>
-  <p class="lede"><span class="fa">سیزده فصل در چهار بخش. برای خواندن سریع‌تر، از فهرست زیر شروع کنید یا به
+  <p class="lede"><span class="fa">این سند مسیر تصمیم محصول را از مشاهده تجربه فعلی تا طراحی و برنامه آزمون دنبال می‌کند. برای رفتن به هر بخش از فهرست استفاده کنید یا به
   <a href="index.html">خلاصه</a> برگردید.</span>
   <span class="en">Thirteen chapters across four parts. For a faster read, start from the contents
   or go back to the <a href="index.html">overview</a>.</span></p>
@@ -999,14 +1044,14 @@ def build_document():
     <p class="exec-q fa"><strong>سؤال پروژه:</strong> آیا می‌شود به خریدار کمک کرد تفاوت پیشنهادها را با توجه به اولویت خودش بفهمد، بدون اینکه به‌جای او تصمیم بگیریم؟</p>
     <p class="exec-q en"><strong>The project question:</strong> can a buyer be helped to understand the differences between offers according to their own priority, without deciding for them?</p>
     <ul class="fa">
-      <li><strong>مسئله:</strong> خریدار بیمه شخص ثالث قیمت را راحت‌تر از همه مقایسه می‌کند، اما سقف تعهد، شیوه پرداخت و تجربه خسارت را نمی‌بیند. این رفتارها هنوز در بیمه‌بازار اندازه‌گیری نشده‌اند (<a href="#ch2">فصل ۲</a>).</li>
+      <li><strong>مسئله:</strong> خریدار با قیمت و شاخص‌های دیگری مانند سقف تعهد و شرایط پرداخت روبه‌روست؛ فرض ما این است که تشخیص اهمیت آن‌ها برای نیاز شخصی می‌تواند دشوار باشد. این رفتار هنوز اندازه‌گیری نشده است (<a href="#ch2">فصل ۲</a>).</li>
       <li><strong>شواهد:</strong> ۷۱۴ نظر کاربران بیمه‌بازار؛ قیمت پرتکرارترین موضوع (۲۴.۴٪) و همه ۱۲ نظر منفی درباره پرداخت خسارت. نرخ پایه هر طبقه خودرو یکسان است (F1) و تفاوت قیمت از تخفیف، پوشش و شرایط فروش می‌آید (<a href="#ch5">فصل ۵</a>، <a href="#ch6">فصل ۶</a>).</li>
       <li><strong>پیشنهاد:</strong> راهنمای اختیاری چهارسؤالی برای ثالث در وب موبایل که یک گزینه را با دلیل و محدودیت‌هایش نشان می‌دهد و فهرست کامل را در دسترس نگه می‌دارد (<a href="#ch10">فصل ۱۰</a>).</li>
       <li><strong>سنجش:</strong> ابتدا اندازه‌گیری مسیر فعلی، سپس آزمون کاربردپذیری و A/B روی نرخ تبدیل مقایسه به خرید، با محافظ‌های قیمت، پوشش، تمرکز بیمه‌گر و شکایت (<a href="#ch12">فصل ۱۲</a>).</li>
       <li><strong>وضعیت:</strong> سند و نمونه قابل کلیک آماده است؛ قیمت‌ها و قواعد نمونه‌اند و وزن‌ها، آستانه‌ها و داده ناقص هنوز تصمیم بازند (<a href="#ch9">فصل ۹</a>، <a href="#ch13">فصل ۱۳</a>).</li>
     </ul>
     <ul class="en">
-      <li><strong>Problem:</strong> a third-party insurance buyer compares price most easily, but cannot see the liability cap, payment terms or claim experience. These behaviours have not yet been measured at BimehBazaar (<a href="#ch2">chapter 2</a>).</li>
+      <li><strong>Problem:</strong> buyers encounter price and other indicators such as liability limits and payment terms. We hypothesise that relating those details to their own needs can be difficult; this behaviour has not yet been measured (<a href="#ch2">chapter 2</a>).</li>
       <li><strong>Evidence:</strong> 714 BimehBazaar user reviews; price is the most frequent theme (24.4%%) and all 12 negative reviews concern claim payment. The base tariff is identical within each vehicle class (F1); price differences come from discounts, coverage and sales terms (<a href="#ch5">chapter 5</a>, <a href="#ch6">chapter 6</a>).</li>
       <li><strong>Proposal:</strong> an optional four-question guide for third-party cover on mobile web that shows one option with its reason and limits, and keeps the full list available (<a href="#ch10">chapter 10</a>).</li>
       <li><strong>Measurement:</strong> first measure the current flow, then usability testing and an A/B test on comparison-to-purchase conversion, with price, coverage, insurer-concentration and complaint guardrails (<a href="#ch12">chapter 12</a>).</li>
@@ -1020,6 +1065,7 @@ def build_document():
   <div class="document-content">%s</div>
 </div>
 """ % ("".join(toc), "".join(body))
+    content = re.sub(r'  <div class="exec-box">.*?</section>', '</section>', content, count=1, flags=re.S)
     return page("سند کامل — پروژه پایانی مدیریت محصول", "document.html", content)
 
 # ---------------------------------------------------------------- research
@@ -1180,12 +1226,8 @@ def build_profile():
   <h1 class="hero-t" style="font-size:32px">
     <span class="fa">%s</span><span class="en">%s</span>
   </h1>
-  <p class="lede"><span class="fa">طراح محصول در تهران، به‌صورت قراردادی در تیم‌های کوچک سه تا پنج نفره.
-  روی سیستم‌هایی کار می‌کنم که در آن‌ها اعتماد شکسته است، اطلاعات ناقص است، و سکوت کاربر
-  گاهی مهم‌تر از شکایتش است.</span>
-  <span class="en">Product designer in Tehran, working on contract in small teams of three to five.
-  I work on systems where trust is fragmented, information is incomplete, and a user's silence
-  sometimes matters more than their complaint.</span></p>
+  <p class="lede"><span class="fa">طراح محصول در مسیر ورود به مدیریت محصول هستم و از سال ۱۳۹۷ در پروژه‌های مشتریان و محصولات دیجیتال فعالیت می‌کنم. تجربه‌ام شامل داشبوردهای B2B، تجارت الکترونیک، کشف محصول و جریان‌های عملیاتی است؛ از تعریف مسئله و تجربهٔ کاربری تا اجرا و بررسی بده‌بستان‌های محصول.</span>
+  <span class="en">Product designer transitioning into product management, with client and product work across digital products since 2018. Experienced in B2B dashboards, e-commerce, product discovery and operational workflows, from problem framing and UX to implementation and product tradeoffs.</span></p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">
     <a class="cta" href="%s" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21h-4V9z"/></svg>
@@ -1206,15 +1248,15 @@ def build_profile():
 <section class="wrap sec">
   <div class="sec-h"><span class="n">۰۱</span><h2><span class="fa">مسیر</span><span class="en">The path</span></h2></div>
   <div class="cards">
-    <article class="card"><div class="tag">۱۳۹۷ تا ۱۴۰۰</div>
+    <article class="card"><div class="tag"><span class="fa">۱۳۹۷ تا ۱۴۰۰</span><span class="en">2018–2021</span></div>
       <div class="big" style="font-size:19px"><span class="fa">وردپرس و سئو</span><span class="en">WordPress & SEO</span></div>
       <p><span class="fa">بیش از ۵۰ سایت تحویل‌شده. اینجا یاد گرفتم که یک رابط خوب با ساختار بد شکست می‌خورد.</span>
       <span class="en">Over 50 sites delivered. Here I learned that a good interface fails on a bad structure.</span></p></article>
-    <article class="card"><div class="tag">۱۴۰۰ تا ۱۴۰۳</div>
+    <article class="card"><div class="tag"><span class="fa">۱۴۰۰ تا ۱۴۰۳</span><span class="en">2021–2024</span></div>
       <div class="big" style="font-size:19px"><span class="fa">طراحی رابط و تجربه</span><span class="en">UI/UX design</span></div>
       <p><span class="fa">داشبورد تأمین‌کننده یران‌دریان، فروشگاه‌ها، و بازطراحی جریان‌های عملیاتی.</span>
       <span class="en">YaranDaryan supplier dashboard, storefronts, and operational flow redesigns.</span></p></article>
-    <article class="card"><div class="tag">۱۴۰۳ تا امروز</div>
+    <article class="card"><div class="tag"><span class="fa">۱۴۰۳ تا امروز</span><span class="en">2024–present</span></div>
       <div class="big" style="font-size:19px"><span class="fa">مدیریت محصول</span><span class="en">Product management</span></div>
       <p><span class="fa">تمرکز روی تصمیم درباره این‌که چه چیزی ساخته شود، نه فقط چطور ساخته شود.</span>
       <span class="en">Focused on deciding what gets built, not only how it gets built.</span></p></article>
