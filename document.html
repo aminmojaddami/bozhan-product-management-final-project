@@ -313,10 +313,52 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   .document-layout .toc{position:static; max-height:none; margin-bottom:30px}
   .profile-photo{width:96px; height:96px}
 }
+/* ---------- summary boxes + wireframe ---------- */
+.exec-box{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 24px; box-shadow:var(--shadow-sm); max-width:860px; margin:0 0 8px}
+.exec-kicker{font-size:11px; font-weight:600; color:var(--accent-ink); letter-spacing:.02em; margin-bottom:6px}
+.exec-box h2{font-size:17px; margin:0 0 10px}
+.exec-box ul{margin:0; padding-inline-start:20px}
+.exec-box li{margin-bottom:7px; line-height:1.85; color:var(--ink-2)}
+.exec-box li strong{color:var(--ink)}
+.exec-box .meta{font-size:12px; color:var(--ink-3); margin:10px 0 0}
+.exec-q{font-size:14.5px; color:var(--ink); margin:0 0 10px; line-height:1.85}
+.chapter-glance{max-width:var(--prose); background:var(--warm); border:1px solid var(--line); border-inline-start:3px solid var(--accent); border-radius:10px; padding:12px 16px; margin:10px 0 20px; font-size:14px; line-height:1.85; color:var(--ink-2)}
+.chapter-glance strong{color:var(--ink)}
+.wf-fig{margin:22px 0 26px; max-width:var(--prose)}
+.wf-row{display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start}
+.wf-phone{flex:1 1 220px; max-width:260px; border:1.5px solid var(--line); border-radius:20px; padding:12px; background:var(--panel); box-shadow:var(--shadow-sm); font-size:12px; line-height:1.6}
+.wf-top{font-size:11px; color:var(--ink-3); text-align:center; padding-bottom:8px; border-bottom:1px solid var(--line-2); margin-bottom:10px; font-weight:600}
+.wf-card{border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:8px; background:var(--bg)}
+.wf-guide{border-style:dashed}
+.wf-pick{border-color:var(--accent-line); background:var(--accent-soft)}
+.wf-tag{font-size:10px; color:var(--accent-ink); font-weight:600; margin-bottom:2px}
+.wf-title{font-weight:700; font-size:12.5px; margin-bottom:3px}
+.wf-line{color:var(--ink-2); font-size:11px; margin-bottom:3px}
+.wf-muted{color:var(--ink-3)}
+.wf-btn{margin-top:6px; display:inline-block; background:var(--navy); color:#fff; border-radius:7px; padding:4px 10px; font-size:11px; font-weight:600}
+.wf-list span{display:block; height:26px; border:1px solid var(--line-2); border-radius:7px; margin-bottom:6px; background:var(--panel)}
+.wf-note{color:var(--ink-3); font-size:10.5px; margin-top:6px}
+.wf-progress{height:4px; background:var(--line-2); border-radius:3px; margin-bottom:12px; overflow:hidden}
+.wf-progress span{display:block; width:25%; height:100%; background:var(--accent)}
+.wf-opt{border:1px solid var(--line); border-radius:9px; padding:7px 10px; margin-bottom:7px; background:var(--panel); font-size:11.5px}
+.wf-selected{border-color:var(--accent); background:var(--accent-soft); font-weight:600}
+.wf-ghost{border-style:dashed; color:var(--ink-3)}
+.wf-nav{margin-top:8px; text-align:center; background:var(--navy); color:#fff; border-radius:8px; padding:6px; font-size:11px; font-weight:600}
+.wf-cap{font-size:12px; color:var(--ink-3); margin-top:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
 @media print{
   .hdr,.progressbar,.rfab{display:none!important}
   body{background:#fff}
   .chapter{page-break-before:auto}
+  .document-layout{display:block!important}
+  .document-layout .toc{position:static!important;max-height:none!important;overflow:visible!important;break-inside:avoid}
+  .table-wrap{overflow:visible!important}
+  .table-wrap table{min-width:0}
+  a{color:inherit!important}
+  .chapter-body a{border-bottom:0}
 }
 
 </style>
@@ -353,10 +395,30 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   <a href="index.html">خلاصه</a> برگردید.</span>
   <span class="en">Thirteen chapters across four parts. For a faster read, start from the contents
   or go back to the <a href="index.html">overview</a>.</span></p>
+  <div class="exec-box">
+    <div class="exec-kicker"><span class="fa">خلاصه در یک صفحه</span><span class="en">Summary in one page</span></div>
+    <p class="exec-q fa"><strong>سؤال پروژه:</strong> آیا می‌شود به خریدار کمک کرد تفاوت پیشنهادها را با توجه به اولویت خودش بفهمد، بدون اینکه به‌جای او تصمیم بگیریم؟</p>
+    <p class="exec-q en"><strong>The project question:</strong> can a buyer be helped to understand the differences between offers according to their own priority, without deciding for them?</p>
+    <ul class="fa">
+      <li><strong>مسئله:</strong> خریدار بیمه شخص ثالث قیمت را راحت‌تر از همه مقایسه می‌کند، اما سقف تعهد، شیوه پرداخت و تجربه خسارت را نمی‌بیند. این رفتارها هنوز در بیمه‌بازار اندازه‌گیری نشده‌اند (<a href="#ch2">فصل ۲</a>).</li>
+      <li><strong>شواهد:</strong> ۷۱۴ نظر کاربران بیمه‌بازار؛ قیمت پرتکرارترین موضوع (۲۴.۴٪) و همه ۱۲ نظر منفی درباره پرداخت خسارت. نرخ پایه هر طبقه خودرو یکسان است (F1) و تفاوت قیمت از تخفیف، پوشش و شرایط فروش می‌آید (<a href="#ch5">فصل ۵</a>، <a href="#ch6">فصل ۶</a>).</li>
+      <li><strong>پیشنهاد:</strong> راهنمای اختیاری چهارسؤالی برای ثالث در وب موبایل که یک گزینه را با دلیل و محدودیت‌هایش نشان می‌دهد و فهرست کامل را در دسترس نگه می‌دارد (<a href="#ch10">فصل ۱۰</a>).</li>
+      <li><strong>سنجش:</strong> ابتدا اندازه‌گیری مسیر فعلی، سپس آزمون کاربردپذیری و A/B روی نرخ تبدیل مقایسه به خرید، با محافظ‌های قیمت، پوشش، تمرکز بیمه‌گر و شکایت (<a href="#ch12">فصل ۱۲</a>).</li>
+      <li><strong>وضعیت:</strong> سند و نمونه قابل کلیک آماده است؛ قیمت‌ها و قواعد نمونه‌اند و وزن‌ها، آستانه‌ها و داده ناقص هنوز تصمیم بازند (<a href="#ch9">فصل ۹</a>، <a href="#ch13">فصل ۱۳</a>).</li>
+    </ul>
+    <ul class="en">
+      <li><strong>Problem:</strong> a third-party insurance buyer compares price most easily, but cannot see the liability cap, payment terms or claim experience. These behaviours have not yet been measured at BimehBazaar (<a href="#ch2">chapter 2</a>).</li>
+      <li><strong>Evidence:</strong> 714 BimehBazaar user reviews; price is the most frequent theme (24.4%) and all 12 negative reviews concern claim payment. The base tariff is identical within each vehicle class (F1); price differences come from discounts, coverage and sales terms (<a href="#ch5">chapter 5</a>, <a href="#ch6">chapter 6</a>).</li>
+      <li><strong>Proposal:</strong> an optional four-question guide for third-party cover on mobile web that shows one option with its reason and limits, and keeps the full list available (<a href="#ch10">chapter 10</a>).</li>
+      <li><strong>Measurement:</strong> first measure the current flow, then usability testing and an A/B test on comparison-to-purchase conversion, with price, coverage, insurer-concentration and complaint guardrails (<a href="#ch12">chapter 12</a>).</li>
+      <li><strong>Status:</strong> document and clickable demo are ready; prices and rules are illustrative, and weights, thresholds and missing-data policy remain open (<a href="#ch9">chapter 9</a>, <a href="#ch13">chapter 13</a>).</li>
+    </ul>
+    <p class="meta"><span class="fa">این خلاصه از فصل‌های همین سند استخراج شده است؛ جزئیات، شواهد و محدودیت‌ها در فصل‌ها آمده‌اند.</span><span class="en">This summary is drawn from the chapters of this document; details, evidence and limitations are in the chapters.</span></p>
+  </div>
 </section>
 <div class="document-layout">
   <nav class="toc" aria-label="Contents"><div class="toc-title"><span class="fa">فهرست</span><span class="en">Contents</span></div><ol><div class="part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><li><a href="#ch1"><span class="fa">ورودی منبع و پرسش‌های فاز ۱</span><span class="en">Source Intake & Phase 1 Questions</span></a></li><li><a href="#ch2"><span class="fa">صورت مسئله</span><span class="en">Problem Statement</span></a></li><li><a href="#ch3"><span class="fa">نقشه ذی‌نفعان</span><span class="en">Stakeholder Map</span></a></li><li><a href="#ch4"><span class="fa">بوم JTBD</span><span class="en">JTBD Canvas</span></a></li><li><a href="#ch5"><span class="fa">طرح پژوهش کاربر</span><span class="en">User Research Plan</span></a></li><div class="part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><li><a href="#ch6"><span class="fa">آزمون F1: یکسانی تعرفه</span><span class="en">F1: Tariff Verification</span></a></li><li><a href="#ch7"><span class="fa">تحلیل رقبا و بنچمارک</span><span class="en">Competitive Analysis & Benchmark</span></a></li><li><a href="#ch8"><span class="fa">راهکارها و اولویت‌بندی</span><span class="en">Solutions & Prioritization</span></a></li><div class="part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><li><a href="#ch9"><span class="fa">مشخصات موتور Smart Pick</span><span class="en">Smart Pick Scoring Spec</span></a></li><li><a href="#ch10"><span class="fa">سند نیازمندی‌های محصول (PRD)</span><span class="en">Product Requirements Document</span></a></li><li><a href="#ch11"><span class="fa">وایرفریم و پرسش‌های تیم</span><span class="en">Wireframe & Team Questions</span></a></li><div class="part"><span class="fa">بخش چهارم · اعتبارسنجی</span><span class="en">Part Four · Validation</span></div><li><a href="#ch12"><span class="fa">برنامه آزمون و ثبت رویدادها</span><span class="en">Test Plan & Instrumentation</span></a></li><li><a href="#ch13"><span class="fa">ثبت مفروضات و داده‌ها</span><span class="en">Assumptions & Data Register</span></a></li></ol></nav>
-  <div class="document-content"><section class="chapter" id="ch1"><div class="chapter-head"><span class="chapter-num">1</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">ورودی منبع و پرسش‌های فاز ۱</span><span class="en">Source Intake & Phase 1 Questions</span></h2></div></div><div class="chapter-body fa">
+  <div class="document-content"><section class="chapter" id="ch1"><div class="chapter-head"><span class="chapter-num">1</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">ورودی منبع و پرسش‌های فاز ۱</span><span class="en">Source Intake & Phase 1 Questions</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> این فصل نشان می‌دهد شواهد از کجا آمده‌اند و کدام پرسش‌ها پاسخ گرفته‌اند. خروجی: مرز روشن میان آنچه می‌دانیم و آنچه فرض است.</span><span class="en"><strong>At a glance:</strong> Where the evidence came from and which questions it answers. Output: a clear line between what is known and what is assumed.</span></div><div class="chapter-body fa">
 <p><strong>پروژه:</strong> طراحی سرویس پیشنهاد شخصی‌سازی‌شده بیمه (Recommender System)
 <strong>منبع:</strong> snapshot صفحه اصلی بیمه‌بازار در ۲۰۲۶-۱۲-۰۸؛ فایل اصلی MHTML و متن استخراج‌شده در <code>2026-12-08-bimebazar-homepage.*</code>
 <strong>محدودیت:</strong> این منبع فقط صفحه اصلی است. صفحه مقایسه، استعلام قیمت، قیف خرید و مستند داخلی شرکت را نداریم.</p>
@@ -502,12 +564,13 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <li><a href="document.html#ch13">01 — Assumptions &amp; Data Register</a></li>
 <li>Raw source: <code>2026-12-08-bimebazar-homepage.mhtml</code></li>
 <li>Searchable text: <code>2026-12-08-bimebazar-homepage.txt</code></li>
-</ul></div></section><section class="chapter" id="ch2"><div class="chapter-head"><span class="chapter-num">2</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">صورت مسئله</span><span class="en">Problem Statement</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch2"><div class="chapter-head"><span class="chapter-num">2</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">صورت مسئله</span><span class="en">Problem Statement</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> خریدار قیمت را راحت‌تر از همه مقایسه می‌کند، اما تفاوت سقف تعهد، شیوه پرداخت و تجربه خسارت را نمی‌بیند. این فرض هنوز با داده رفتاری بیمه‌بازار اندازه‌گیری نشده است.</span><span class="en"><strong>At a glance:</strong> A buyer compares price most easily, but cannot see differences in the liability cap, payment terms or claim experience. This assumption has not yet been measured with BimehBazaar behavioural data.</span></div><div class="chapter-body fa">
 <p><strong>وضعیت:</strong> پیش‌نویس. هر ادعا با برچسب آمده: <strong>[تأییدشده]</strong> (از منبع زنده یا داده اندازه‌گیری‌شده)، <strong>[فرض]</strong> (در سند ۰۱ ثبت شده، هنوز تأیید نشده)، یا <strong>[آنالوگ]</strong> (از کشور/دوره دیگر).
 <strong>مرجع اعداد:</strong> هر عددی فقط از سند ۰۱ می‌آید.</p>
 <hr />
 <h3 id="ch2-h1">۱. خلاصه مسئله</h3>
 <p>خریدار بیمه شخص ثالث یا بدنه باید از میان چند شرکت و چند سطح پوشش انتخاب کند. اگر تنها معیار مقایسه‌اش قیمت باشد، ممکن است فرانشیز، سقف تعهد مالی و استثناها را نبیند، در مقایسه متوقف شود، یا برای توضیح به پشتیبانی زنگ بزند. <strong>[فرض، F2، F3]</strong> این مسئله هنوز با داده رفتاری ایرانی اثبات نشده است.</p>
+<p><strong>ذی‌نفعان بیشترین اثر:</strong> خریدار و تمدیدکننده بیمه (تصمیم‌گیرنده اصلی)، تیم پشتیبانی (پاسخ به پرسش «کدام بیمه مناسب من است») و شبکه فروش شرکایی (مقاومت احتمالی در برابر تغییر رتبه‌بندی). جزئیات در <a href="document.html#ch3">۰۳ — Q1b Stakeholder Map</a>، بخش ۵.</p>
 <hr />
 <h3 id="ch2-h2">۲. شواهد مشاهده‌شده</h3>
 <ul>
@@ -542,11 +605,11 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 </blockquote>
 <p>این سه عدد برای بازار ایران اندازه‌گیری نشده‌اند، اما بی‌پایه هم نیستند: هرکدام بر یک بنچمارک منتشرشده بین‌المللی مبتنی شده و انحراف ما از آن بنچمارک هم دلیل دارد:</p>
 <ul>
-<li><strong>متریک N3 = ۱۱٪</strong> در برابر E3 (نرخ استعلام به صدور بیمه خودرو: ۱۵ تا ۲۵٪ بین‌المللی). ما عمداً پایین‌تر گرفته‌ایم، چون اعتماد پایین‌تر، بازبینی دستی مدارک و پرداخت اقساطی تصمیم را عقب می‌اندازند. <strong>[برآورد-فرض]</strong></li>
+<li><strong>متریک N3 = ۱۱٪</strong> در برابر E3 (نرخ استعلام به صدور بیمه خودرو: ۱۵ تا ۲۵٪ بین‌المللی). این عدد عمداً پایین‌تر از بنچمارک گرفته شده، چون اعتماد پایین‌تر، بازبینی دستی مدارک و پرداخت اقساطی تصمیم را عقب می‌اندازند. <strong>[برآورد-فرض]</strong></li>
 <li><strong>متریک N4 = ۶۲٪</strong> در برابر E4 (رهاسازی سبد خرید: ۷۰.۲٪ میانگین جهانی). پایین‌تر گرفته‌ایم، چون کاربری که فرم استعلام پر کرده قصد خرید بالاتری از یک «سبد خرید» دارد. <strong>[برآورد-فرض]</strong></li>
 <li><strong>متریک N2 = ۱۸۰٬۰۰۰ استعلام در ماه</strong> هیچ لنگر بیرونی ندارد؛ صرفاً فرض کاری است تا محاسبه ممکن شود. <strong>[فرض]</strong></li>
 </ul>
-<p><strong>صادقانه:</strong> اگر N4 غلط باشد (مثلاً ۲۰٪ باشد نه ۶۲٪)، استدلال اندازه فرصت سست می‌شود. جهت مسئله عوض نمی‌شود، اما عدد توجیه سرمایه‌گذاری عوض می‌شود.</p>
+<p><strong>حساسیت:</strong> اگر N4 غلط باشد (مثلاً ۲۰٪ باشد نه ۶۲٪)، استدلال اندازه فرصت سست می‌شود. جهت مسئله عوض نمی‌شود، اما عدد توجیه سرمایه‌گذاری عوض می‌شود.</p>
 <h4>۵-الف. برآوردهای مبتنی بر داده مرجع و مهندسی مورد استفاده</h4>
 <div class="table-wrap"><table>
 <thead>
@@ -618,6 +681,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <hr />
 <h3>1. Problem summary</h3>
 <p>A buyer of third-party or body insurance has to choose among several companies and several levels of coverage. If price is their only comparison criterion, they may miss the deductible, the financial liability cap and the exclusions, get stuck in the comparison, or call support to have it explained. <strong>[assumption, F2, F3]</strong> This problem has not yet been proven with Iranian behavioural data.</p>
+<p><strong>Most affected stakeholders:</strong> the insurance buyer/renewer (the primary decision-maker), the support team (answering "which insurance suits me") and the partner sales network (likely resistance to ranking changes). Details in <a href="document.html#ch3">03 — Q1b Stakeholder Map</a>, section 5.</p>
 <hr />
 <h3>2. Observed evidence</h3>
 <ul>
@@ -656,7 +720,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <li><strong>Metric N4 = 62%</strong> versus E4 (shopping-cart abandonment: 70.2% global average). We have taken it lower, because a user who has filled in the quote form has a higher purchase intent than a "shopping cart". <strong>[estimate-assumption]</strong></li>
 <li><strong>Metric N2 = 180,000 quotes per month</strong> has no external anchor; it is purely a working assumption to make the calculation possible. <strong>[assumption]</strong></li>
 </ul>
-<p><strong>Honestly:</strong> if N4 is wrong (say 20% rather than 62%), the whole argument about the size of the opportunity becomes shaky. The direction of the problem does not change, but the number justifying investment does.</p>
+<p><strong>Sensitivity:</strong> if N4 is wrong (say 20% rather than 62%), the whole argument about the size of the opportunity becomes shaky. The direction of the problem does not change, but the number justifying investment does.</p>
 <h4>5-a. Anchored estimates and the engineering estimate used</h4>
 <div class="table-wrap"><table>
 <thead>
@@ -722,12 +786,12 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <li>This document does not say the problem is "the mobile experience" or "drop-off at payment". Those two appeared in an earlier draft, which came from a generic template sample, and there is no evidence for them. If they are raised later, they are permissible only as <strong>product hypotheses</strong> with an explicit label, not as findings.</li>
 <li>This document does not describe the solution (which algorithm, which UI).</li>
 <li>Success metrics and targets are defined in Q7; here it is only the problem.</li>
-</ul></div></section><section class="chapter" id="ch3"><div class="chapter-head"><span class="chapter-num">3</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">نقشه ذی‌نفعان</span><span class="en">Stakeholder Map</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch3"><div class="chapter-head"><span class="chapter-num">3</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">نقشه ذی‌نفعان</span><span class="en">Stakeholder Map</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> خریدار مخاطب اصلی طراحی است؛ پشتیبانی، فنی و داده، مالی، شبکه فروش و حقوقی هرکدام نقشی دارند. این تقسیم نقش پیشنهادی است و ساختار داخلی بیمه‌بازار را توصیف نمی‌کند.</span><span class="en"><strong>At a glance:</strong> The buyer is the primary audience for the design; support, engineering/data, finance, the sales network and legal each have a role. This division of roles is a proposal and does not describe BimehBazaar's internal structure.</span></div><div class="chapter-body fa">
 <p><strong>پروژه:</strong> سرویس پیشنهاد شخصی‌سازی‌شده بیمه در بیمه‌بازار
 <strong>هدف سند:</strong> این‌که مشخص شود چه کسی از این تغییر نفع می‌برد، چه کسی زیان، چه کسی می‌تواند جلوی آن را بگیرد، و با هرکدام چطور باید حرف زد.
 <strong>مالک سند:</strong> M.A Mojaddami (نقش: Product Manager پروژه درسی)</p>
 <blockquote>
-<p><strong>محدودیت بنیادی این سند:</strong> ما کارمند بیمه‌بازار نیستیم و به ساختار سازمانی، اهداف OKR یا قراردادهای شرکت‌ها دسترسی نداریم. بنابراین این نقشه یک <strong>بازسازی (reconstruction)</strong> است بر پایه سه چیز: شواهد عمومی (V1–V15)، ساختار معمول یک پلتفرم تجمیع‌کننده بیمه، و منطق اقتصادی کارمزد. هر گزاره‌ای که درباره «داخل شرکت» است، با <strong>[فرض]</strong> علامت خورده. این سند یک فرضیه سازمانی است، نه گزارش واقعیت.</p>
+<p><strong>محدودیت بنیادی این سند:</strong> ساختار سازمانی، اهداف OKR و قراردادهای شرکت‌ها در دسترس نیستند. بنابراین این نقشه یک <strong>بازسازی (reconstruction)</strong> است بر پایه سه چیز: شواهد عمومی (V1–V15)، ساختار معمول یک پلتفرم تجمیع‌کننده بیمه، و منطق اقتصادی کارمزد. هر گزاره‌ای که درباره «داخل شرکت» است، با <strong>[فرض]</strong> علامت خورده. این سند یک فرضیه سازمانی است، نه گزارش واقعیت.</p>
 </blockquote>
 <hr />
 <h3 id="ch3-h1">۱. نمای کلی</h3>
@@ -1150,7 +1214,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <strong>Purpose of this document:</strong> To establish who benefits from this change, who loses, who can stop it, and how each of them should be spoken to.
 <strong>Document owner:</strong> M.A Mojaddami (role: Product Manager, course project)</p>
 <blockquote>
-<p><strong>Fundamental limitation of this document:</strong> We are not BimehBazaar employees and we have no access to the organisational structure, OKR targets or company contracts. This map is therefore a <strong>reconstruction</strong> based on three things: public evidence (V1–V15), the usual structure of an insurance aggregator platform, and the economics of commission. Every statement about "inside the company" is marked <strong>[assumption]</strong>. This document is an organisational hypothesis, not a report of fact.</p>
+<p><strong>Fundamental limitation of this document:</strong> Organisational structure, OKR targets and company contracts are not available. This map is therefore a <strong>reconstruction</strong> based on three things: public evidence (V1–V15), the usual structure of an insurance aggregator platform, and the economics of commission. Every statement about "inside the company" is marked <strong>[assumption]</strong>. This document is an organisational hypothesis, not a report of fact.</p>
 </blockquote>
 <hr />
 <h3>1. Overview</h3>
@@ -1351,7 +1415,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 - Access to the "why this recommendation" explanation so they can explain it to their own customer.</p>
 <p><strong>Concerns:</strong>
 - Too much transparency = erosion of the broker role. If the user can decide for themselves, why call the partner?</p>
-<p><strong>Strategy:</strong> we do not remove the network and we do not surrender to it. Proposed model: ranking based on need fit, with <strong>commission disclosure</strong> and the option for the user to apply a secondary sort. The partner must be able to see the same recommendation and explain it. If ranking is based on commission, the issue turns from "potential conflict of interest" into "proven conflict of interest", and after that the product has no credibility left.</p>
+<p><strong>Strategy:</strong> the network is neither removed nor given control. Proposed model: ranking based on need fit, with <strong>commission disclosure</strong> and the option for the user to apply a secondary sort. The partner must be able to see the same recommendation and explain it. If ranking is based on commission, the issue turns from "potential conflict of interest" into "proven conflict of interest", and after that the product has no credibility left.</p>
 <p><strong>Communication:</strong> a briefing session before launch + a one-page document on "how the ranking rule works".</p>
 <hr />
 <h4>5-4. Central Insurance (regulator)</h4>
@@ -1567,7 +1631,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <li><a href="document.html#ch13">01 — Assumptions &amp; Data Register</a></li>
 <li><a href="document.html#ch2">02 — Q1a Problem Statement</a></li>
 <li><a href="document.html#ch4">04 — Q1c JTBD Canvas</a></li>
-</ul></div></section><section class="chapter" id="ch4"><div class="chapter-head"><span class="chapter-num">4</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">بوم JTBD</span><span class="en">JTBD Canvas</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch4"><div class="chapter-head"><span class="chapter-num">4</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">بوم JTBD</span><span class="en">JTBD Canvas</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> کار کاربر «انتخاب مطمئن» است، نه «ارزان‌ترین». این بوم یک فرضیه ساختاریافته برای پژوهش است، نه یافته میدانی.</span><span class="en"><strong>At a glance:</strong> The user's job is a confident choice, not the cheapest one. This canvas is a structured hypothesis for research, not field evidence.</span></div><div class="chapter-body fa">
 <h3 id="ch4-h1">۱. نمای کلی کار (Job Overview)</h3>
 <p><strong>عنوان کار:</strong> «انتخاب بیمهای که پشیمانی نیاورد»
 <strong>تاریخ:</strong> ۲۰۲۶-۱۲-۱۲
@@ -1575,7 +1639,7 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
 <strong>مبنای پژوهش:</strong> <strong>هیچ مصاحبه‌ای با مشتری انجام نشده است.</strong></p>
 <blockquote>
 <p><strong>هشدار روش‌شناختی: این بوم «فرضیه موقت» است، نه بوم اعتبارسنجی‌شده.</strong>
-قاعده JTBD می‌گوید بینش‌ها باید به پژوهش مشتری وصل باشند. ما آن پژوهش را نداریم. بنابراین این سند یک <strong>فرضیه ساختاریافته برای برنامه‌ریزی پژوهش</strong> است. شواهد موجود سه دسته‌اند و هر ادعا برچسب خودش را دارد:
+قاعده JTBD می‌گوید بینش‌ها باید به پژوهش مشتری وصل باشند. پژوهش مشتری در دسترس نیست. بنابراین این سند یک <strong>فرضیه ساختاریافته برای برنامه‌ریزی پژوهش</strong> است. شواهد موجود سه دسته‌اند و هر ادعا برچسب خودش را دارد:
 - <strong>[مشاهده]</strong>، چیزی که در صفحه زنده بیمه‌بازار یا رقبا دیده شده (V1–V15)
 - <strong>[آنالوگ]</strong>، داده کشور دیگر (V16–V19)
 - <strong>[فرض]</strong>، استنتاج ما، بدون شاهد مستقیم</p>
@@ -2120,7 +2184,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <hr />
 <h3>13. Decision of this document</h3>
 <p><strong>Decision:</strong> the user's core job is not "buying insurance". It is <strong>"closing the decision file with confidence"</strong>, and the purchase is only the last step.</p>
-<p><strong>Trade-off:</strong> if we design the product around "faster purchase", we become an optimised checkout and compete with Azki on speed, a competition in which we have no advantage. If we design around "confidence in fit", the product becomes slower and more talkative, but we compete in a space that nobody has occupied. Our choice is the second, because it is the only choice consistent with the project thesis and with the regulatory constraint (notified tariff, F1).</p>
+<p><strong>Trade-off:</strong> if the product is designed around "faster purchase", it becomes an optimised checkout competing with Azki on speed, a competition with no advantage. If it is designed around "confidence in fit", the product becomes slower and more talkative, but we compete in a space that nobody has occupied. Our choice is the second, because it is the only choice consistent with the project thesis and with the regulatory constraint (notified tariff, F1).</p>
 <p><strong>Condition of validity for this decision:</strong> if the Q2 research shows that users really only want the cheapest and ignore the explanation, this decision must be revisited.</p>
 <hr />
 <h3>Links</h3>
@@ -2129,13 +2193,13 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><a href="document.html#ch13">01 — Assumptions &amp; Data Register</a></li>
 <li><a href="document.html#ch2">02 — Q1a Problem Statement</a></li>
 <li><a href="document.html#ch3">03 — Q1b Stakeholder Map</a></li>
-</ul></div></section><section class="chapter" id="ch5"><div class="chapter-head"><span class="chapter-num">5</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">طرح پژوهش کاربر</span><span class="en">User Research Plan</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch5"><div class="chapter-head"><span class="chapter-num">5</span><div><div class="chapter-part"><span class="fa">بخش اول · شناخت مسئله</span><span class="en">Part One · Understanding the Problem</span></div><h2><span class="fa">طرح پژوهش کاربر</span><span class="en">User Research Plan</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> به‌جای مصاحبه، ۷۱۴ نظر عمومی بررسی شد. قیمت پرتکرارترین موضوع است و بعضی خریداران با وجود نداشتن تجربه خسارت، بیمه را پیشنهاد کرده‌اند؛ این داده نرخ نمی‌دهد و نمایندهٔ کل خریداران نیست.</span><span class="en"><strong>At a glance:</strong> Instead of interviews, 714 public reviews were analysed. Price is the most frequent theme, and some buyers recommend an insurer despite having no claim experience; the data cannot estimate rates and is not representative of all buyers.</span></div><div class="chapter-body fa">
 <p><strong>پروژه:</strong> سرویس پیشنهاد شخصی‌سازی‌شده بیمه (Recommender System)، بیمه‌بازار
 <strong>وضعیت سؤال:</strong> Q2 در دوره <strong>اختیاری</strong> است، اما «جامع بودن» معیار ارزیابی است.</p>
 <hr />
 <h3 id="ch5-h1">۱. تصمیم روش‌شناختی: چرا مصاحبه حذف شد</h3>
 <p><strong>تصمیم:</strong> مصاحبه اکتشافی (exploratory interview) حذف می‌شود و جای آن <strong>تحلیل پیکره نظرات کاربران (review-corpus analysis)</strong> انجام می‌شود.</p>
-<p><strong>دلیل صادقانه:</strong> به نمونه‌ای از خریداران واقعی بیمه‌بازار دسترسی نداشتیم. در شبکه اطراف ما افراد زیادی نام بیمه‌بازار را شنیده‌اند، اما هیچ‌کدام از آن استفاده نکرده‌اند؛ یعنی شناخت برند با تجربه محصول فرق دارد. مصاحبه با کسانی که فقط نام برند را شنیده‌اند داده‌ای از رفتار خرید واقعی به دست نمی‌داد و فقط نگرش عمومی به برند را می‌سنجید.</p>
+<p><strong>دلیل:</strong> دسترسی به نمونه‌ای از خریداران واقعی بیمه‌بازار وجود نداشت. افراد در دسترس نام بیمه‌بازار را شنیده بودند، اما هیچ‌کدام از آن استفاده نکرده بودند؛ شناخت برند با تجربه محصول فرق دارد. مصاحبه با کسانی که فقط نام برند را شنیده‌اند داده‌ای از رفتار خرید واقعی به دست نمی‌داد و فقط نگرش عمومی به برند را می‌سنجید.</p>
 <p><strong>این یک محدودیت است، نه یک انتخاب برتر.</strong> مصاحبه «چرا» را می‌دهد، تحلیل نظر «چه» را. در بخش ۵ مشخص می‌کنیم این روش چه چیزهایی را نمی‌تواند پاسخ دهد.</p>
 <hr />
 <h3 id="ch5-h2">۲. روش: پیکره، چارچوب نمونه‌گیری، و کدگذاری</h3>
@@ -2406,7 +2470,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><strong>ترتیب واقعی گام‌های قیف</strong>، داده رویداد (event) لازم است.</li>
 <li><strong>سهم کاربران تمدیدکننده در برابر خریدار جدید</strong>، پیکره این تفکیک را ندارد.</li>
 <li><strong>شدت نسبی محورها</strong>، فراوانی ذکر ≠ اهمیت. کسی که قیمت را ذکر می‌کند، ممکن است به‌خاطر خسارت هم رفته باشد.</li>
-<li><strong>نگرش کسانی که فقط نام برند را می‌شناسند</strong>، و این همان گروهی است که در شبکه اطراف ما فراوان بود.</li>
+<li><strong>نگرش کسانی که فقط نام برند را می‌شناسند</strong>، و این همان گروهی است که در دسترس بود.</li>
 </ol>
 <p><strong>برای رفع ۱ و ۲:</strong> تحلیل قیف روی داده رویداد بیمه‌بازار لازم است. تا آن زمان N4 (۶۲٪) <strong>فرض</strong> می‌ماند.</p>
 <hr />
@@ -2442,7 +2506,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <hr />
 <h3>1. Methodological decision: why interviews were dropped</h3>
 <p><strong>Decision:</strong> The exploratory interview is dropped and replaced by <strong>review-corpus analysis</strong>.</p>
-<p><strong>The honest reason:</strong> we had no access to a sample of actual BimehBazaar buyers. In the network around us, many people <strong>know</strong> BimehBazaar but <strong>have never used it</strong>; knowing the brand is not the same as having used the product. Interviewing "people who have heard the brand name" would not have produced data on real purchase behaviour; it would only have measured general attitudes toward the brand.</p>
+<p><strong>Reason:</strong> no sample of actual BimehBazaar buyers was available. The people at hand <strong>knew</strong> BimehBazaar but <strong>had never used it</strong>; knowing the brand is not the same as having used the product. Interviewing "people who have heard the brand name" would not have produced data on real purchase behaviour; it would only have measured general attitudes toward the brand.</p>
 <p><strong>This is a limitation, not a superior choice.</strong> Interviews give you the "why"; review analysis gives you the "what". In section 5 we set out what this method cannot answer.</p>
 <hr />
 <h3>2. Method: corpus, sampling frame, and coding</h3>
@@ -2713,7 +2777,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><strong>The real order of funnel steps.</strong> That needs event data.</li>
 <li><strong>The share of renewing users versus new buyers.</strong> The corpus has no such split.</li>
 <li><strong>The relative intensity of the dimensions.</strong> Frequency of mention ≠ importance. Someone who mentions price may also have left because of claims.</li>
-<li><strong>The attitudes of people who only know the brand name.</strong> That is exactly the group that was abundant in the network around us.</li>
+<li><strong>The attitudes of people who only know the brand name.</strong> That is exactly the group that was available.</li>
 </ol>
 <p><strong>To address 1 and 2:</strong> a funnel analysis on BimehBazaar event data is required. Until then N4 (62%) remains an <strong>assumption</strong>.</p>
 <hr />
@@ -2743,8 +2807,9 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><a href="document.html#ch13">01 — Assumptions &amp; Data Register</a></li>
 <li><a href="document.html#ch1">01a — Phase 0 Source Intake and Phase 1 Questions</a></li>
 <li>Raw file: <code>reviews_raw.jsonl</code></li>
-</ul></div></section><section class="chapter" id="ch6"><div class="chapter-head"><span class="chapter-num">6</span><div><div class="chapter-part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><h2><span class="fa">آزمون F1: یکسانی تعرفه</span><span class="en">F1: Tariff Verification</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch6"><div class="chapter-head"><span class="chapter-num">6</span><div><div class="chapter-part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><h2><span class="fa">آزمون F1: یکسانی تعرفه</span><span class="en">F1: Tariff Verification</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> تعرفه پایه ثالث یکسان است؛ تفاوت قیمت از تخفیف پلتفرم و پوشش می‌آید. نتیجه: رقابت روی قیمت بی‌معنا و رقابت روی انتخاب معنادار است.</span><span class="en"><strong>At a glance:</strong> The base third-party tariff is identical; price differences come from platform discounts and coverage. Competing on price is meaningless; competing on choice is not.</span></div><div class="chapter-body fa">
 <p><strong>فرضیه تحت آزمون (F1):</strong> تعرفه پایه بیمه شخص ثالث توسط بیمه مرکزی تعیین و برای همه شرکت‌ها یکسان ابلاغ می‌شود؛ تفاوت قیمت نهایی از تخفیف عدم خسارت، جریمه دیرکرد و پوشش‌های اختیاری می‌آید.</p>
+<p><strong>دقت ادعا:</strong> یکسانی نرخ پایه برای یک مدل/طبقه وسیله نقلیه است؛ بیمه مرکزی نرخ پایه را به‌تفکیک طبقه خودرو ابلاغ می‌کند، نه یک نرخ واحد برای همه خودروها.</p>
 <p><strong>حکم: تأیید شد.</strong></p>
 <hr />
 <h3 id="ch6-h1">۱. شاهد اصلی: اظهار صریح خودِ پلتفرم</h3>
@@ -2945,6 +3010,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><a href="document.html#ch9">۰۷b — Smart Pick Scoring Spec</a></li>
 <li>منبع: <code>https://bimebazar.com/third-party-insurance/peugeot-206/</code> (بازدید ۲۰۲۶-۱۲-۱۱)</li>
 </ul></div><div class="chapter-body en">
+<p><strong>Claim precision:</strong> uniformity applies to one vehicle model/class; the Central Insurance issues the base tariff by vehicle class, not one rate for all vehicles.</p>
 <p><strong>Hypothesis under test (F1):</strong> the third-party motor insurance base tariff is set by the Central Insurance company and issued identically to all insurers; the difference in final price comes from the no-claims discount, the late-payment penalty and optional coverages.</p>
 <p><strong>Verdict: Confirmed.</strong></p>
 <hr />
@@ -3145,9 +3211,9 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><a href="document.html#ch13">01 — Assumptions &amp; Data Register</a></li>
 <li><a href="document.html#ch9">07b — Smart Pick Scoring Spec</a></li>
 <li>Source: <code>https://bimebazar.com/third-party-insurance/peugeot-206/</code> (visited 2026-12-11)</li>
-</ul></div></section><section class="chapter" id="ch7"><div class="chapter-head"><span class="chapter-num">7</span><div><div class="chapter-part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><h2><span class="fa">تحلیل رقبا و بنچمارک</span><span class="en">Competitive Analysis & Benchmark</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch7"><div class="chapter-head"><span class="chapter-num">7</span><div><div class="chapter-part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><h2><span class="fa">تحلیل رقبا و بنچمارک</span><span class="en">Competitive Analysis & Benchmark</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> بیمه‌بازار مقایسه، مرتب‌سازی پیشنهادی و پیشنهاد ویژه دارد؛ تفاوت پیشنهادی پروژه این است که نشان دهد پاسخ کاربر چطور بر پیشنهاد اثر گذاشته است.</span><span class="en"><strong>At a glance:</strong> BimehBazaar already has comparison, a suggested sort and a special offer; the project's proposed difference is showing how the user's answer affected the recommendation.</span></div><div class="chapter-body fa">
 <p><strong>سؤال دوره:</strong> تحلیل رقبا و بنچمارک نمونه‌های مشابه داخلی و خارجی در حوزه خرید آنلاین بیمه.</p>
-<p><strong>قاعده شواهد در این سند:</strong> هر ادعا یک برچسب دارد. <code>[مشاهده مستقیم]</code> یعنی خودم سایت را دیده‌ام و متنش را خوانده‌ام. <code>[پژوهش ثانویه]</code> از دانش عمومی می‌آید و <strong>در این پروژه راستی‌آزمایی نشده است</strong>. این تفکیک را عمداً گذاشته‌ام: بنچمارکی که خودم ندیده‌ام نباید هم‌وزن شاهد داخلی حساب شود.</p>
+<p><strong>قاعده شواهد در این سند:</strong> هر ادعا یک برچسب دارد. <code>[مشاهده مستقیم]</code> یعنی صفحه سایت مستقیماً مشاهده و متنش خوانده شده است. <code>[پژوهش ثانویه]</code> از دانش عمومی می‌آید و <strong>در این پروژه راستی‌آزمایی نشده است</strong>. این تفکیک را عمداً گذاشته‌ام: بنچمارکی که خودم ندیده‌ام نباید هم‌وزن شاهد داخلی حساب شود.</p>
 <hr />
 <h3 id="ch7-h1">۱. نقشه رقابت: چه کسی کار «انتخاب بیمه مناسب» را انجام می‌دهد؟</h3>
 <p>سه گروه بازیگر در این بازار هست، و هیچ‌کدام دقیقاً همان کاری را نمی‌کنند که این پروژه پیشنهاد می‌دهد:</p>
@@ -3522,7 +3588,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <h3 id="ch7-h8">۸. آنچه این تحلیل نمی‌تواند بگوید</h3>
 <ol start="۱">
 <li><strong>سهم بازار واقعی</strong> هیچ‌کدام از دو بازیکن داخلی را نداریم.</li>
-<li><strong>نرخ تبدیل</strong> هیچ‌کدام را نداریم، پس نمی‌توانیم بگوییم کدام جریان بهتر کار می‌کند.</li>
+<li><strong>نرخ تبدیل</strong> هیچ‌کدام را نداریم، پس نمی‌توان گفت کدام جریان بهتر کار می‌کند.</li>
 <li><strong>آنچه پشت لاگین است</strong> دیده نمی‌شود؛ ممکن است ازکی یا بیمه‌بازار در اپلیکیشن ابزاری داشته باشند.</li>
 <li><strong>بنچمارک خارجی راستی‌آزمایی نشده</strong> و نباید به‌عنوان شاهد قطعی استفاده شود.</li>
 </ol>
@@ -3537,7 +3603,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><a href="document.html#ch8">۰۷ — Q4 Solutions &amp; Prioritization</a></li>
 </ul></div><div class="chapter-body en">
 <p><strong>Course question:</strong> Analyse competitors and benchmark comparable domestic and international examples in the field of buying insurance online.</p>
-<p><strong>Evidence rule for this document:</strong> every claim carries a label. <code>[direct observation]</code> means I have seen the site myself and read its copy. <code>[secondary research]</code> means it comes from general knowledge and <strong>has not been verified in this project</strong>. I have drawn that line on purpose: an international benchmark I have not seen myself should not be weighted the same as domestic evidence.</p>
+<p><strong>Evidence rule for this document:</strong> every claim carries a label. <code>[direct observation]</code> means the page was viewed directly and its copy read. <code>[secondary research]</code> means it comes from general knowledge and <strong>has not been verified in this project</strong>. I have drawn that line on purpose: an international benchmark I have not seen myself should not be weighted the same as domestic evidence.</p>
 <hr />
 <h3>1. The competitive map: who actually does the job of "choosing the right insurance"?</h3>
 <p>Three groups of players exist in this market, and none of them does exactly what this project proposes:</p>
@@ -3912,7 +3978,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <h3>8. What this analysis cannot tell us</h3>
 <ol>
 <li>We do not have the <strong>actual market share</strong> of either domestic player.</li>
-<li>We do not have the <strong>conversion rate</strong> of either, so we cannot say which flow works better.</li>
+<li>The <strong>conversion rate</strong> of neither is available, so it cannot be said which flow works better.</li>
 <li><strong>What sits behind the login</strong> is invisible; Azki or BimehBazaar may have a tool inside their app.</li>
 <li><strong>The international benchmark has not been verified</strong> and should not be used as definitive evidence.</li>
 </ol>
@@ -3925,11 +3991,11 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><a href="document.html#ch6">01b — F1 Tariff Verification</a></li>
 <li><a href="document.html#ch5">05 — Q2 User Research Plan</a></li>
 <li><a href="document.html#ch8">07 — Q4 Solutions &amp; Prioritization</a></li>
-</ul></div></section><section class="chapter" id="ch8"><div class="chapter-head"><span class="chapter-num">8</span><div><div class="chapter-part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><h2><span class="fa">راهکارها و اولویت‌بندی</span><span class="en">Solutions & Prioritization</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch8"><div class="chapter-head"><span class="chapter-num">8</span><div><div class="chapter-part"><span class="fa">بخش دوم · شواهد و بازار</span><span class="en">Part Two · Evidence & Market</span></div><h2><span class="fa">راهکارها و اولویت‌بندی</span><span class="en">Solutions & Prioritization</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> ده راهکار سنجیده شد، اما RICE محصول اصلی را پایین می‌آورد. تصمیم: MVP شش‌راهکاری حول کارت Smart Pick؛ نشان خسارت و نمایش اقساط اگر مستقل شدنی باشند، زودتر قابل آزمون‌اند.</span><span class="en"><strong>At a glance:</strong> Ten solutions were scored, but RICE ranks the core product low. Decision: a six-solution MVP around the Smart Pick card; the loss-quality badge and instalment display can be tested earlier if they can ship independently.</span></div><div class="chapter-body fa">
 <p><strong>سؤال دوره:</strong> چند راهکار برای رفع مسئله ارائه دهید و با روش‌هایی مانند RICE و اثر-تلاش اولویت‌بندی کنید، و مفروضات خود را ذکر کنید.</p>
 <hr />
 <h3 id="ch8-h1">۱. راهکارها</h3>
-<p>ده راهکار نوشته‌ام که همه از شواهد سندهای ۰۱، ۰۱ب و ۰۵ بیرون آمده‌اند. هیچ‌کدام با فرض «کاربر نمی‌داند» و بدون شاهد شروع نشده است.</p>
+<p>ده راهکار بررسی شده که همه از شواهد سندهای ۰۱، ۰۱ب و ۰۵ بیرون آمده‌اند. هیچ‌کدام با فرض «کاربر نمی‌داند» و بدون شاهد شروع نشده است.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -4033,17 +4099,54 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <tr>
 <td><strong>Impact</strong></td>
 <td>۰.۲۵ / ۰.۵ / ۱ / ۲ / ۳</td>
-<td>مقیاس استاندارد RICE</td>
+<td>تعریف عملیاتی جدول زیر</td>
 </tr>
 <tr>
 <td><strong>Confidence</strong></td>
 <td>۵۰٪ / ۸۰٪ / ۱۰۰٪</td>
-<td>۱۰۰٪ = شاهد مستقیم داریم؛ ۵۰٪ = استنتاج</td>
+<td>۱۰۰٪ = شاهد مستقیم یا داده موجود؛ ۸۰٪ = شاهد غیرمستقیم؛ ۵۰٪ = استنتاج</td>
 </tr>
 <tr>
 <td><strong>Effort</strong></td>
 <td>نفر-هفته</td>
 <td>برآورد مهندسی، نه تعهد</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>تعریف عملیاتی Impact برای این تصمیم</strong> (نه مقیاس عمومی RICE):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Impact</th>
+<th>معنی در این سند</th>
+<th>نمونه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">۳</td>
+<td>اثر بزرگ و مستقیم بر تصمیم اصلی</td>
+<td>— (هیچ راهکاری ۳ نگرفت)</td>
+</tr>
+<tr>
+<td style="text-align: right;">۲</td>
+<td>اثر مستقیم بر نرخ تبدیل یا اعتماد</td>
+<td>S2 نشان کیفیت خسارت، S1 کارت Smart Pick، S7 همراه مدارک</td>
+</tr>
+<tr>
+<td style="text-align: right;">۱</td>
+<td>اثر غیرمستقیم یا روی گروه کوچک‌تر</td>
+<td>S4 کارت پیش از قیمت، S3 پنل «چرا این؟»، S5 راهنمای سقف پوشش، S10 یادآور تمدید</td>
+</tr>
+<tr>
+<td style="text-align: right;">۰.۵</td>
+<td>اثر جزئی روی بخشی از کاربران</td>
+<td>S6 شرایط اقساط، S8 خلاصه نظرات</td>
+</tr>
+<tr>
+<td style="text-align: right;">۰.۲۵</td>
+<td>اثر حداقلی</td>
+<td>S9 ذخیره پاسخ‌ها</td>
 </tr>
 </tbody>
 </table></div>
@@ -4196,7 +4299,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><strong>ربع بالا-چپ (سریع‌برد):</strong> S2 و S4. کم‌هزینه، پراثر، قابل اجرا در یک اسپرینت. اگر فقط یک چیز بسازیم، این دو.</li>
 <li><strong>ربع بالا-راست (پروژه اصلی):</strong> S1 و S7. گران‌اند ولی محصول بدون آن‌ها وجود ندارد.</li>
 <li><strong>ربع پایین-چپ (پرکننده):</strong> ارزان‌اند و بد نیستند، ولی مسئله را حل نمی‌کنند.</li>
-<li><strong>ربع پایین-راست (پرهیز):</strong> تلاش زیاد، اثر کم. S8 نمونه است: ۷۱۴ نظر داریم ولی خلاصه‌کردنشان اعتماد نمی‌سازد، چون کاربر خودِ نظر را می‌خواهد نه خلاصه ما را.</li>
+<li><strong>ربع پایین-راست (پرهیز):</strong> تلاش زیاد، اثر کم. S8 نمونه است: ۷۱۴ نظر داریم ولی خلاصه‌کردنشان اعتماد نمی‌سازد، چون کاربر خودِ نظر را می‌خواهد نه یک خلاصه.</li>
 </ul>
 <hr />
 <h3 id="ch8-h5">۵. نگاه Kano</h3>
@@ -4394,9 +4497,46 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><strong>N2 = ۱۸۰٬۰۰۰ استعلام در ماه.</strong> بدون لنگر بیرونی. اگر یک‌دهم باشد، همه RICEها یک‌دهم می‌شوند ولی <strong>ترتیب نسبی حفظ می‌شود</strong>.</li>
 <li><strong>N3 = ۱۱٪ تبدیل.</strong> بر Reach برای S7 اثر مستقیم دارد. اگر ۵٪ باشد، S7 نصف می‌شود.</li>
 <li><strong>برآورد نفر-هفته.</strong> برآورد مهندسی است، نه تعهد تیم. اگر S1 از ۶ به ۱۲ هفته برود، رتبه‌اش باز هم پایین‌تر می‌رود ولی تصمیم عوض نمی‌شود.</li>
-<li><strong>Impact = ۲ برای S2.</strong> این خوش‌بینانه‌ترین فرض این سند است. اگر Impact واقعی ۱ باشد، RICE آن ۵۶٬۱۶۰ می‌شود و هنوز سوم است. تصمیم مقاوم است.</li>
+<li><strong>Impact = ۲ برای S2.</strong> این خوش‌بینانه‌ترین فرض این سند است. اگر Impact واقعی ۱ باشد، RICE آن ۵۶٬۱۶۰ می‌شود و با S3 مساوی می‌شود؛ S2 هنوز در سه‌تای اول می‌ماند. تصمیم مقاوم است.</li>
 <li><strong>فرض اینکه کاربر به کیفیت خسارت اهمیت می‌دهد.</strong> این از V28 و V29 می‌آید ولی <strong>اثبات نشده</strong>. اگر رد شود، کل تز پروژه عوض می‌شود، نه فقط اولویت‌ها.</li>
 </ol>
+<p><strong>جدول حساسیت (آیا تصمیم با تغییر فرض‌ها عوض می‌شود؟):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>تغییر فرض</th>
+<th style="text-align: right;">RICE جدید</th>
+<th>اثر بر رتبه یا تصمیم</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Impact برای S2 از ۲ به ۱</td>
+<td style="text-align: right;">۵۶٬۱۶۰</td>
+<td>با S3 مساوی می‌شود؛ S2 هنوز در سه‌تای اول می‌ماند</td>
+</tr>
+<tr>
+<td>Effort برای S1 از ۶ به ۳</td>
+<td style="text-align: right;">۷۴٬۸۸۰</td>
+<td>S1 به رتبه دوم می‌رسد؛ تصمیم MVP عوض نمی‌شود</td>
+</tr>
+<tr>
+<td>Effort برای S1 از ۶ به ۱۲</td>
+<td style="text-align: right;">۱۸٬۷۲۰</td>
+<td>S1 به رتبه هفتم می‌رسد؛ اما S1 ستون فقرات MVP می‌ماند (بخش ۶)</td>
+</tr>
+<tr>
+<td>N3 از ۱۱٪ به ۵٪</td>
+<td style="text-align: right;">S7: ۸۷۷.۵</td>
+<td>S7 پایین‌تر می‌رود؛ فاز ۲ بودنش تغییری نمی‌کند</td>
+</tr>
+<tr>
+<td>تساوی S4 و S6 (۷۰٬۲۰۰)</td>
+<td style="text-align: right;">—</td>
+<td>شکست تساوی: Impact بالاتر، سپس Confidence بالاتر؛ هر دو جزو اجزای S1‌اند و ترتیبشان تصمیم را عوض نمی‌کند</td>
+</tr>
+</tbody>
+</table></div>
 <hr />
 <h3 id="ch8-h9">پیوندها</h3>
 <ul>
@@ -4410,7 +4550,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <p><strong>Course question:</strong> Present several solutions to the problem and prioritise them using methods such as RICE and impact-effort, and state your assumptions.</p>
 <hr />
 <h3>1. Solutions</h3>
-<p>I have written ten solutions, all of them grounded in the evidence from documents 01, 01b and 05. None of them starts from the assumption "the user doesn't know" without evidence.</p>
+<p>Ten solutions are assessed, all grounded in the evidence from documents 01, 01b and 05. None of them starts from the assumption "the user doesn't know" without evidence.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -4514,17 +4654,54 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <tr>
 <td><strong>Impact</strong></td>
 <td>0.25 / 0.5 / 1 / 2 / 3</td>
-<td>Standard RICE scale</td>
+<td>Operational definition in the table below</td>
 </tr>
 <tr>
 <td><strong>Confidence</strong></td>
 <td>50% / 80% / 100%</td>
-<td>100% = we have direct evidence; 50% = inference</td>
+<td>100% = direct evidence exists; 50% = inference</td>
 </tr>
 <tr>
 <td><strong>Effort</strong></td>
 <td>Person-weeks</td>
 <td>An engineering estimate, not a commitment</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Operational definition of Impact for this decision</strong> (not the generic RICE scale):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Impact</th>
+<th>Meaning in this document</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Large, direct effect on the main decision</td>
+<td>— (no solution scored 3)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Direct effect on conversion or trust</td>
+<td>S2 loss-quality badge, S1 Smart Pick card, S7 document support</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Indirect effect or effect on a smaller group</td>
+<td>S4 card before the price, S3 "Why this?" panel, S5 coverage-limit guide, S10 renewal reminder</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td>Minor effect on part of users</td>
+<td>S6 instalment terms, S8 review summary</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td>Minimal effect</td>
+<td>S9 save answers</td>
 </tr>
 </tbody>
 </table></div>
@@ -4677,7 +4854,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><strong>Top-left quadrant (quick wins):</strong> S2 and S4. Low cost, high impact, deliverable in a single sprint. If we build only one thing, it's these two.</li>
 <li><strong>Top-right quadrant (the main project):</strong> S1 and S7. Expensive, but the product doesn't exist without them.</li>
 <li><strong>Bottom-left quadrant (fillers):</strong> cheap and not bad, but they don't solve the problem.</li>
-<li><strong>Bottom-right quadrant (avoid):</strong> high effort, low impact. S8 is the example: we have 714 reviews, but summarising them doesn't build trust, because the user wants the review itself, not our summary of it.</li>
+<li><strong>Bottom-right quadrant (avoid):</strong> high effort, low impact. S8 is the example: we have 714 reviews, but summarising them doesn't build trust, because the user wants the review itself, not a summary of it.</li>
 </ul>
 <hr />
 <h3>5. A Kano view</h3>
@@ -4875,9 +5052,46 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><strong>N2 = 180,000 quotes per month.</strong> With no external anchor. If it is one tenth, all RICE scores fall to one tenth, but <strong>the relative order holds</strong>.</li>
 <li><strong>N3 = 11% conversion.</strong> This has a direct effect on Reach for S7. If it is 5%, S7 halves.</li>
 <li><strong>The person-week estimates.</strong> These are engineering estimates, not a team commitment. If S1 goes from 6 to 12 weeks, its rank drops further, but the decision does not change.</li>
-<li><strong>Impact = 2 for S2.</strong> This is the most optimistic assumption in this document. If the real Impact is 1, its RICE becomes 56,160 and it still ranks third. The decision is robust.</li>
+<li><strong>Impact = 2 for S2.</strong> This is the most optimistic assumption in this document. If the real Impact is 1, its RICE becomes 56,160 and ties with S3; S2 still stays in the top three. The decision is robust.</li>
 <li><strong>The assumption that users care about claims quality.</strong> This comes from V28 and V29 but is <strong>not proven</strong>. If it is refuted, the whole thesis of the project changes, not just the priorities.</li>
 </ol>
+<p><strong>Sensitivity table (does the decision change if assumptions change?):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Assumption change</th>
+<th style="text-align: right;">New RICE</th>
+<th>Effect on rank or decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Impact for S2 from 2 to 1</td>
+<td style="text-align: right;">56,160</td>
+<td>Ties with S3; S2 stays in the top three</td>
+</tr>
+<tr>
+<td>Effort for S1 from 6 to 3</td>
+<td style="text-align: right;">74,880</td>
+<td>S1 rises to second place; the MVP decision does not change</td>
+</tr>
+<tr>
+<td>Effort for S1 from 6 to 12</td>
+<td style="text-align: right;">18,720</td>
+<td>S1 falls to seventh place; S1 still anchors the MVP (section 6)</td>
+</tr>
+<tr>
+<td>N3 from 11% to 5%</td>
+<td style="text-align: right;">S7: 877.5</td>
+<td>S7 falls further; its phase-2 placement does not change</td>
+</tr>
+<tr>
+<td>Tie between S4 and S6 (70,200)</td>
+<td style="text-align: right;">—</td>
+<td>Tie-break: higher Impact, then higher Confidence; both are components of S1 and their order does not change the decision</td>
+</tr>
+</tbody>
+</table></div>
 <hr />
 <h3>Links</h3>
 <ul>
@@ -4887,7 +5101,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><a href="document.html#ch5">05 — Q2 User Research Plan</a></li>
 <li><a href="document.html#ch10">08 — Q5 PRD</a></li>
 <li><a href="document.html#ch12">10 — Q7 Test Plan</a></li>
-</ul></div></section><section class="chapter" id="ch9"><div class="chapter-head"><span class="chapter-num">9</span><div><div class="chapter-part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><h2><span class="fa">مشخصات موتور Smart Pick</span><span class="en">Smart Pick Scoring Spec</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch9"><div class="chapter-head"><span class="chapter-num">9</span><div><div class="chapter-part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><h2><span class="fa">مشخصات موتور Smart Pick</span><span class="en">Smart Pick Scoring Spec</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> امتیاز = ۴۰٪ کیفیت خسارت + ۳۵٪ تناسب + ۱۵٪ قیمت + ۱۰٪ دسترسی. وزن‌ها فرض طراحی‌اند و دو موضوع دوباره‌شماری و داده ناموجود باز مانده است.</span><span class="en"><strong>At a glance:</strong> Score = 40% claim quality + 35% fit + 15% price + 10% access. Weights are design judgements; double counting and missing data remain open.</span></div><div class="chapter-body fa">
 <p><strong>خروجی:</strong> منطق الگوریتمی نسخه ۱ موتور پیشنهاد، بر پایه شواهد سندهای ۰۱، ۰۱ب و ۰۵.
 <strong>دامنه v1:</strong> بیمه شخص ثالث، دستگاه موبایل. (دلیل محدودسازی در §۷)</p>
 <hr />
@@ -5087,71 +5301,19 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 </table></div>
 <p><strong>نکته قابل توجه:</strong> تعاون با CR خام ۰.۷۹۷ (دوم) به‌خاطر نسبت خسارت ۱۲۳.۲٪ به رتبه پنجم می‌افتد. این دقیقاً کاری است که یک فهرست قیمت هرگز نمی‌کند. (پیکره ۷۱۴ نظری، شرکت‌به‌شرکت و موضوع‌به‌موضوع تفکیک نشده است؛ ادعای «۱۲۷ نظر درباره تأخیر پرداخت تعاون» از این پیکره قابل استخراج نیست.)</p>
 <hr />
-<h3 id="ch9-h4">۴. تصمیم صریح: داده ناموجود = صفر، نه میانگین</h3>
-<p>در نسخه اول محاسبه، داده ناموجود با <strong>میانه گروه</strong> پر شد. نتیجه: پارسیان رتبه ۱ شد، <strong>فقط چون داده کمتری منتشر کرده بود.</strong></p>
-<p>این یک نقص طراحی است: میانگین‌گیری، <strong>انتشارندادن را پاداش می‌دهد</strong>. اصلاح:</p>
+<h3 id="ch9-h4">۴. سیاست پیشنهادی برای داده ناموجود (نیازمند اعتبارسنجی)</h3>
+<p>در یک محاسبه آزمایشی، جایگزینی داده ناموجود با <strong>میانه گروه</strong> رتبه پارسیان را تغییر داد. این مشاهده نشان می‌دهد روش جایگزینی می‌تواند بر رتبه اثر بگذارد؛ اما به‌تنهایی ثابت نمی‌کند رتبه بالاتر فقط ناشی از داده کمتر بوده است. قاعده نهایی نیازمند آزمون حساسیت روی هر مؤلفه است.</p>
 <blockquote>
-<p><strong>قاعده:</strong> جزء گم‌شده = ۰ + برچسب «پوشش داده X٪». امتیاز هرگز بالاتر از شواهدش نمی‌نشیند.</p>
+<p><strong>پیشنهاد آزمایشی:</strong> جزء ناموجود فعلاً در محاسبه آزمایشی صفر می‌گیرد و پوشش داده جداگانه نمایش داده می‌شود. این روش «اطلاعات منتشرنشده» را با «کیفیت پایین» یکی می‌کند؛ بنابراین برای استفاده واقعی، روش امن‌تر این است که امتیاز به‌تنهایی این دو را یکی نکند: جزء نامعلوم را از امتیاز کیفیت جدا نگه دارید و پوشش داده را به‌صورت مستقل و آشکار گزارش دهید.</p>
 </blockquote>
-<p><strong>وضعیت تصمیم:</strong> این قاعده پیشنهادی است و باید با مالک محصول تأیید شود. صفر دادن به جزء ناموجود، «اطلاعات منتشرنشده» را با «کیفیت پایین» یکی می‌کند؛ راه‌حل جایگزین، امتیاز جداگانه برای پوشش داده یا نمایش «نامشخص» به‌جای صفر است.</p>
-<p>این تصمیم را در PRD به‌عنوان یک الزام ثبت می‌کنیم، چون هر بازنگری آینده وسوسه می‌شود دوباره میانگین بگذارد.</p>
+<p><strong>پیش‌فرض محافظه‌کارانه تا تأیید روش نهایی:</strong> داده ناموجود، اگر از فرمول حذف شود، نباید به نفع بیمه‌گری که داده کمتری منتشر کرده تمام شود؛ اما جریمه صفر هم صرفاً گزینه‌ای پیشنهادی است، نه تصمیم قطعی.</p>
 <hr />
 <h3 id="ch9-h5">۵. امتیاز تناسب (<code>Fit</code>)</h3>
-<p>کاربر در ورودی، اولویت خود را انتخاب می‌کند (یا از رفتارش استنتاج می‌شود):</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>اولویت اعلامی</th>
-<th>وزن‌های Fit</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>«کمترین هزینه»</td>
-<td>قیمت ۶۰٪ / پوشش ۲۰٪ / اقساط ۲۰٪</td>
-</tr>
-<tr>
-<td>«بیشترین اطمینان»</td>
-<td>CR ۵۰٪ / پوشش ۳۰٪ / قیمت ۲۰٪</td>
-</tr>
-<tr>
-<td>«پرداخت راحت»</td>
-<td>اقساط ۵۰٪ / قیمت ۳۰٪ / CR ۲۰٪</td>
-</tr>
-<tr>
-<td>(بدون انتخاب)</td>
-<td>پیش‌فرض «بیشترین اطمینان»</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>پیش‌فرض «اطمینان» است، نه «قیمت»،</strong> چون جایگاه‌یابی فعلی پلتفرم قیمت‌محور است (V5/V9) و مسئله از همین جا ساخته شده. پیش‌فرض قیمت‌محور همان مسئله را بازتولید می‌کند.</p>
+<p>کاربر در ورودی، اولویت خود را انتخاب می‌کند. برای رفع هم‌پوشانی (بخش ۶-الف)، <code>Fit</code> فقط <strong>تناسب پوشش</strong> را می‌سنجد؛ قیمت و اقساط در <code>Affordability</code> و کیفیت خسارت در <code>CR</code> قرار دارند. پاسخ اولویت وزن چهار جزء را تغییر می‌دهد (همان‌طور که در نمونه قابل کلیک پیاده شده است)؛ وزن‌های پیش‌فرض ۴۰/۳۵/۱۵/۱۰ هستند.</p>
 <h4>امتیاز پوشش</h4>
 <pre><code>coverage_fit = 1 - |ceiling_selected - ceiling_recommended| / (1.4B - 70M)
 </code></pre>
-<p>سقف پیشنهادی (<code>ceiling_recommended</code>) از ارزش خودرو و کاربری می‌آید، <strong>و این هنوز یک فرض است، نه مدل معتبر.</strong> در v1 به‌صورت قاعده ساده:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>ارزش خودرو (تومان)</th>
-<th>سقف پیشنهادی</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>&lt; ۵۰۰ میلیون</td>
-<td>۷۰M (حداقل)</td>
-</tr>
-<tr>
-<td>۵۰۰M – ۱ میلیارد</td>
-<td>۲۱۰M</td>
-</tr>
-<tr>
-<td>&gt; ۱ میلیارد</td>
-<td>۷۰۰M یا بالاتر</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>این جدول فرض کارشناسی است، نه یافته.</strong> ضریب واقعی افزایش حق بیمه به‌ازای سقف منتشر نشده است (V37) و باید در Q7 به‌عنوان یک متغیر آزمون‌شده بررسی شود.</p>
+<p>در نسخه ۱، سقف پیشنهادی از پاسخ کاربر می‌آید: «حداقل» → ۷۰M؛ «بالاتر» → ۱٬۴۰۰M؛ «نمی‌دانم» → امتیاز تناسب خنثی. جدول کالیبراسیون بر اساس ارزش خودرو (۷۰M / ۲۱۰M / ۷۰۰M+) یک <strong>فرض کارشناسی برای نسخه ۲</strong> است، نه یافته؛ ضریب واقعی افزایش حق بیمه به‌ازای سقف منتشر نشده است (V37) و باید در Q7 بررسی شود.</p>
 <hr />
 <h3 id="ch9-h6">۶. امتیاز نهایی و کدهای دلیل</h3>
 <pre><code>smart_pick_score = 0.40 × CR + 0.35 × Fit + 0.15 × Affordability + 0.10 × Access
@@ -5160,42 +5322,48 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <thead>
 <tr>
 <th>جزء</th>
-<th style="text-align: right;">وزن</th>
-<th>چه چیزی را می‌گیرد</th>
+<th style="text-align: right;">وزن پیش‌فرض نمونه</th>
+<th>ورودی پیشنهادی</th>
+<th>ملاحظه</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>CR</code></td>
 <td style="text-align: right;">۴۰٪</td>
-<td>کیفیت خسارت (نامرئی در لحظه خرید)</td>
+<td>کیفیت داده منتشرشده درباره رسیدگی به خسارت</td>
+<td>فعلاً داده نمونه؛ ورود به تصمیم واقعی منوط به اعتبارسنجی منبع و دوره است</td>
 </tr>
 <tr>
 <td><code>Fit</code></td>
 <td style="text-align: right;">۳۵٪</td>
-<td>تناسب پوشش/اولویت با نیاز اعلامی</td>
+<td>تناسب سقف پوشش انتخاب‌شده با گزینه</td>
+<td>بدون ارزش خودرو، فقط پاسخ صریح کاربر مبناست</td>
 </tr>
 <tr>
 <td><code>Affordability</code></td>
 <td style="text-align: right;">۱۵٪</td>
-<td>حق بیمه نسبت به میانه + وجود اقساط</td>
+<td>قیمت نسبی میان گزینه‌های همان استعلام</td>
+<td>بودجه شخصی با هشدار جداگانه نمایش داده می‌شود</td>
 </tr>
 <tr>
 <td><code>Access</code></td>
 <td style="text-align: right;">۱۰٪</td>
-<td>تعداد شعبه و مرکز پرداخت خسارت</td>
+<td>تعداد شعب در داده منتشرشده</td>
+<td>شاخص جانشین محدود؛ کیفیت خسارت را نشان نمی‌دهد</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>مقدار <code>discount_pct</code> در فرمول نیست.</strong> (تصمیم ۱)</p>
-<h4>۶-الف. هم‌پوشانی وزن‌ها (تصمیم باز)</h4>
-<p>در فرمول فعلی چند ورودی در دو جزء تکرار می‌شوند:</p>
+<p>این‌ها وزن‌های پیش‌فرض <strong>نمونه</strong> هستند، نه وزن‌های اعتبارسنجی‌شده برای محصول. تخفیف پلتفرم (<code>discount_pct</code>) وارد امتیاز نمی‌شود. پاسخ اولویت در نمونه وزن‌ها را تغییر می‌دهد؛ این نگاشت نیز فرض طراحی است و نباید بدون آزمون، مبنای توصیه واقعی باشد.</p>
+<h4>۶-الف. دوباره‌شماری در مشخصات اولیه و اصلاح پیشنهادی</h4>
+<p>در نسخه اولیه مشخصات، یک ورودی در دو جزء شمرده می‌شد:</p>
 <ul>
-<li><code>CR</code> هم به‌صورت مستقیم ۴۰٪ وزن دارد و هم در <code>Fit</code> (برای اولویت «بیشترین اطمینان» ۵۰٪ و برای «پرداخت راحت» ۲۰٪). در اولویت پیش‌فرض، ضریب مؤثر CR برابر است با: ۰.۴۰ + (۰.۳۵ × ۰.۵۰) = ۰.۵۷۵.</li>
-<li>قیمت و اقساط هم در <code>Fit</code> (وزن‌های اولویت) و هم در <code>Affordability</code> (حق بیمه نسبت به میانه + وجود اقساط) حاضرند.</li>
-<li><code>Affordability</code> و <code>Access</code> قاعده نرمال‌سازی بازتولیدپذیر ندارند.</li>
+<li><code>CR</code> هم در امتیاز نهایی وزن ۴۰٪ داشت و هم در <code>Fit</code> با وزن ۵۰٪ یا ۲۰٪ وارد می‌شد. با وزن پیش‌فرض، سهم مؤثر CR به ۰.۴۰ + (۰.۳۵ × ۰.۵۰) = <strong>۰.۵۷۵</strong> می‌رسید.</li>
+<li>قیمت و اقساط نیز در <code>Fit</code> و <code>Affordability</code> تکرار می‌شدند.</li>
 </ul>
-<p><strong>این یک تصمیم باز است، نه تصمیم نهایی.</strong> پیش از قطعی‌کردن فرمول یا وزن‌ها، مالک محصول باید یکی را انتخاب کند: (الف) حذف ورودی‌های تکراری از <code>Fit</code> و نگه‌داشتن آن‌ها فقط در جزء اصلی، یا (ب) تعریف <code>Fit</code> صرفاً بر پایه پوشش و انتقال قیمت/اقساط به <code>Affordability</code>. تا آن زمان، وزن‌ها <strong>پیشنهادی</strong> هستند.</p>
+<p><strong>اصلاح پیشنهادی برای v1:</strong> <code>Fit</code> فقط پوشش، <code>Affordability</code> فقط قیمت نسبی و <code>CR</code> فقط داده کیفیت خسارت را می‌سنجد. این تفکیک دوباره‌شماری را کاهش می‌دهد؛ اما نرمال‌سازی، کیفیت داده و وزن‌های واقعی همچنان باید با داده معتبر و آزمون تعیین شوند. تا آن زمان، امتیازهای پروتوتایپ صرفاً نمایش رفتار فرضی‌اند.</p>
+<h4>۷-الف. نمونه محاسبه برای توضیح فرمول</h4>
+<p>به‌طور نمونه، برای مقادیر نمایشی Alborz در پروتوتایپ (CR=۰.۸۱۳، تناسب=۰.۷۲، توان پرداخت=۱.۰۰ چون ارزان‌ترین پیشنهاد در این مجموعه است، دسترسی=۰.۲۸۸)، فرمول پیش‌فرض ۴۰/۳۵/۱۵/۱۰ این امتیاز را می‌دهد: ۰.۴×۰.۸۱۳ + ۰.۳۵×۰.۷۲ + ۰.۱۵×۱.۰۰ + ۰.۱×۰.۲۸۸ = <strong>۰.۷۵۶</strong> (گرد شده). این محاسبه فقط رفتار فرمول را نشان می‌دهد؛ ورودی‌ها نمونه‌اند و امتیاز، کیفیت واقعی بیمه‌گر را تأیید نمی‌کند.</p>
 <h4>کدهای دلیل (Reason Codes): متن قابل نمایش</h4>
 <div class="table-wrap"><table>
 <thead>
@@ -5348,7 +5516,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li>آیا بیمه‌بازار اجازه نمایش داده بیمه مرکزی را در رتبه‌بندی می‌دهد، یا فقط متن صفحه؟</li>
 <li><code>ceiling_recommended</code> بر چه مبنایی کالیبره می‌شود؟ (نیاز به داده خسارت واقعی)</li>
 <li>آیا <code>installment_max</code> برای هر شرکت از API در دسترس است؟</li>
-<li>وزن ۴۰٪ برای CR از کجا آمده؟ <strong>پاسخ صادقانه: قضاوت طراحی است، نه بهینه‌سازی.</strong> باید در Q7 به‌عنوان پارامتر آزمون‌پذیر بررسی شود.</li>
+<li>وزن ۴۰٪ برای CR از کجا آمده؟ <strong>این وزن قضاوت طراحی است، نه خروجی بهینه‌سازی.</strong> باید در Q7 به‌عنوان پارامتر آزمون‌پذیر بررسی شود.</li>
 </ol>
 <hr />
 <h3 id="ch9-h10">پیوندها</h3>
@@ -5559,71 +5727,19 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 </table></div>
 <p><strong>Notable point:</strong> Taavon, with a raw CR of 0.797 (second), drops to fifth place because of its 123.2% loss ratio. This is precisely what a price list never does. (The 714-review corpus is not broken down by company and theme; the claim "127 reviews about Taavon's payout delays" cannot be extracted from this corpus.)</p>
 <hr />
-<h3>4. Explicit decision: missing data = zero, not the mean</h3>
-<p>In the first version of the calculation, missing data was filled with the <strong>group median</strong>. Result: Parsian ranked 1st, <strong>only because it had published less data.</strong></p>
-<p>This is a design flaw: averaging <strong>rewards non-disclosure</strong>. The fix:</p>
+<h3>4. Proposed policy for missing data (needs validation)</h3>
+<p>In one experimental calculation, filling missing data with the <strong>group median</strong> changed Parsian's rank. This observation shows imputation can affect ranking; on its own, however, it does not prove the higher rank came only from less data. The final rule needs sensitivity testing on each component.</p>
 <blockquote>
-<p><strong>Rule:</strong> missing component = 0 + the label "data coverage X%". A score never sits higher than its evidence.</p>
+<p><strong>Experimental proposal:</strong> in the illustrative calculation a missing component currently scores zero and data coverage is shown separately. This conflates "unpublished information" with "low quality"; for real use, the safer approach is to keep the score from treating the two as the same: keep the unknown component separate from the quality score and report data coverage independently and visibly.</p>
 </blockquote>
-<p><strong>Decision status:</strong> this is a proposed rule and must be confirmed by the product owner. Scoring a missing component as zero conflates "unpublished information" with "low quality"; an alternative is a separate data-coverage score or showing "unknown" instead of zero.</p>
-<p>We record this decision in the PRD as a requirement, because any future revision will be tempted to put the mean back in.</p>
+<p><strong>Conservative default until the method is confirmed:</strong> if a missing component is excluded from the formula, it should not benefit an insurer that published less data; but a zero penalty is also only a proposed option, not a settled decision.</p>
 <hr />
 <h3>5. Fit score (<code>Fit</code>)</h3>
-<p>The user selects their priority at input (or it is inferred from their behaviour):</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Stated priority</th>
-<th>Fit weights</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>"Lowest cost"</td>
-<td>price 60% / coverage 20% / installments 20%</td>
-</tr>
-<tr>
-<td>"Most certainty"</td>
-<td>CR 50% / coverage 30% / price 20%</td>
-</tr>
-<tr>
-<td>"Easy payment"</td>
-<td>installments 50% / price 30% / CR 20%</td>
-</tr>
-<tr>
-<td>(no selection)</td>
-<td>default "most certainty"</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>The default is "certainty", not "price",</strong> because the platform's current positioning is price-centric (V5/V9) and the problem grew out of exactly that. A price-centric default reproduces the problem.</p>
+<p>The user selects their priority at input. To resolve the overlap (section 6-a), <code>Fit</code> measures <strong>coverage fit only</strong>; price and installments live in <code>Affordability</code>, and claim quality in <code>CR</code>. The priority answer changes the weights of the four components (as implemented in the clickable prototype); the default weights are 40/35/15/10.</p>
 <h4>Coverage score</h4>
 <pre><code>coverage_fit = 1 - |ceiling_selected - ceiling_recommended| / (1.4B - 70M)
 </code></pre>
-<p>The recommended ceiling (<code>ceiling_recommended</code>) comes from vehicle value and usage, <strong>and this is still an assumption, not a validated model.</strong> In v1, as a simple rule:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Vehicle value (toman)</th>
-<th>Recommended ceiling</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>&lt; 500 million</td>
-<td>70M (minimum)</td>
-</tr>
-<tr>
-<td>500M – 1 billion</td>
-<td>210M</td>
-</tr>
-<tr>
-<td>&gt; 1 billion</td>
-<td>700M or higher</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>This table is an expert assumption, not a finding.</strong> The actual coefficient of premium increase per ceiling has not been published (V37). It must be examined in Q7 as a tested variable.</p>
+<p>In version 1 the recommended ceiling comes from the user's answer: "minimum" → 70M; "higher" → 1,400M; "I don't know" → neutral fit score. The vehicle-value calibration table (70M / 210M / 700M+) is an <strong>expert assumption for version 2</strong>, not a finding; the actual coefficient of premium increase per ceiling has not been published (V37) and must be examined in Q7.</p>
 <hr />
 <h3>6. Final score and reason codes</h3>
 <pre><code>smart_pick_score = 0.40 × CR + 0.35 × Fit + 0.15 × Affordability + 0.10 × Access
@@ -5632,42 +5748,48 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <thead>
 <tr>
 <th>Component</th>
-<th style="text-align: right;">Weight</th>
-<th>What it captures</th>
+<th style="text-align: right;">Illustrative default weight</th>
+<th>Proposed input</th>
+<th>Caveat</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>CR</code></td>
 <td style="text-align: right;">40%</td>
-<td>claim quality (invisible at the moment of purchase)</td>
+<td>published data on claim handling quality</td>
+<td>currently illustrative data; use in a real decision requires source and period validation</td>
 </tr>
 <tr>
 <td><code>Fit</code></td>
 <td style="text-align: right;">35%</td>
-<td>fit of coverage/priority to the stated need</td>
+<td>fit of the selected coverage ceiling to the option</td>
+<td>without vehicle value, only the user's explicit answer is the basis</td>
 </tr>
 <tr>
 <td><code>Affordability</code></td>
 <td style="text-align: right;">15%</td>
-<td>premium relative to the median + availability of installments</td>
+<td>relative price among options in the same quote</td>
+<td>personal budget is shown as a separate warning</td>
 </tr>
 <tr>
 <td><code>Access</code></td>
 <td style="text-align: right;">10%</td>
-<td>number of branches and claim payout centers</td>
+<td>number of branches in published data</td>
+<td>limited proxy indicator; does not show claims quality</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>The value of <code>discount_pct</code> is not in the formula.</strong> (Decision 1)</p>
-<h4>6-a. Weight overlap (open decision)</h4>
-<p>In the current formula several inputs appear in two components:</p>
+<p>These are <strong>illustrative default weights</strong>, not validated product weights. The platform discount (<code>discount_pct</code>) is not in the score. The priority answer changes weights in the prototype; that mapping is also a design assumption and should not ground a real recommendation without testing.</p>
+<h4>6-a. Double counting in the initial spec and the proposed fix</h4>
+<p>In the initial version of the spec, one input was counted in two components:</p>
 <ul>
-<li><code>CR</code> carries a direct 40% weight and also appears inside <code>Fit</code> (50% for "most certainty" and 20% for "easy payment"). Under the default priority, the effective CR coefficient is: 0.40 + (0.35 × 0.50) = 0.575.</li>
-<li>Price and installments appear in both <code>Fit</code> (priority weights) and <code>Affordability</code> (premium relative to median + availability of installments).</li>
-<li><code>Affordability</code> and <code>Access</code> have no reproducible normalization rule.</li>
+<li><code>CR</code> had a 40% weight in the final score and also entered <code>Fit</code> at 50% or 20%. With the default weights, CR's effective share reached 0.40 + (0.35 × 0.50) = <strong>0.575</strong>.</li>
+<li>Price and installments were also repeated in <code>Fit</code> and <code>Affordability</code>.</li>
 </ul>
-<p><strong>This is an open decision, not a final one.</strong> Before finalizing the formula or weights, the product owner must choose: (a) remove duplicated inputs from <code>Fit</code> and keep them only in the main component, or (b) define <code>Fit</code> on coverage only and move price/installments to <code>Affordability</code>. Until then, the weights are <strong>proposed</strong>.</p>
+<p><strong>Proposed fix for v1:</strong> <code>Fit</code> measures coverage only, <code>Affordability</code> measures relative price only, and <code>CR</code> measures claim-quality data only. This separation reduces double counting; normalization, data quality and actual weights still need to be set with valid data and testing. Until then, prototype scores only illustrate hypothetical behavior.</p>
+<h4>7-a. Example calculation to explain the formula</h4>
+<p>Using the prototype's purely illustrative Alborz values (CR=0.813, fit=0.72, affordability=1.00 because it is the lowest-priced offer in this set, access=0.288), the illustrative default 40/35/15/10 formula gives: 0.4×0.813 + 0.35×0.72 + 0.15×1.00 + 0.1×0.288 = <strong>0.756</strong>. This is only a reproducible calculation on illustrative data and does not establish the insurer's actual quality.</p>
 <h4>Reason Codes: displayable copy</h4>
 <div class="table-wrap"><table>
 <thead>
@@ -5820,7 +5942,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li>Does BimehBazaar permit Central Insurance data to be displayed in the ranking, or only as page text?</li>
 <li>On what basis is <code>ceiling_recommended</code> calibrated? (requires actual claim data)</li>
 <li>Is <code>installment_max</code> available per insurer from the API?</li>
-<li>Where did the 40% weight for CR come from? <strong>Honest answer: it is a design judgement, not optimization.</strong> It must be examined in Q7 as a testable parameter.</li>
+<li>Where did the 40% weight for CR come from? <strong>This weight is a design judgement, not an optimization output.</strong> It must be examined in Q7 as a testable parameter.</li>
 </ol>
 <hr />
 <h3>Links</h3>
@@ -5831,7 +5953,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li><a href="document.html#ch5">05 — Q2 User Research Plan</a></li>
 <li><a href="document.html#ch12">10 — Q7 Test Plan</a></li>
 <li>Raw data: <code>insurer_metrics.json</code></li>
-</ul></div></section><section class="chapter" id="ch10"><div class="chapter-head"><span class="chapter-num">10</span><div><div class="chapter-part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><h2><span class="fa">سند نیازمندی‌های محصول (PRD)</span><span class="en">Product Requirements Document</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch10"><div class="chapter-head"><span class="chapter-num">10</span><div><div class="chapter-part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><h2><span class="fa">سند نیازمندی‌های محصول (PRD)</span><span class="en">Product Requirements Document</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> PRD نسخه ۱: راهنمای اختیاری چهارسؤالی که فهرست کامل را حذف نمی‌کند. شاخص ستاره: نرخ تبدیل مقایسه به خرید.</span><span class="en"><strong>At a glance:</strong> PRD v1: an optional four-question guide that keeps the full list. North-star metric: comparison-to-purchase conversion.</span></div><div class="chapter-body fa">
 <p><strong>محصول:</strong> دستیار انتخاب بیمه (Smart Pick)
 <strong>دامنه نسخه ۱:</strong> بیمه شخص ثالث، دستگاه موبایل
 <strong>موردکاوی:</strong> بیمه‌بازار
@@ -5876,7 +5998,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li>کاربر می‌داند که نمی‌داند: ۲۳ نظر صریحاً می‌گویند «خسارت نگرفته‌ام پس نمی‌دانم کیفیت پرداخت چیست» و ۱۹ نفر از آن‌ها با این حال «پیشنهاد می‌کنم» زده‌اند (V29).</li>
 </ul>
 <p>یعنی محصول فعلی کاربر را در یک عدم‌تقارن اطلاعاتی نگه می‌دارد: قیمت در لحظه خرید قابل سنجش است و اهمیت کمتری دارد؛ کیفیت خسارت اهمیت بیشتری دارد و نامرئی است.</p>
-<p>راه‌حل پیشنهادی یک دستیار است که پیش از نمایش قیمت‌ها اولویت کاربر را می‌پرسد، پیشنهادها را با دلیل رتبه می‌دهد و کیفیت خسارت را به یک سیگنال قابل مشاهده تبدیل می‌کند.</p>
+<p>راه‌حل پیشنهادی یک دستیار اختیاری است که کنار فهرست نتایج، اولویت کاربر را می‌پرسد، پیشنهادها را با دلیل رتبه می‌دهد و کیفیت خسارت را به یک سیگنال قابل مشاهده تبدیل می‌کند. جای دقیق ورود، تصمیم باز است (بخش ۵).</p>
 <p>این محصول موتور قیمت‌گذاری شخصی‌سازی‌شده نیست: تعرفه پایه مصوب است (F1 تأییدشده) و پلتفرم واسطه است، نه بیمه‌گر.</p>
 <hr />
 <h3 id="ch10-h3">۳. اهداف، غیراهداف و OKR</h3>
@@ -5930,9 +6052,9 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <tbody>
 <tr>
 <td>انتخاب آگاهانه‌تر</td>
-<td>نرخ تبدیل مقایسه به خرید</td>
-<td>نامشخص (پیش‌فرض ۱۱٪، N3)</td>
-<td>۱۲.۵٪</td>
+<td>نرخ تبدیل استعلام به خرید (T1)</td>
+<td>۱۱٪ (فرض)</td>
+<td>۱۴٪</td>
 </tr>
 <tr>
 <td>کاهش اصطکاک تصمیم</td>
@@ -5948,7 +6070,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 </tr>
 </tbody>
 </table></div>
-<p>هر سه عدد پایه فرض‌اند (N3، N4، T4 در سند ۰۱). اگر بیمه‌بازار داده واقعی بدهد، این جدول بازمحاسبه می‌شود.</p>
+<p>هر سه عدد پایه فرض‌اند (N3، N4، T4 در سند ۰۱). اگر بیمه‌بازار داده واقعی بدهد، این جدول بازمحاسبه می‌شود. شاخص اصلی آزمون A/B نرخ تبدیل مقایسه به خرید است (سند ۱۰)؛ پایه آن نامشخص است و هدفش پس از اندازه‌گیری پایه تعیین می‌شود.</p>
 <hr />
 <h3 id="ch10-h4">۴. شاخص‌ها</h3>
 <h4>شاخص ستاره قطبی</h4>
@@ -6001,7 +6123,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 </tr>
 <tr>
 <td><strong>تمرکز بیمه‌گر (HHI)</strong></td>
-<td>تغییر بیش از ۱۵٪</td>
+<td>افزایش نسبی بیش از ۱۵٪ (آستانه پیشنهادی؛ مقیاس ۰ تا ۱۰٬۰۰۰)</td>
 <td>علامت بررسی تمرکز، نه اثبات سوگیری تجاری</td>
 </tr>
 <tr>
@@ -6038,7 +6160,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <h4>جریان کاربر</h4>
 <pre><code>ورود به صفحه ثالث
       ↓
-[کارت دستیار انتخاب]  ← پیش از نمایش قیمت‌ها
+[دکمه/کارت دستیار انتخاب]  ← کنار فهرست نتایج (نمونه؛ جای ورود تصمیم باز است)
       ↓
 پرسش ۱ تا ۴  (با گزینه «نمی‌دانم» و «چرا می‌پرسیم؟»)
       ↓
@@ -6052,7 +6174,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
       ↓
 [همراه مدارک]  ← پس از خرید
 </code></pre>
-<p>کارت پیش از قیمت‌ها قرار می‌گیرد. اگر کاربر اول فهرست قیمت‌ها را ببیند، ذهنش روی ارزان‌ترین لنگر می‌گیرد و هر توصیه‌ای بعد از آن «گران‌تر» به نظر می‌رسد. ترتیب نمایش، لنگر تصمیم را تعیین می‌کند.</p>
+<p><strong>جای ورود، تصمیم باز است.</strong> نمونه قابل کلیک و وایرفریم (سند ۰۹) راهنما را کنار فهرست نتایج می‌گذارند؛ استدلال لنگر قیمت به نفع پرسش پیش از نمایش قیمت‌هاست: اگر کاربر اول فهرست را ببیند، ممکن است روی ارزان‌ترین گزینه لنگر کند. این دو چیدمان باید جداگانه سنجیده شوند؛ اگر آزمون فقط کارت نتیجه را اضافه کند، اثر پرسش‌نامه و جای ورود اندازه‌گیری نمی‌شود.</p>
 <hr />
 <h3 id="ch10-h6">۶. داستان‌های کاربر و معیار پذیرش</h3>
 <h4>داستان ۱: کاربر بی‌دانش</h4>
@@ -6128,7 +6250,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <td>۲</td>
 <td>پرداخت را چطور ترجیح می‌دهی؟</td>
 <td>نقدی / اقساط (حداقل ۶ قسط) / فرقی ندارد</td>
-<td>فیلتر سخت (اقساط)</td>
+<td>حذف از رتبه‌بندی راهنما؛ نمایش جداگانه در فهرست کامل</td>
 </tr>
 <tr>
 <td>۳</td>
@@ -6166,23 +6288,23 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 </tr>
 <tr>
 <td>تناسب (<code>Fit</code>)</td>
-<td>سقف پوشش در برابر ارزش خودرو + اولویت اعلامی کاربر</td>
+<td>سقف پوشش انتخاب‌شده در برابر سقف گزینه</td>
 <td>۳۵٪</td>
 </tr>
 <tr>
 <td>توان پرداخت (<code>Affordability</code>)</td>
-<td>حق بیمه نسبت به میانه + وجود اقساط</td>
+<td>قیمت نسبی در همان فهرست؛ بودجه شخصی فقط هشدار جداگانه</td>
 <td>۱۵٪</td>
 </tr>
 <tr>
 <td>دسترسی (<code>Access</code>)</td>
-<td>تعداد شعبه و مرکز پرداخت خسارت</td>
+<td>تعداد شعبه (شاخص جانشین محدود)</td>
 <td>۱۰٪</td>
 </tr>
 </tbody>
 </table></div>
-<p>تخفیف پلتفرم (<code>discount_pct</code>) وارد فرمول نمی‌شود. این تخفیف به‌عنوان یک مقدار نمایش‌داده‌شده کنار پیشنهاد می‌آید، با برچسب شفاف. دلیلش این است که اگر وارد امتیاز شود، موتور شرکت‌هایی را بالا می‌آورد که بیمه‌بازار با آن‌ها توافق تجاری بهتری دارد.</p>
-<p>داده ناموجود صفر حساب می‌شود، نه میانگین. در نسخه اول محاسبه، داده ناموجود با میانه پر می‌شد و نتیجه این بود که شرکتی با داده کمتر رتبه اول گرفت. این نقص اصلاح شد: هر جزء ناموجود صفر می‌گیرد و برچسب «پوشش داده» نمایش داده می‌شود. این سیاست پیشنهادی است و باید با مالک محصول تأیید شود (سند ۰۷ب، بخش ۴).</p>
+<p>تخفیف پلتفرم (<code>discount_pct</code>) وارد فرمول نمی‌شود. این تخفیف به‌عنوان یک مقدار نمایش‌داده‌شده کنار پیشنهاد می‌آید، با برچسب شفاف. دلیلش این است که اگر وارد امتیاز شود، موتور شرکت‌هایی را بالا می‌آورد که بیمه‌بازار با آن‌ها توافق تجاری بهتری دارد. وزن‌های جدول پیش‌فرض نمونه‌اند و تا آزمون کاربر و اعتبارسنجی داده نهایی نیستند.</p>
+<p>داده ناموجود: سیاست «صفر» فقط پیشنهادی است و باید با مالک محصول تأیید شود؛ صفر دادن به جزء ناموجود، «اطلاعات منتشرنشده» را با «کیفیت پایین» یکی می‌کند. روش امن‌تر، جدا نگه‌داشتن پوشش داده از امتیاز کیفیت است (سند ۰۷ب، بخش ۴).</p>
 <hr />
 <h3 id="ch10-h9">۹. نیازمندی‌های کارکردی</h3>
 <div class="table-wrap"><table>
@@ -6487,7 +6609,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <li>Users know what they don’t know: 23 reviews explicitly say, “I haven’t filed a claim, so I don’t know what the claims service is like,” and 19 of those users still selected “I recommend it” (V29).</li>
 </ul>
 <p>In other words, the current product leaves users in an information asymmetry: price is measurable at the point of purchase and matters less, while claims quality matters more and is invisible.</p>
-<p>The proposed solution is an assistant that asks users about their priorities before showing prices, ranks offers with explanations, and turns claims quality into a visible signal.</p>
+<p>The proposed solution is an optional assistant that sits beside the results list, asks about the user's priority, ranks offers with explanations, and turns claims quality into a visible signal. The exact entry point is an open decision (section 5).</p>
 <p>This product is not a personalized pricing engine: base rates are approved (F1 [verified]), and the platform is an intermediary, not an insurer.</p>
 <hr />
 <h3>3. Goals, non-goals, and OKR</h3>
@@ -6541,9 +6663,9 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <tbody>
 <tr>
 <td>More informed choices</td>
-<td>Comparison-to-purchase conversion rate</td>
-<td>Unknown (placeholder 11%, N3)</td>
-<td>12.5%</td>
+<td>Quote-to-purchase conversion rate (T1)</td>
+<td>11% (assumption)</td>
+<td>14%</td>
 </tr>
 <tr>
 <td>Less decision friction</td>
@@ -6559,7 +6681,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 </tr>
 </tbody>
 </table></div>
-<p>All three baseline figures are assumptions (N3, N4, T4 in document 01). If BimehBazaar provides actual data, this table will be recalculated.</p>
+<p>All three baseline figures are assumptions (N3, N4, T4 in document 01). If BimehBazaar provides actual data, this table will be recalculated. The primary A/B metric is comparison-to-purchase conversion (document 10); its baseline is unknown and its target will be set after measuring the baseline.</p>
 <hr />
 <h3>4. Metrics</h3>
 <h4>North Star metric</h4>
@@ -6612,7 +6734,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 </tr>
 <tr>
 <td><strong>Insurer concentration (<code>insurer_concentration_HHI</code>)</strong></td>
-<td>Change greater than 15%</td>
+<td>Relative increase above 15% (proposed threshold; scale 0–10,000)</td>
 <td>Signal for investigation, not proof of commercial bias</td>
 </tr>
 <tr>
@@ -6649,7 +6771,7 @@ The JTBD rule says insights must be tied to customer research. We have none of t
 <h4>User journey</h4>
 <pre><code>Enter third-party insurance page
       ↓
-[Smart Pick assistant card]  ← before prices are shown
+[Smart Pick assistant button/card]  ← beside the results list (demo; entry point is an open decision)
       ↓
 Questions 1–4  (with “I don’t know” and “Why do we ask?” options)
       ↓
@@ -6663,7 +6785,7 @@ Select ← Pay ← Issue policy
       ↓
 [Documents companion]  ← after purchase
 </code></pre>
-<p>The card is placed before the prices. If users see the price list first, the cheapest option becomes their anchor, and every recommendation afterward looks "more expensive." The order of presentation sets the decision anchor.</p>
+<p><strong>Entry point is an open decision.</strong> The clickable prototype and wireframe (document 09) place the guide beside the results list; the price-anchoring argument favours asking before prices are shown: if users see the price list first, they may anchor on the cheapest option. The two layouts must be tested separately; if the test only adds the result card, it does not measure the effect of the questionnaire or the entry point.</p>
 <hr />
 <h3>6. User stories and acceptance criteria</h3>
 <h4>Story 1: A user without insurance knowledge</h4>
@@ -6739,7 +6861,7 @@ Select ← Pay ← Issue policy
 <td>2</td>
 <td>How do you prefer to pay?</td>
 <td>Cash / installments (6+ months) / no preference</td>
-<td>Hard filter (installments)</td>
+<td>Removed from the guide's ranking; listed separately in the full list</td>
 </tr>
 <tr>
 <td>3</td>
@@ -6777,23 +6899,23 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td><code>Fit</code></td>
-<td>Coverage limit relative to vehicle value + user-stated priority</td>
+<td>Selected coverage ceiling versus the option's ceiling</td>
 <td>35%</td>
 </tr>
 <tr>
 <td><code>Affordability</code></td>
-<td>Premium relative to median + installment availability</td>
+<td>Relative price in the same list; personal budget shown only as a separate warning</td>
 <td>15%</td>
 </tr>
 <tr>
 <td><code>Access</code></td>
-<td>Number of branches and claims centers</td>
+<td>Number of branches (limited proxy)</td>
 <td>10%</td>
 </tr>
 </tbody>
 </table></div>
-<p>The platform discount (<code>discount_pct</code>) does not enter the formula. It is shown alongside the recommendation as a clearly labeled value. If it were included in the score, the engine would promote companies with which BimehBazaar has better commercial agreements.</p>
-<p>Missing data scores zero, not the average. In the first calculation, missing data was filled with the median, and the result was that a company with less data ranked first. That flaw was corrected: each missing component scores zero, and a "data coverage" label is shown. This policy is proposed and must be confirmed by the product owner (document 07b, section 4).</p>
+<p>The platform discount (<code>discount_pct</code>) does not enter the formula. It is shown alongside the recommendation as a clearly labeled value. If it were included in the score, the engine would promote companies with which BimehBazaar has better commercial agreements. The weights in the table are illustrative defaults and are not final until user testing and data validation.</p>
+<p>Missing data: the "zero" policy is only a proposal and needs product-owner confirmation; scoring a missing component as zero conflates "unpublished information" with "low quality". The safer approach is to keep data coverage separate from the quality score (document 07b, section 4).</p>
 <hr />
 <h3>9. Functional requirements</h3>
 <div class="table-wrap"><table>
@@ -7053,7 +7175,7 @@ Select ← Pay ← Issue policy
 <li><a href="document.html#ch5">05 — Q2 User Research Plan</a></li>
 <li><a href="document.html#ch9">07b — Smart Pick Scoring Spec</a></li>
 <li><a href="document.html#ch12">10 — Q7 Test Plan</a></li>
-</ul></div></section><section class="chapter" id="ch11"><div class="chapter-head"><span class="chapter-num">11</span><div><div class="chapter-part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><h2><span class="fa">وایرفریم و پرسش‌های تیم</span><span class="en">Wireframe & Team Questions</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch11"><div class="chapter-head"><span class="chapter-num">11</span><div><div class="chapter-part"><span class="fa">بخش سوم · طراحی محصول</span><span class="en">Part Three · Product Design</span></div><h2><span class="fa">وایرفریم و پرسش‌های تیم</span><span class="en">Wireframe & Team Questions</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> وایرفریم شماتیک، پرسش‌های تیم و برنامه سه‌فازی لانچ. جای ورود راهنما (کنار فهرست یا پیش از قیمت) تصمیم باز است.</span><span class="en"><strong>At a glance:</strong> Schematic wireframe, team questions and a three-phase launch plan. The guide's entry point (beside the list or before prices) is an open decision.</span></div><div class="chapter-body fa">
 <h3 id="ch11-h1">تصمیم و دامنه</h3>
 <p>مسیر انتخاب‌شده یک راهنمای اختیاری برای مقایسه بیمه شخص ثالث است. کاربر می‌تواند به فهرست کامل پیشنهادها برگردد. تصویر فعلی صفحه ثالث بیمه‌بازار در آذر نشان می‌دهد که پیشنهاد ویژه، مرتب‌سازی پیشنهادی، شرایط برخی اقساط، فیلتر و اطلاعات خسارت از قبل وجود دارند. از تصویر نمی‌شود فهمید این پیشنهادها بر چه منطقی ساخته شده‌اند. فرضیه این پروژه آن است که پرسش درباره اولویت کاربر و توضیح ارتباط پاسخ با پیشنهاد می‌تواند تصمیم‌گیری را آسان‌تر کند؛ این ارزش هنوز با کاربران آزموده نشده است.</p>
 <h3 id="ch11-h2">جریان پیشنهادی</h3>
@@ -7064,7 +7186,42 @@ Select ← Pay ← Issue policy
 <li>پیشنهاد همراه با دلیل، محدودیت‌های اطلاعاتی و مسیر رسیدن به جزئیات نمایش داده می‌شود. فهرست کامل، ویرایش پاسخ‌ها و مراجعه به پشتیبانی هم سر جای خود می‌ماند.</li>
 <li>اگر اطلاعات کافی نباشد یا هیچ پیشنهادی واجد شرایط نباشد، به‌جای ادعای تناسب، یک پیام توضیحی و مسیر بازگشت به مقایسه نشان داده می‌شود.</li>
 </ol>
-<h3 id="ch11-h3">وضعیت نمونه قابل کلیک</h3>
+<h3 id="ch11-h3">وایرفریم شماتیک</h3>
+<figure class="wf-fig">
+<div class="wf-row">
+  <div class="wf-phone">
+    <div class="wf-top">نتایج شخص ثالث</div>
+    <div class="wf-card wf-guide">
+      <div class="wf-title">راهنمای انتخاب</div>
+      <div class="wf-line">۴ سؤال کوتاه؛ پاسخ‌ها فقط برای مرتب‌کردن پیشنهادها استفاده می‌شود.</div>
+      <div class="wf-btn">شروع راهنما</div>
+    </div>
+    <div class="wf-card wf-pick">
+      <div class="wf-tag">پیشنهاد پیش‌فرض</div>
+      <div class="wf-title">بیمه البرز</div>
+      <div class="wf-line">چرا این؟ تناسب پوشش با انتخاب شما</div>
+      <div class="wf-line wf-muted">داده ناقص: قیمت نمونه</div>
+    </div>
+    <div class="wf-list"><span></span><span></span><span></span></div>
+    <div class="wf-note">فهرست کامل همیشه در دسترس است</div>
+  </div>
+  <div class="wf-phone">
+    <div class="wf-top">گام ۱ از ۴</div>
+    <div class="wf-progress"><span></span></div>
+    <div class="wf-title">کدام برای شما مهم‌تر است؟</div>
+    <div class="wf-opt">قیمت مناسب</div>
+    <div class="wf-opt wf-selected">اطمینان از رسیدگی به خسارت</div>
+    <div class="wf-opt">سرعت و دسترسی</div>
+    <div class="wf-opt wf-ghost">نمی‌دانم</div>
+    <div class="wf-note">چرا می‌پرسیم؟ این پاسخ وزن معیارها را تغییر می‌دهد.</div>
+    <div class="wf-nav">بعدی</div>
+  </div>
+</div>
+<figcaption class="wf-cap">وایرفریم شماتیک (نه طراحی نهایی). نسخه قابل کلیک: <code>prototype.html</code>. جای ورود راهنما (کنار فهرست یا پیش از قیمت) تصمیم باز است.</figcaption>
+</figure>
+
+<hr />
+<h3 id="ch11-h4">وضعیت نمونه قابل کلیک</h3>
 <p>فایل <code>prototype.html</code> نمایش آزمایشی جریان است، نه محصول واقعی. نام برخی بیمه‌گران واقعی است، اما قیمت، اقساط، سقف پوشش و قواعد نمونه‌اند.</p>
 <p>راهنما چهار سؤال دارد و هر کدام اثر مشخصی روی نتیجه می‌گذارد:</p>
 <div class="table-wrap"><table>
@@ -7095,7 +7252,7 @@ Select ← Pay ← Issue policy
 </table></div>
 <p>چهار سؤال دیگر (کاربری خودرو، محل پارک، استان، سابقه خسارت) در این نمونه پرسیده نمی‌شوند، چون داده قابل‌دفاعی در سطح هر شرکت برای اثر آن‌ها بر رتبه‌بندی وجود ندارد. این چهار سؤال در الزامات محصول نسخه ۱ (PRD، بخش ۷) نیز به نسخه ۱.۱ موکول شده‌اند.</p>
 <p>این نمونه درستی یا تناسب پیشنهاد را اثبات نمی‌کند، چون قیمت‌ها و سقف‌ها فرضی‌اند. ورود از صفحه واقعی، وضعیت نبود نتیجه و مسیر ارتباط با پشتیبانی هنوز در نمونه کامل نیست.</p>
-<h3 id="ch11-h4">پرسش‌های طراحی و فنی</h3>
+<h3 id="ch11-h5">پرسش‌های طراحی و فنی</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -7130,8 +7287,42 @@ Select ← Pay ← Issue policy
 </tr>
 </tbody>
 </table></div>
-<h3 id="ch11-h5">آمادگی لانچ</h3>
-<p>پیش از انتشار باید صحت محتوای بیمه‌ای و داده‌ها تأیید شود و طراحی و دسترس‌پذیری بازبینی شود. سپس نوبت تست کاربردپذیری، آزمون رویدادها و مقایسه نسخه کنترل با تجربه موجود است. مالک پایش و آستانه توقف هم باید مشخص شوند و انتشار با دامنه محدود و امکان بازگشت شروع شود. اعداد پایه و معیارهای نهایی باید پیش از آزمایش با داده واقعی تعیین شوند.</p></div><div class="chapter-body en">
+<h3 id="ch11-h6">برنامه لانچ</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>فاز</th>
+<th>پیش‌نیاز</th>
+<th>مسئول پیشنهادی</th>
+<th>شرط عبور</th>
+<th>شرط بازگشت</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱. QA داخلی</td>
+<td>تأیید محتوای بیمه‌ای و داده‌ها؛ بازبینی طراحی و دسترس‌پذیری</td>
+<td>تیم محصول + بازبین مستقل</td>
+<td>صفر خطای محتوایی بحرانی؛ همه رویدادها در staging</td>
+<td>توقف انتشار تا رفع خطا</td>
+</tr>
+<tr>
+<td>۲. انتشار محدود (۵–۱۰٪ ترافیک موبایل)</td>
+<td>رویدادها و پایش فعال؛ خط پایه ثبت‌شده</td>
+<td>مالک پایش (پیشنهادی: تیم محصول)</td>
+<td>نبود نقض محافظ در دوره پایش</td>
+<td>بازگشت به تجربه کنترل</td>
+</tr>
+<tr>
+<td>۳. انتشار کامل</td>
+<td>نتیجه آزمون طبق سند ۱۰، بخش ۶</td>
+<td>تیم محصول + بازبین مستقل</td>
+<td>برد یا برد مشروط؛ نبود نقض محافظ</td>
+<td>بازگشت به تجربه کنترل</td>
+</tr>
+</tbody>
+</table></div>
+<p>نقش‌ها پیشنهادی‌اند و باید با تیم واقعی جایگزین شوند. آستانه توقف و اعداد پایه پیش از فاز ۲ با داده واقعی تعیین می‌شوند.</p></div><div class="chapter-body en">
 <h3>Decision and scope</h3>
 <p>The chosen path is an optional guide for comparing third-party motor insurance. The user can return to the full list of offers. The current BimehBazaar third-party page, as seen in the Azar screenshot, already shows special offers, a suggested sort, installment terms on some cards, filters and claim information. The image does not show what logic produced those suggestions. This project's hypothesis is that asking about the user's priority and explaining how the answer relates to the offer can make the decision easier; that value has not yet been tested with users.</p>
 <h3>Proposed flow</h3>
@@ -7142,6 +7333,41 @@ Select ← Pay ← Issue policy
 <li>The recommendation appears with its reason, its data limitations, and a path to the details. The full list, editing answers, and reaching support all remain where they were.</li>
 <li>If there is not enough information or no qualifying offer, the screen shows an explanatory message and a way back to the comparison instead of claiming a fit.</li>
 </ol>
+<h3>Schematic wireframe</h3>
+<figure class="wf-fig">
+<div class="wf-row">
+  <div class="wf-phone">
+    <div class="wf-top">Third-party results</div>
+    <div class="wf-card wf-guide">
+      <div class="wf-title">Choice guide</div>
+      <div class="wf-line">4 short questions; answers are used only to order the offers.</div>
+      <div class="wf-btn">Start guide</div>
+    </div>
+    <div class="wf-card wf-pick">
+      <div class="wf-tag">Default pick</div>
+      <div class="wf-title">Alborz Insurance</div>
+      <div class="wf-line">Why this? Coverage fit with your answer</div>
+      <div class="wf-line wf-muted">Incomplete data: illustrative price</div>
+    </div>
+    <div class="wf-list"><span></span><span></span><span></span></div>
+    <div class="wf-note">The full list is always available</div>
+  </div>
+  <div class="wf-phone">
+    <div class="wf-top">Step 1 of 4</div>
+    <div class="wf-progress"><span></span></div>
+    <div class="wf-title">What matters most to you?</div>
+    <div class="wf-opt">Affordable price</div>
+    <div class="wf-opt wf-selected">Confidence in claim handling</div>
+    <div class="wf-opt">Speed and access</div>
+    <div class="wf-opt wf-ghost">I don't know</div>
+    <div class="wf-note">Why do we ask? This answer changes the weight of the criteria.</div>
+    <div class="wf-nav">Next</div>
+  </div>
+</div>
+<figcaption class="wf-cap">Schematic wireframe (not final design). Clickable version: <code>prototype.html</code>. The guide's entry point (beside the list or before prices) is an open decision.</figcaption>
+</figure>
+
+<hr />
 <h3>State of the clickable prototype</h3>
 <p><code>prototype.html</code> is a demonstration of the flow, not the real product. Some insurer names are real, but prices, installments, coverage ceilings and rules are illustrative.</p>
 <p>The guide asks four questions, and each one changes something specific:</p>
@@ -7208,8 +7434,42 @@ Select ← Pay ← Issue policy
 </tr>
 </tbody>
 </table></div>
-<h3>Launch readiness</h3>
-<p>Before release, the accuracy of the insurance content and the data has to be verified, and design and accessibility reviewed. Then come usability testing, the event tests, and a comparison of the control version against the existing experience. Someone has to own monitoring and the stop threshold, and the release starts small with a rollback path. Baseline figures and final thresholds must be set against real data before the experiment.</p></div></section><section class="chapter" id="ch12"><div class="chapter-head"><span class="chapter-num">12</span><div><div class="chapter-part"><span class="fa">بخش چهارم · اعتبارسنجی</span><span class="en">Part Four · Validation</span></div><h2><span class="fa">برنامه آزمون و ثبت رویدادها</span><span class="en">Test Plan & Instrumentation</span></h2></div></div><div class="chapter-body fa">
+<h3>Launch plan</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Prerequisite</th>
+<th>Proposed owner</th>
+<th>Exit gate</th>
+<th>Rollback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Internal QA</td>
+<td>Insurance content and data verified; design and accessibility reviewed</td>
+<td>Product team + independent reviewer</td>
+<td>Zero critical content errors; all events fire in staging</td>
+<td>Hold release until fixed</td>
+</tr>
+<tr>
+<td>2. Limited release (5–10% of mobile traffic)</td>
+<td>Events and monitoring live; baseline recorded</td>
+<td>Monitoring owner (proposed: product team)</td>
+<td>No guardrail breach during the monitoring window</td>
+<td>Revert to control experience</td>
+</tr>
+<tr>
+<td>3. Full release</td>
+<td>Test result per document 10, section 6</td>
+<td>Product team + independent reviewer</td>
+<td>Win or conditional win; no guardrail breach</td>
+<td>Revert to control experience</td>
+</tr>
+</tbody>
+</table></div>
+<p>Roles are proposals and should be replaced with the actual team. Stop thresholds and baseline figures are set against real data before phase 2.</p></div></section><section class="chapter" id="ch12"><div class="chapter-head"><span class="chapter-num">12</span><div><div class="chapter-part"><span class="fa">بخش چهارم · اعتبارسنجی</span><span class="en">Part Four · Validation</span></div><h2><span class="fa">برنامه آزمون و ثبت رویدادها</span><span class="en">Test Plan & Instrumentation</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> ابتدا مسیر فعلی اندازه‌گیری می‌شود، سپس آزمون کاربردپذیری و A/B روی نرخ تبدیل مقایسه به خرید. پایه واقعی نامشخص است و نتیجه فقط برای ثالث موبایل معتبر است.</span><span class="en"><strong>At a glance:</strong> First the current flow is measured, then usability testing and an A/B test on comparison-to-purchase conversion. The real baseline is unknown and the result is valid only for mobile third-party cover.</span></div><div class="chapter-body fa">
 <p><strong>هدف:</strong> آزمون موفقیت/شکست موتور پیشنهاد (Smart Pick) در مسیر خرید موبایل.</p>
 <p>این سند روی یک فرض بنیادی بنا شده: اعداد پایه (N1–N4) <strong>فرض‌شده</strong> هستند، نه اندازه‌گیری‌شده. محاسبات نمونه از همین فرض‌ها می‌آید. اگر بیمه‌بازار داده واقعی بدهد، <strong>این سند باید بازمحاسبه شود</strong>. این نکته را در PRD هم تکرار کرده‌ام.</p>
 <hr />
@@ -7445,8 +7705,8 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td><strong>تمرکز بیمه‌گر (<code>insurer_concentration_HHI</code>)</strong></td>
-<td>شاخص هرفیندال-هیرشمن روی سهم خرید هر شرکت</td>
-<td>تغییر &gt; ۱۵٪ نسبت به کنترل</td>
+<td>شاخص هرفیندال-هیرشمن روی سهم خرید هر شرکت (مقیاس ۰ تا ۱۰٬۰۰۰)</td>
+<td>افزایش نسبی بیش از ۱۵٪ نسبت به کنترل (آستانه پیشنهادی)</td>
 <td>علامت بررسی تمرکز، نه اثبات سوگیری تجاری</td>
 </tr>
 <tr>
@@ -7639,7 +7899,7 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td><strong>نیازمند بررسی</strong></td>
-<td>تغییر نسبی <code>insurer_concentration_HHI</code> بیش از ۱۵٪ (مقیاس ۰–۱۰٬۰۰۰)، حتی با افزایش تبدیل → توقف تصمیم انتشار تا بررسی مستقل؛ علت هنوز مشخص نیست.</td>
+<td>افزایش نسبی <code>insurer_concentration_HHI</code> بیش از ۱۵٪ (مقیاس ۰ تا ۱۰٬۰۰۰؛ آستانه پیشنهادی) → توقف تصمیم انتشار تا بررسی مستقل؛ علت هنوز مشخص نیست.</td>
 </tr>
 <tr>
 <td><strong>بی‌نتیجه</strong></td>
@@ -7647,6 +7907,7 @@ Select ← Pay ← Issue policy
 </tr>
 </tbody>
 </table></div>
+<p>آستانه‌های محافظ در جدول، مقادیر اولیه پیشنهادی برای طراحی‌اند؛ پیش از اجرا باید با داده خط پایه، تیم محصول/داده و بازبینی حقوقی تأیید شوند.</p>
 <p>قاعده ضد-دستکاری: معیارها بعد از دیدن داده تغییر نمی‌کنند. اگر لازم شد، آزمون جدید با فرضیه جدید.</p>
 <hr />
 <h3 id="ch12-h7">۷. ریسک‌ها و کاهش آن‌ها</h3>
@@ -7690,6 +7951,7 @@ Select ← Pay ← Issue policy
 - اینکه انتخاب کاربر «درست» بوده است؛ طرح فقط می‌گوید کاربر راضی‌تر یا سریع‌تر خریده.
 - اینکه اثر در سه ماه بعد هم می‌ماند (نیاز به آزمون بلندمدت روی تمدید).
 - اینکه برای بیمه بدنه یا تکمیلی هم کار می‌کند (دامنه: فقط ثالث موبایل).</p>
+<p><strong>دامنه تعمیم:</strong> نتیجه فقط برای کاربران موبایل بیمه شخص ثالث که حداقل سه پیشنهاد در جدول مقایسه می‌بینند معتبر است. کاربران دسکتاپ، شهرها یا کانال‌های دیگر، بیمه بدنه و تکمیلی، و کاربران بازگشتی با الگوی تمدید در نمونه نیستند؛ اگر ترکیب ترافیک یا کانال ورودی عوض شود، نتیجه قابل انتقال نیست و آزمون جداگانه لازم است.</p>
 <hr />
 <h3 id="ch12-h9">پیوندها</h3>
 <ul>
@@ -7934,8 +8196,8 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td><strong><code>insurer_concentration_HHI</code></strong></td>
-<td>Herfindahl-Hirschman index over each insurer's purchase share</td>
-<td>change &gt; 15% versus control</td>
+<td>Herfindahl-Hirschman index over each insurer's purchase share (scale 0–10,000)</td>
+<td>relative increase &gt; 15% versus control (proposed threshold)</td>
 <td>signal for investigation, not proof of commercial bias</td>
 </tr>
 <tr>
@@ -8128,14 +8390,15 @@ Select ← Pay ← Issue policy
 </tr>
 <tr>
 <td><strong>Investigation required</strong></td>
-<td>relative change in <code>insurer_concentration_HHI</code> &gt; 15% (scale 0–10,000), even if conversion rises → pause the launch decision pending independent review; the cause is unknown.</td>
+<td>relative increase in <code>insurer_concentration_HHI</code> &gt; 15% (scale 0–10,000; proposed threshold) → pause launch decision pending independent review; cause is unknown.</td>
 </tr>
 <tr>
 <td><strong>Inconclusive</strong></td>
-<td>confidence interval includes zero and the sample reached target → hypothesis neither confirmed nor rejected</td>
+<td>confidence interval includes zero and sample reached target → hypothesis neither confirmed nor rejected</td>
 </tr>
 </tbody>
 </table></div>
+<p>The guardrail thresholds in the table are initial proposals for experiment design. Confirm them against baseline data with product/data and legal review before execution.</p>
 <p>Anti-tampering rule: criteria do not change after seeing the data. If needed, a new test with a new hypothesis.</p>
 <hr />
 <h3>7. Risks and mitigations</h3>
@@ -8179,6 +8442,7 @@ Select ← Pay ← Issue policy
 - that the user's choice was "right"; the plan only says they bought more satisfied or faster.
 - that the effect persists three months later (needs a long-term test on renewal).
 - that it also works for body or supplementary insurance (scope: third-party mobile only).</p>
+<p><strong>Generalizability:</strong> the result is valid only for mobile third-party insurance users who see at least three offers in the comparison table. Desktop users, other cities or channels, body and supplementary insurance, and returning users with a renewal pattern are not in the sample; if the traffic mix or entry channel changes, the result does not transfer and a separate test is needed.</p>
 <hr />
 <h3>Links</h3>
 <ul>
@@ -8187,7 +8451,7 @@ Select ← Pay ← Issue policy
 <li><a href="document.html#ch6">01b — F1 Tariff Verification</a></li>
 <li><a href="document.html#ch5">05 — Q2 User Research Plan</a></li>
 <li><a href="document.html#ch9">07b — Smart Pick Scoring Spec</a></li>
-</ul></div></section><section class="chapter" id="ch13"><div class="chapter-head"><span class="chapter-num">13</span><div><div class="chapter-part"><span class="fa">بخش چهارم · اعتبارسنجی</span><span class="en">Part Four · Validation</span></div><h2><span class="fa">ثبت مفروضات و داده‌ها</span><span class="en">Assumptions & Data Register</span></h2></div></div><div class="chapter-body fa">
+</ul></div></section><section class="chapter" id="ch13"><div class="chapter-head"><span class="chapter-num">13</span><div><div class="chapter-part"><span class="fa">بخش چهارم · اعتبارسنجی</span><span class="en">Part Four · Validation</span></div><h2><span class="fa">ثبت مفروضات و داده‌ها</span><span class="en">Assumptions & Data Register</span></h2></div></div><div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> ثبت همه شواهد، فرض‌ها و اعداد با شناسه، منبع و وضعیت. این فصل مرجع راستی‌آزمایی ادعاهای سند است.</span><span class="en"><strong>At a glance:</strong> Every finding, assumption and number with an ID, source and status. This chapter is the reference for checking the document's claims.</span></div><div class="chapter-body fa">
 <p><strong>پروژه:</strong> طراحی و پیاده‌سازی سرویس پیشنهاد شخصی‌سازی‌شده بیمه (Recommender System) در یک پلتفرم خرید آنلاین بیمه
 <strong>مسیر:</strong> <code>this project</code></p>
 <blockquote>

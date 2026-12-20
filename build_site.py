@@ -66,6 +66,115 @@ def _norm_key(s):
 
 WIKI_TARGETS = {_norm_key(fname): "ch%d" % i for i, (fname, *_rest) in enumerate(DOCS, start=1)}
 
+WIREFRAME = {
+"fa": '''<figure class="wf-fig">
+<div class="wf-row">
+  <div class="wf-phone">
+    <div class="wf-top">نتایج شخص ثالث</div>
+    <div class="wf-card wf-guide">
+      <div class="wf-title">راهنمای انتخاب</div>
+      <div class="wf-line">۴ سؤال کوتاه؛ پاسخ‌ها فقط برای مرتب‌کردن پیشنهادها استفاده می‌شود.</div>
+      <div class="wf-btn">شروع راهنما</div>
+    </div>
+    <div class="wf-card wf-pick">
+      <div class="wf-tag">پیشنهاد پیش‌فرض</div>
+      <div class="wf-title">بیمه البرز</div>
+      <div class="wf-line">چرا این؟ تناسب پوشش با انتخاب شما</div>
+      <div class="wf-line wf-muted">داده ناقص: قیمت نمونه</div>
+    </div>
+    <div class="wf-list"><span></span><span></span><span></span></div>
+    <div class="wf-note">فهرست کامل همیشه در دسترس است</div>
+  </div>
+  <div class="wf-phone">
+    <div class="wf-top">گام ۱ از ۴</div>
+    <div class="wf-progress"><span></span></div>
+    <div class="wf-title">کدام برای شما مهم‌تر است؟</div>
+    <div class="wf-opt">قیمت مناسب</div>
+    <div class="wf-opt wf-selected">اطمینان از رسیدگی به خسارت</div>
+    <div class="wf-opt">سرعت و دسترسی</div>
+    <div class="wf-opt wf-ghost">نمی‌دانم</div>
+    <div class="wf-note">چرا می‌پرسیم؟ این پاسخ وزن معیارها را تغییر می‌دهد.</div>
+    <div class="wf-nav">بعدی</div>
+  </div>
+</div>
+<figcaption class="wf-cap">وایرفریم شماتیک (نه طراحی نهایی). نسخه قابل کلیک: <code>prototype.html</code>. جای ورود راهنما (کنار فهرست یا پیش از قیمت) تصمیم باز است.</figcaption>
+</figure>''',
+"en": '''<figure class="wf-fig">
+<div class="wf-row">
+  <div class="wf-phone">
+    <div class="wf-top">Third-party results</div>
+    <div class="wf-card wf-guide">
+      <div class="wf-title">Choice guide</div>
+      <div class="wf-line">4 short questions; answers are used only to order the offers.</div>
+      <div class="wf-btn">Start guide</div>
+    </div>
+    <div class="wf-card wf-pick">
+      <div class="wf-tag">Default pick</div>
+      <div class="wf-title">Alborz Insurance</div>
+      <div class="wf-line">Why this? Coverage fit with your answer</div>
+      <div class="wf-line wf-muted">Incomplete data: illustrative price</div>
+    </div>
+    <div class="wf-list"><span></span><span></span><span></span></div>
+    <div class="wf-note">The full list is always available</div>
+  </div>
+  <div class="wf-phone">
+    <div class="wf-top">Step 1 of 4</div>
+    <div class="wf-progress"><span></span></div>
+    <div class="wf-title">What matters most to you?</div>
+    <div class="wf-opt">Affordable price</div>
+    <div class="wf-opt wf-selected">Confidence in claim handling</div>
+    <div class="wf-opt">Speed and access</div>
+    <div class="wf-opt wf-ghost">I don't know</div>
+    <div class="wf-note">Why do we ask? This answer changes the weight of the criteria.</div>
+    <div class="wf-nav">Next</div>
+  </div>
+</div>
+<figcaption class="wf-cap">Schematic wireframe (not final design). Clickable version: <code>prototype.html</code>. The guide's entry point (beside the list or before prices) is an open decision.</figcaption>
+</figure>''',
+}
+
+CHAPTER_SUMMARIES = {
+"01a — Phase 0 Source Intake and Phase 1 Questions.md": (
+ "این فصل نشان می‌دهد شواهد از کجا آمده‌اند و کدام پرسش‌ها پاسخ گرفته‌اند. خروجی: مرز روشن میان آنچه می‌دانیم و آنچه فرض است.",
+ "Where the evidence came from and which questions it answers. Output: a clear line between what is known and what is assumed."),
+"02 — Q1a Problem Statement.md": (
+ "خریدار قیمت را راحت‌تر از همه مقایسه می‌کند، اما تفاوت سقف تعهد، شیوه پرداخت و تجربه خسارت را نمی‌بیند. این فرض هنوز با داده رفتاری بیمه‌بازار اندازه‌گیری نشده است.",
+ "A buyer compares price most easily, but cannot see differences in the liability cap, payment terms or claim experience. This assumption has not yet been measured with BimehBazaar behavioural data."),
+"03 — Q1b Stakeholder Map.md": (
+ "خریدار مخاطب اصلی طراحی است؛ پشتیبانی، فنی و داده، مالی، شبکه فروش و حقوقی هرکدام نقشی دارند. این تقسیم نقش پیشنهادی است و ساختار داخلی بیمه‌بازار را توصیف نمی‌کند.",
+ "The buyer is the primary audience for the design; support, engineering/data, finance, the sales network and legal each have a role. This division of roles is a proposal and does not describe BimehBazaar's internal structure."),
+"04 — Q1c JTBD Canvas.md": (
+ "کار کاربر «انتخاب مطمئن» است، نه «ارزان‌ترین». این بوم یک فرضیه ساختاریافته برای پژوهش است، نه یافته میدانی.",
+ "The user's job is a confident choice, not the cheapest one. This canvas is a structured hypothesis for research, not field evidence."),
+"05 — Q2 User Research Plan.md": (
+ "به‌جای مصاحبه، ۷۱۴ نظر عمومی بررسی شد. قیمت پرتکرارترین موضوع است و بعضی خریداران با وجود نداشتن تجربه خسارت، بیمه را پیشنهاد کرده‌اند؛ این داده نرخ نمی‌دهد و نمایندهٔ کل خریداران نیست.",
+ "Instead of interviews, 714 public reviews were analysed. Price is the most frequent theme, and some buyers recommend an insurer despite having no claim experience; the data cannot estimate rates and is not representative of all buyers."),
+"01b — F1 Tariff Verification.md": (
+ "تعرفه پایه ثالث یکسان است؛ تفاوت قیمت از تخفیف پلتفرم و پوشش می‌آید. نتیجه: رقابت روی قیمت بی‌معنا و رقابت روی انتخاب معنادار است.",
+ "The base third-party tariff is identical; price differences come from platform discounts and coverage. Competing on price is meaningless; competing on choice is not."),
+"06 — Q3 Competitive Analysis.md": (
+ "بیمه‌بازار مقایسه، مرتب‌سازی پیشنهادی و پیشنهاد ویژه دارد؛ تفاوت پیشنهادی پروژه این است که نشان دهد پاسخ کاربر چطور بر پیشنهاد اثر گذاشته است.",
+ "BimehBazaar already has comparison, a suggested sort and a special offer; the project's proposed difference is showing how the user's answer affected the recommendation."),
+"07 — Q4 Solutions & Prioritization.md": (
+ "ده راهکار سنجیده شد، اما RICE محصول اصلی را پایین می‌آورد. تصمیم: MVP شش‌راهکاری حول کارت Smart Pick؛ نشان خسارت و نمایش اقساط اگر مستقل شدنی باشند، زودتر قابل آزمون‌اند.",
+ "Ten solutions were scored, but RICE ranks the core product low. Decision: a six-solution MVP around the Smart Pick card; the loss-quality badge and instalment display can be tested earlier if they can ship independently."),
+"07b — Smart Pick Scoring Spec.md": (
+ "امتیاز = ۴۰٪ کیفیت خسارت + ۳۵٪ تناسب + ۱۵٪ قیمت + ۱۰٪ دسترسی. وزن‌ها فرض طراحی‌اند و دو موضوع دوباره‌شماری و داده ناموجود باز مانده است.",
+ "Score = 40% claim quality + 35% fit + 15% price + 10% access. Weights are design judgements; double counting and missing data remain open."),
+"08 — Q5 PRD.md": (
+ "PRD نسخه ۱: راهنمای اختیاری چهارسؤالی که فهرست کامل را حذف نمی‌کند. شاخص ستاره: نرخ تبدیل مقایسه به خرید.",
+ "PRD v1: an optional four-question guide that keeps the full list. North-star metric: comparison-to-purchase conversion."),
+"09 — Q6 Wireframe & Team Q&A.md": (
+ "وایرفریم شماتیک، پرسش‌های تیم و برنامه سه‌فازی لانچ. جای ورود راهنما (کنار فهرست یا پیش از قیمت) تصمیم باز است.",
+ "Schematic wireframe, team questions and a three-phase launch plan. The guide's entry point (beside the list or before prices) is an open decision."),
+"10 — Q7 Test Plan.md": (
+ "ابتدا مسیر فعلی اندازه‌گیری می‌شود، سپس آزمون کاربردپذیری و A/B روی نرخ تبدیل مقایسه به خرید. پایه واقعی نامشخص است و نتیجه فقط برای ثالث موبایل معتبر است.",
+ "First the current flow is measured, then usability testing and an A/B test on comparison-to-purchase conversion. The real baseline is unknown and the result is valid only for mobile third-party cover."),
+"01 — Assumptions & Data Register.md": (
+ "ثبت همه شواهد، فرض‌ها و اعداد با شناسه، منبع و وضعیت. این فصل مرجع راستی‌آزمایی ادعاهای سند است.",
+ "Every finding, assumption and number with an ID, source and status. This chapter is the reference for checking the document's claims."),
+}
+
 def prep_md(text):
     def wiki(m):
         label = m.group(1).strip()
@@ -113,6 +222,7 @@ for idx, (fname, title_fa, title_en, part_fa, part_en) in enumerate(DOCS, start=
     html = anchor_h2(html, sec_id)
     html = clean_refs(html)
     html = re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap"><table>\1</table></div>', html, flags=re.S)
+    html = html.replace("<!--WIREFRAME-->", WIREFRAME["fa"])
 
     en_body = ""
     en_path = os.path.join(PROJECT, "en", fname)
@@ -121,11 +231,11 @@ for idx, (fname, title_fa, title_en, part_fa, part_en) in enumerate(DOCS, start=
         md.reset()
         en_html = md.convert(en_raw)
         en_html = re.sub(r"^\s*<h1[^>]*>.*?</h1>", "", en_html, count=1, flags=re.S)
-        en_body = '<div class="chapter-body en">%s</div>' % re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap"><table>\1</table></div>', shift_headings(clean_refs(en_html)), flags=re.S)
+        en_body = '<div class="chapter-body en">%s</div>' % re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap"><table>\1</table></div>', shift_headings(clean_refs(en_html)), flags=re.S).replace("<!--WIREFRAME-->", WIREFRAME["en"])
         translated.append(fname)
 
     sections.append(dict(id=sec_id, num=idx, title_fa=title_fa, title_en=title_en,
-                         part_fa=part_fa, part_en=part_en, html=html, en_body=en_body))
+                         part_fa=part_fa, part_en=part_en, html=html, en_body=en_body, _fname=fname))
 
 fonts_css = "\n".join([
     font_face(os.path.join(FONTS, "Vazirmatn-Regular.ttf"), 400),
@@ -439,10 +549,52 @@ html[data-lang="en"] blockquote{border-radius:10px 0 0 10px}
   .document-layout .toc{position:static; max-height:none; margin-bottom:30px}
   .profile-photo{width:96px; height:96px}
 }
+/* ---------- summary boxes + wireframe ---------- */
+.exec-box{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 24px; box-shadow:var(--shadow-sm); max-width:860px; margin:0 0 8px}
+.exec-kicker{font-size:11px; font-weight:600; color:var(--accent-ink); letter-spacing:.02em; margin-bottom:6px}
+.exec-box h2{font-size:17px; margin:0 0 10px}
+.exec-box ul{margin:0; padding-inline-start:20px}
+.exec-box li{margin-bottom:7px; line-height:1.85; color:var(--ink-2)}
+.exec-box li strong{color:var(--ink)}
+.exec-box .meta{font-size:12px; color:var(--ink-3); margin:10px 0 0}
+.exec-q{font-size:14.5px; color:var(--ink); margin:0 0 10px; line-height:1.85}
+.chapter-glance{max-width:var(--prose); background:var(--warm); border:1px solid var(--line); border-inline-start:3px solid var(--accent); border-radius:10px; padding:12px 16px; margin:10px 0 20px; font-size:14px; line-height:1.85; color:var(--ink-2)}
+.chapter-glance strong{color:var(--ink)}
+.wf-fig{margin:22px 0 26px; max-width:var(--prose)}
+.wf-row{display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start}
+.wf-phone{flex:1 1 220px; max-width:260px; border:1.5px solid var(--line); border-radius:20px; padding:12px; background:var(--panel); box-shadow:var(--shadow-sm); font-size:12px; line-height:1.6}
+.wf-top{font-size:11px; color:var(--ink-3); text-align:center; padding-bottom:8px; border-bottom:1px solid var(--line-2); margin-bottom:10px; font-weight:600}
+.wf-card{border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:8px; background:var(--bg)}
+.wf-guide{border-style:dashed}
+.wf-pick{border-color:var(--accent-line); background:var(--accent-soft)}
+.wf-tag{font-size:10px; color:var(--accent-ink); font-weight:600; margin-bottom:2px}
+.wf-title{font-weight:700; font-size:12.5px; margin-bottom:3px}
+.wf-line{color:var(--ink-2); font-size:11px; margin-bottom:3px}
+.wf-muted{color:var(--ink-3)}
+.wf-btn{margin-top:6px; display:inline-block; background:var(--navy); color:#fff; border-radius:7px; padding:4px 10px; font-size:11px; font-weight:600}
+.wf-list span{display:block; height:26px; border:1px solid var(--line-2); border-radius:7px; margin-bottom:6px; background:var(--panel)}
+.wf-note{color:var(--ink-3); font-size:10.5px; margin-top:6px}
+.wf-progress{height:4px; background:var(--line-2); border-radius:3px; margin-bottom:12px; overflow:hidden}
+.wf-progress span{display:block; width:25%; height:100%; background:var(--accent)}
+.wf-opt{border:1px solid var(--line); border-radius:9px; padding:7px 10px; margin-bottom:7px; background:var(--panel); font-size:11.5px}
+.wf-selected{border-color:var(--accent); background:var(--accent-soft); font-weight:600}
+.wf-ghost{border-style:dashed; color:var(--ink-3)}
+.wf-nav{margin-top:8px; text-align:center; background:var(--navy); color:#fff; border-radius:8px; padding:6px; font-size:11px; font-weight:600}
+.wf-cap{font-size:12px; color:var(--ink-3); margin-top:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
 @media print{
   .hdr,.progressbar,.rfab{display:none!important}
   body{background:#fff}
   .chapter{page-break-before:auto}
+  .document-layout{display:block!important}
+  .document-layout .toc{position:static!important;max-height:none!important;overflow:visible!important;break-inside:avoid}
+  .table-wrap{overflow:visible!important}
+  .table-wrap table{min-width:0}
+  a{color:inherit!important}
+  .chapter-body a{border-bottom:0}
 }
 """
 
@@ -808,14 +960,19 @@ ICONS = {
 def build_document():
     body = []
     for s in sections:
+        glance = CHAPTER_SUMMARIES.get(s["_fname"], ("", ""))
+        glance_html = ""
+        if glance[0]:
+            glance_html = ('<div class="chapter-glance"><span class="fa"><strong>در یک نگاه:</strong> %s</span>'
+                           '<span class="en"><strong>At a glance:</strong> %s</span></div>' % glance)
         body.append(
             '<section class="chapter" id="%s">'
             '<div class="chapter-head"><span class="chapter-num">%s</span>'
             '<div><div class="chapter-part"><span class="fa">%s</span><span class="en">%s</span></div>'
-            '<h2><span class="fa">%s</span><span class="en">%s</span></h2></div></div>'
+            '<h2><span class="fa">%s</span><span class="en">%s</span></h2></div></div>%s'
             '<div class="chapter-body fa">%s</div>%s</section>'
             % (s["id"], s["num"], s["part_fa"], s["part_en"],
-               s["title_fa"], s["title_en"], s["html"], s["en_body"]))
+               s["title_fa"], s["title_en"], glance_html, s["html"], s["en_body"]))
 
     toc, last = [], None
     for s in sections:
@@ -837,6 +994,26 @@ def build_document():
   <a href="index.html">خلاصه</a> برگردید.</span>
   <span class="en">Thirteen chapters across four parts. For a faster read, start from the contents
   or go back to the <a href="index.html">overview</a>.</span></p>
+  <div class="exec-box">
+    <div class="exec-kicker"><span class="fa">خلاصه در یک صفحه</span><span class="en">Summary in one page</span></div>
+    <p class="exec-q fa"><strong>سؤال پروژه:</strong> آیا می‌شود به خریدار کمک کرد تفاوت پیشنهادها را با توجه به اولویت خودش بفهمد، بدون اینکه به‌جای او تصمیم بگیریم؟</p>
+    <p class="exec-q en"><strong>The project question:</strong> can a buyer be helped to understand the differences between offers according to their own priority, without deciding for them?</p>
+    <ul class="fa">
+      <li><strong>مسئله:</strong> خریدار بیمه شخص ثالث قیمت را راحت‌تر از همه مقایسه می‌کند، اما سقف تعهد، شیوه پرداخت و تجربه خسارت را نمی‌بیند. این رفتارها هنوز در بیمه‌بازار اندازه‌گیری نشده‌اند (<a href="#ch2">فصل ۲</a>).</li>
+      <li><strong>شواهد:</strong> ۷۱۴ نظر کاربران بیمه‌بازار؛ قیمت پرتکرارترین موضوع (۲۴.۴٪) و همه ۱۲ نظر منفی درباره پرداخت خسارت. نرخ پایه هر طبقه خودرو یکسان است (F1) و تفاوت قیمت از تخفیف، پوشش و شرایط فروش می‌آید (<a href="#ch5">فصل ۵</a>، <a href="#ch6">فصل ۶</a>).</li>
+      <li><strong>پیشنهاد:</strong> راهنمای اختیاری چهارسؤالی برای ثالث در وب موبایل که یک گزینه را با دلیل و محدودیت‌هایش نشان می‌دهد و فهرست کامل را در دسترس نگه می‌دارد (<a href="#ch10">فصل ۱۰</a>).</li>
+      <li><strong>سنجش:</strong> ابتدا اندازه‌گیری مسیر فعلی، سپس آزمون کاربردپذیری و A/B روی نرخ تبدیل مقایسه به خرید، با محافظ‌های قیمت، پوشش، تمرکز بیمه‌گر و شکایت (<a href="#ch12">فصل ۱۲</a>).</li>
+      <li><strong>وضعیت:</strong> سند و نمونه قابل کلیک آماده است؛ قیمت‌ها و قواعد نمونه‌اند و وزن‌ها، آستانه‌ها و داده ناقص هنوز تصمیم بازند (<a href="#ch9">فصل ۹</a>، <a href="#ch13">فصل ۱۳</a>).</li>
+    </ul>
+    <ul class="en">
+      <li><strong>Problem:</strong> a third-party insurance buyer compares price most easily, but cannot see the liability cap, payment terms or claim experience. These behaviours have not yet been measured at BimehBazaar (<a href="#ch2">chapter 2</a>).</li>
+      <li><strong>Evidence:</strong> 714 BimehBazaar user reviews; price is the most frequent theme (24.4%%) and all 12 negative reviews concern claim payment. The base tariff is identical within each vehicle class (F1); price differences come from discounts, coverage and sales terms (<a href="#ch5">chapter 5</a>, <a href="#ch6">chapter 6</a>).</li>
+      <li><strong>Proposal:</strong> an optional four-question guide for third-party cover on mobile web that shows one option with its reason and limits, and keeps the full list available (<a href="#ch10">chapter 10</a>).</li>
+      <li><strong>Measurement:</strong> first measure the current flow, then usability testing and an A/B test on comparison-to-purchase conversion, with price, coverage, insurer-concentration and complaint guardrails (<a href="#ch12">chapter 12</a>).</li>
+      <li><strong>Status:</strong> document and clickable demo are ready; prices and rules are illustrative, and weights, thresholds and missing-data policy remain open (<a href="#ch9">chapter 9</a>, <a href="#ch13">chapter 13</a>).</li>
+    </ul>
+    <p class="meta"><span class="fa">این خلاصه از فصل‌های همین سند استخراج شده است؛ جزئیات، شواهد و محدودیت‌ها در فصل‌ها آمده‌اند.</span><span class="en">This summary is drawn from the chapters of this document; details, evidence and limitations are in the chapters.</span></p>
+  </div>
 </section>
 <div class="document-layout">
   <nav class="toc" aria-label="Contents"><div class="toc-title"><span class="fa">فهرست</span><span class="en">Contents</span></div><ol>%s</ol></nav>

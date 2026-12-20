@@ -1,6 +1,7 @@
 # Local build/runtime data
 .local-deps/
 .backup-before-cleanup/
+.backup-before-safe-html/
 .gitignore.local
 __pycache__/
 *.pyc

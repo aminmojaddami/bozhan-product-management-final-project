@@ -256,6 +256,10 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
   h1{font-size:22px} .wrap{padding:20px 16px 80px}
   .pick .price{font-size:20px}
 }
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -285,7 +289,7 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
   <div class="prog" id="prog"></div>
 
   <!-- ---------- intro ---------- -->
@@ -341,10 +345,10 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
       <span class="en">Your illustrative suggestion</span>
     </h2>
     <p class="lede" style="margin-bottom:20px">
-      <span class="fa">فهرست کامل پیشنهادها پایین‌تر آمده. دستیار چیزی را حذف نکرده، فقط اولویت داده.</span>
-      <span class="en">The full list is below. The assistant hid nothing; it only ranked.</span>
+      <span class="fa">فهرست کامل پیشنهادها پایین‌تر آمده است. اگر «اقساطی با حداقل ۶ قسط» انتخاب شود، شرکت‌های با کمتر از ۶ قسط کنار می‌روند و در یادداشت جداگانه اعلام می‌شوند.</span>
+      <span class="en">The full list of offers is below. If "installments, 6+" is selected, insurers offering fewer than 6 are removed and listed in a separate note.</span>
     </p>
-    <div class="disc"><span class="fa">در این نسخه فقط پاسخ اولویت، وزن رتبه‌بندی را تغییر می‌دهد. پرسش سقف، امتیازی یکسان به همه گزینه‌ها می‌دهد و سایر پاسخ‌ها هنوز رتبه را تغییر نمی‌دهند. قیمت، اقساط و قواعد نمونه‌اند؛ تناسب واقعی تأیید نشده است.</span><span class="en">In this version only the priority answer changes ranking weights. The coverage answer gives every offer the same score, and the other answers do not yet change ranking. Prices, installments and rules are illustrative; actual suitability is unverified.</span></div>
+    <div class="disc"><span class="fa">در این نسخه: اولویت وزن چهار معیار را تغییر می‌دهد؛ «اقساطی با حداقل ۶ قسط» شرکت‌های با کمتر از ۶ قسط را کنار می‌گذارد؛ بودجه فقط برچسب هشدار می‌زند؛ سقف بالاتر امتیاز تناسب شرکت‌های با سقف حداقلی را کم می‌کند. قیمت، اقساط و قواعد نمونه‌اند؛ تناسب واقعی تأیید نشده است.</span><span class="en">In this version: priority changes the four criteria weights; "installments, 6+" removes insurers offering fewer than 6; budget only adds a warning label; a higher ceiling lowers the fit score of insurers offering only the minimum. Prices, installments and rules are illustrative; actual suitability is unverified.</span></div>
 
     <div class="pick" id="pickCard">
       <div class="pick-tag">
@@ -397,7 +401,7 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
       from the score.</span>
     </p>
   </section>
-</div>
+</main>
 
 
 <button class="rfab" id="rfab" onclick="openResearch()" aria-expanded="false">
