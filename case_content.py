@@ -1,5 +1,7 @@
 """Presentation-ready bilingual case narrative and evidence pages."""
 
+from case_expansion import EXPANDED_SECTIONS, RESEARCH_COMPANIES
+
 CASE_CSS = '''
 <style>
 .case-section{padding:34px 0;border-bottom:1px solid var(--line);scroll-margin-top:110px}
@@ -63,6 +65,14 @@ CASE_SECTIONS = [
 <p class="fa">صورت کسر معیار اصلی، تعداد کاربران واجد شرایط با خرید موفق و مخرج آن، کاربران واجد شرایطی است که فهرست مقایسه را دیده‌اند. نتیجهٔ نامطمئن به معنی اثبات نبود اثر نیست؛ تغییر تمرکز روی یک بیمه‌گر نیز به‌تنهایی علت تجاری را ثابت نمی‌کند.</p><p class="en">An inconclusive result does not establish that there is no effect. A shift toward one insurer does not by itself establish a commercial cause.</p>''')
 ]
 
+for section, before in zip(EXPANDED_SECTIONS, ('evidence', 'stakeholders', 'design', 'validation')):
+    index = next(index for index, item in enumerate(CASE_SECTIONS) if item[0] == before)
+    CASE_SECTIONS.insert(index, section)
+
+index = next(index for index, item in enumerate(CASE_SECTIONS) if item[0] == 'evidence')
+key, fa, en, anchors, body = CASE_SECTIONS[index]
+CASE_SECTIONS[index] = key, fa, en, anchors, body + RESEARCH_COMPANIES
+
 def render_case(page):
     toc = ''.join('<li><a href="#%s"><span class="fa">%s</span><span class="en">%s</span></a></li>' % (key,fa,en) for key,fa,en,_,_ in CASE_SECTIONS)
     content = ''.join('<section class="case-section" id="%s">%s<h2><span class="fa">%s</span><span class="en">%s</span></h2>%s</section>' % (key,''.join('<span class="anchor" id="%s"></span>' % a for a in anchors.split()),fa,en,body) for key,fa,en,anchors,body in CASE_SECTIONS)
@@ -74,6 +84,7 @@ def render_research(page):
     for key,fa,en,description_fa,description_en in [('third-party','شخص ثالث','Third-party motor','مقایسهٔ قیمت و سقف تعهد','Compare prices and liability limits'),('car-body','بدنه','Car body','پوشش‌ها و روش پرداخت','Coverage and payment options'),('travel','مسافرتی','Travel','طرح‌ها و شرکت کمک‌رسان','Plans and assistance providers')]:
         content += '<article class="card"><h3><span class="fa">%s</span><span class="en">%s</span></h3><p><span class="fa">%s</span><span class="en">%s</span></p><a href="assets/screenshots/%s-comparison.png"><img src="assets/screenshots/%s-comparison.png" alt="%s" loading="lazy" style="display:block;width:100%%;height:200px;object-fit:cover;object-position:top;border-radius:8px"></a></article>' % (fa,en,description_fa,description_en,key,key,en)
     content += '''</div><p><span class="fa">تصاویر در آذر و با داده‌های آزمایشی ثبت شده‌اند.</span><span class="en">Screenshots captured in December using test data.</span></p></section><section class="wrap sec case-section" id="method"><h2><span class="fa">نظرها و محدودیت روش</span><span class="en">Reviews and method limitations</span></h2><p class="fa">فایل خام شامل ۷۳۷ ردیف از ۹ صفحهٔ بیمه‌گر است. بررسی ساختار فایل نشان داد بعضی ردیف‌ها متن کامل و تکراری صفحه را دارند. مراحل استخراج نظر، حذف تکرار و کدگذاری قبلی در فایل‌های موجود قابل بازسازی نیست؛ بنابراین شمارش‌های قبلی دربارهٔ تعداد نظر معتبر و موضوع‌ها قابل تأیید نیستند.</p><p class="en">The raw file contains 737 rows from 9 insurer pages. Some rows contain repeated full-page text. The original review extraction, deduplication and coding steps cannot be reconstructed from the available files, so previous valid-review and theme counts cannot be verified.</p><p class="fa">نظرهای عمومی برای یافتن موضوع‌های پژوهش به کار رفتند، نه برای برآورد رفتار همهٔ خریداران. سوگیری انتخاب نمونه، محتوای صفحهٔ میزبان و نبود نظر افرادی که خرید را رها کرده‌اند، دامنهٔ نتیجه‌گیری را محدود می‌کند.</p><p class="en">Public comments informed research topics, not population estimates. Selection bias, hosted-page content and the absence of people who abandoned the purchase limit the conclusions.</p><p><a href="document.html#evidence"><span class="fa">بازگشت به پژوهش پروژه</span><span class="en">Back to the case research</span></a></p></section>'''
+    content += '''<section class="wrap sec case-section" id="insurers"><h2><span class="fa">شرکت‌های حاضر در پژوهش</span><span class="en">Companies in the research</span></h2>''' + RESEARCH_COMPANIES.replace('research.html#insurers', 'assets/screenshots/third-party-comparison.png').replace('مشاهدهٔ شرکت‌ها و تصویر مقایسه', 'مشاهدهٔ تصویر مقایسهٔ شخص ثالث').replace('View the companies and comparison screenshot', 'View the third-party comparison screenshot') + '</section>'
     return page('پژوهش | Research','research.html',content)
 
 def render_resources(page):
