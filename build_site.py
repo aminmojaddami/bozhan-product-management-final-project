@@ -248,7 +248,7 @@ d3_src = open(D3_PATH, encoding="utf-8").read() if os.path.isfile(D3_PATH) else 
 # ---------------------------------------------------------------- css
 CSS = """
 :root{
-  --bg:#FBFAF9; --panel:#FFFFFF; --ink:#111C2B; --ink-2:#43536B; --ink-3:#6A7A90;
+  --bg:#FBFAF9; --panel:#FFFFFF; --ink:#111C2B; --ink-2:#43536B; --ink-3:#59697D;
   --line:#E4E9EF; --line-2:#EEF2F6; --quote:#F3F6F9; --code:#F1F4F7;
   --warm:#F5F2EE; --rule:#D9E0E8;
   --accent:#C4775D; --accent-ink:#8E4A32;
@@ -380,7 +380,7 @@ html[data-lang="en"] .cta svg.fwd{transform:scaleX(-1)}
 .sec-h{display:flex; align-items:baseline; gap:12px; margin-bottom:8px}
 .sec-h h2{font-size:23px; margin:0; font-weight:700; letter-spacing:-.4px}
 .sec-h .n{
-  font-size:11px; font-weight:700; color:var(--accent); background:var(--accent-soft);
+  font-size:11px; font-weight:700; color:var(--accent-ink); background:var(--accent-soft);
   border:1px solid var(--accent-line); border-radius:6px; padding:2px 7px; flex:none;
 }
 .sec-sub{font-size:13.5px; color:var(--ink-3); margin:0 0 26px}
@@ -553,6 +553,8 @@ html[data-lang="en"] .chart .lbl{direction:ltr}
 .document-content{min-width:0; max-width:1100px; width:100%; margin-inline:auto}
 .document-content .chapter:first-child{padding-top:0}
 .profile-photo{width:132px; height:132px; object-fit:cover; border-radius:24px; float:inline-end; margin:0 0 20px 28px; border:1px solid var(--line)}
+.author{position:relative}.author-school{position:absolute;inset-inline-end:28px;bottom:25px;width:88px;height:auto;filter:brightness(0) invert(1);opacity:.72}
+.author .links{padding-inline-end:100px}.finding-icon{display:block;width:36px;height:36px;margin-bottom:14px;color:var(--accent-ink)}
 
 /* ---------- misc ---------- */
 .pill{
@@ -743,7 +745,7 @@ def page(title, active, content, extra_head="", scripts=""):
 <script>%s</script>
 <script>%s</script>
 </body>
-</html>""" % (title, fonts_css, CSS, extra_head, header(active), content, FOOTER, d3_src, JS, scripts)
+</html>""" % (title, fonts_css, CSS, extra_head, header(active), content, FOOTER, d3_src if scripts else '', JS, scripts)
 
 # ---------------------------------------------------------------- charts
 CHARTS_JS = """
@@ -853,9 +855,15 @@ FINDINGS = [
     ("۶.۹٪", "مدرک", "۴۹ نظر از ۷۱۴ نظر به مدارک یا اصالت بیمه‌نامه اشاره می‌کنند. کدگذاری نظرهاست، نه نرخ رهاسازی.",
      "Documents", "49 of 714 reviews mention documents or policy authenticity. This is review coding, not an abandonment rate.", "document.html#ch5"),
 ]
+FINDINGS = [
+    ('۰۱', 'مسیر فعلی', 'کاربر پس از ورود اطلاعات و تأیید شماره، فهرست گزینه‌های بیمه را می‌بیند.', 'Current journey', 'After entering details and confirming a phone number, the buyer sees the insurance options.', 'research.html'),
+    ('۰۲', 'فرصت طراحی', 'پوشش، پرداخت و قیمت را در ارتباط با اولویت خریدار توضیح دهیم.', 'Design opportunity', 'Explain coverage, payment and price in relation to the buyer’s priorities.', 'document.html#problem'),
+    ('۰۳', 'راهکار', 'راهنمای اختیاری همراه با دلیل پیشنهاد و دسترسی به سایر گزینه‌ها.', 'Proposal', 'An optional guide with reasons and access to all alternatives.', 'prototype.html'),
+]
 def build_index():
     cards = "".join("""
     <article class="card" data-reveal>
+      <svg class="finding-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#F3E1D7"/><path d="M9 17l5 4 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="tag"><span class="fa">%s</span><span class="en">%s</span></div>
       <div class="big"><span class="fa">%s</span><span class="en">%s</span></div>
       <p><span class="fa">%s</span><span class="en">%s</span></p>
@@ -974,10 +982,19 @@ def build_index():
 </section>
 """ % (cards, NAME_FA, NAME_EN, LINKEDIN)
 
+    content = re.sub(r'<section class="wrap sec">\s*<div class="sec-h"><span class="n"><span class="fa">۰۳</span>.*?</section>', '', content, count=1, flags=re.S)
+    content = content.replace('سیزده فصل، از صورت مسئله تا طرح تست، با جدول‌ها و شواهد.', 'روایت مسئله، شواهد، تصمیم‌های طراحی و برنامهٔ آزمون.').replace('Thirteen chapters, from problem statement to test plan, with tables and evidence.', 'The problem, evidence, design decisions and validation plan.')
+    content = content.replace('پیکره ۷۱۴ نظر، دیتاست‌ها، محدودیت‌ها و منبع هر عدد.', 'تصاویر مسیرهای مقایسه و روش بررسی نظرها.').replace('How 714 reviews were coded, two analogue datasets, limitations, and numeric sources.', 'Observed comparison screens and the review method.')
+    content = content.replace('منطق نمونه از سند ۰۷ب.', 'با امکان مقایسهٔ گزینه‌های دیگر.').replace('Illustrative logic from spec 07b.', 'Compare the other options as well.')
+    content = content.replace('چهار سؤال، یک پیشنهاد توضیح‌پذیر و گزینه‌های دیگر. با امکان مقایسهٔ گزینه‌های دیگر.', 'سه مسیر بیمه و مقایسهٔ طرح‌های نمونه.').replace('Four questions, an explained suggestion and other offers. Compare the other options as well.', 'Explore three insurance journeys and compare example plans.')
+    content = content.replace('<span class="fa">۰۴</span><span class="en">04</span>', '<span class="fa">۰۳</span><span class="en">03</span>')
+    content = content.replace('شواهد چه می‌گویند؟', 'از مشاهده تا راهکار').replace('What does the evidence say?', 'From observation to proposal')
+    content = content.replace('این داده‌ها نشانه‌هایی برای بررسی‌اند، نه اثبات رفتار همه خریداران. هر کارت به جزئیات و محدودیت‌هایش وصل است.', 'مسیر مشاهده‌شده، مسئلهٔ طراحی و راهکار پیشنهادی را دنبال کنید.').replace('These observations guide investigation; they do not establish the behaviour of all buyers. Each card links to its evidence and limitations.', 'Follow the observed journey, the design opportunity and the proposed solution.')
+    content = content.replace('<div class="author" data-reveal>', '<div class="author" data-reveal><img class="author-school" src="assets/bozhan-logo.svg" alt="Bozhan School">')
     content = content.replace("__ICO_FILE__", ICONS["file"]).replace("__ICO_CAR__", ICONS["car"]) \
                      .replace("__ICO_SCALE__", ICONS["scale"]).replace("__ICO_CAL__", ICONS["cal"])
     return page("سرویس پیشنهاد شخصی‌سازی‌شده بیمه — پروژه پایانی مدیریت محصول",
-                "index.html", content, scripts=CHARTS_JS)
+                "index.html", content)
 
 ICONS = {
   "file": '<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 17.5h8a1.5 1.5 0 0 0 1.5-1.5V6.5z"/><path d="M11.5 2.5v4h4"/></svg>',
@@ -1367,6 +1384,10 @@ def build_resources():
     return page("منابع و لینک‌ها — پروژه پایانی مدیریت محصول", "resources.html", content)
 
 # ---------------------------------------------------------------- write
+from case_content import render_case, render_research, render_resources
+build_document = lambda: render_case(page)
+build_research = lambda: render_research(page)
+build_resources = lambda: render_resources(page)
 OUT = {
     "index.html":     build_index(),
     "document.html":  build_document(),

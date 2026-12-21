@@ -13,7 +13,7 @@
   src:url('assets/fonts/Vazirmatn-Bold.ttf') format('truetype')}
 
 :root{
-  --bg:#FBFAF9; --panel:#FFFFFF; --ink:#172333; --ink-2:#64748B; --ink-3:#8A94A3;
+  --bg:#FBFAF9; --panel:#FFFFFF; --ink:#172333; --ink-2:#43536B; --ink-3:#59697D;
   --line:#E8EDF1; --warm:#EDE6DF; --accent:#C4775D;
   --accent-soft:color-mix(in oklch,#C4775D,white 84%);
   --accent-line:color-mix(in oklch,#C4775D,white 62%);
@@ -98,6 +98,7 @@ html[data-lang="en"] .fa{display:none!important}
 .screen{display:none;animation:fade .28s ease}
 .screen.on{display:block}
 #s0{background:#f1e9e2;border:1px solid #e7ddd5;border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:0 14px 40px rgba(23,35,51,.06)}
+.demo-brand{display:block;width:150px;height:auto;margin:0 0 20px}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.product-card{font:inherit;text-align:start;border:1px solid #d8dee4;border-radius:16px;background:white;padding:18px;cursor:pointer;color:var(--ink);transition:transform .2s,border-color .2s}.product-card:hover{transform:translateY(-2px);border-color:#8e4a32}.product-card svg{width:34px;height:34px;display:block;margin-bottom:12px}.product-card strong,.product-card small{display:block}.product-card small{color:var(--ink-2);line-height:1.7;margin-top:5px}.demo-form{display:grid;gap:14px;margin:24px 0}.demo-form label{display:grid;gap:5px;font-weight:500}.demo-form select{font:inherit;width:100%;padding:12px;border:1px solid #aebbc8;border-radius:10px;background:white;color:var(--ink)}.sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.sample-card{background:white;border:1px solid #d8dee4;border-radius:16px;padding:18px}.sample-card h3{margin:0 0 8px;font-size:16px}.sample-card p{color:var(--ink-2);font-size:13px;margin:5px 0}.sample-card.featured{border:2px solid #8e4a32;background:#fffaf7}@media(max-width:650px){.product-grid,.sample-grid{grid-template-columns:1fr}.demo-brand{width:125px}}
 #s0 h1{font-size:clamp(27px,4vw,38px);line-height:1.5;max-width:650px}
 #s0 .btn-row{max-width:380px}
 .context-note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 22px;color:var(--ink-2);font-size:13px;line-height:1.8}
@@ -114,7 +115,7 @@ h2{font-size:20px;line-height:1.6;margin:0 0 8px;font-weight:700}
 
 .why{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);
   background:none;border:0;font-family:inherit;cursor:pointer;padding:0;margin-bottom:18px}
-.why:hover{color:var(--accent)}
+.why:hover{color:#843e27}
 .why svg{width:14px;height:14px}
 .why-text{display:none;font-size:13px;color:var(--ink-2);background:var(--warm);
   padding:12px 15px;border-radius:10px;margin-bottom:18px;line-height:1.85}
@@ -163,7 +164,7 @@ html[data-lang="en"] .opt{text-align:left}
 .pick::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent)}
 html[data-lang="en"] .pick::before{inset:0 0 0 auto}
 .pick-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;
-  color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:20px;
+  color:#843e27;background:var(--accent-soft);padding:4px 10px;border-radius:20px;
   margin-bottom:12px}
 .pick-tag svg{width:13px;height:13px}
 .pick h3{margin:0 0 4px;font-size:19px;font-weight:700}
@@ -174,7 +175,7 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
 .pick li svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--ok)}
 .whybtn{margin-top:16px;font-size:13px;color:var(--ink-2);background:none;border:0;
   font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0}
-.whybtn:hover{color:var(--accent)}
+.whybtn:hover{color:#843e27}
 
 /* ---------- score breakdown ---------- */
 .breakdown{display:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
@@ -225,7 +226,7 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
   padding:9px 14px;font-family:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;
   box-shadow:0 2px 12px rgba(23,35,51,.08);transition:.15s}
 .rfab:hover{border-color:var(--ink-3);color:var(--ink)}
-.rfab b{color:var(--accent);font-weight:700}
+.rfab b{color:#843e27;font-weight:700}
 .rfab svg{width:14px;height:14px;flex:none}
 .rsheet{position:fixed;inset:auto 0 0 0;z-index:70;background:var(--panel);
   border-top:1px solid var(--line);border-radius:16px 16px 0 0;max-height:76vh;
@@ -300,24 +301,25 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
 
   <!-- ---------- intro ---------- -->
   <section class="screen on" id="s0">
+    <img class="demo-brand" src="assets/لوگو-فارسی-جدید-بیمه-بازار-2048.png" alt="BimehBazaar">
     <div class="kicker">
       <span class="fa">پروتوتایپ قابل کلیک · پروژه پایانی بوژان</span>
       <span class="en">Clickable prototype · Bozhan final project</span>
     </div>
     <h1>
-      <span class="fa">بیمه شخص ثالث را با اولویت خودتان مقایسه کنید</span>
-      <span class="en">Compare third-party insurance around your priorities</span>
+      <span class="fa">بیمه را با اولویت خودتان مقایسه کنید</span>
+      <span class="en">Compare insurance around your priorities</span>
     </h1>
     <p class="lede">
-      <span class="fa">در این نمونه آزمایشی، به چهار سؤال پاسخ دهید و پیشنهاد همراه با توضیح را ببینید. قیمت‌ها و برخی قواعد فرضی‌اند.</span>
-      <span class="en">In this demonstration, answer four questions to see an explained suggestion and a list of options. Prices and some rules are illustrative.</span>
+      <span class="fa">نوع بیمه را انتخاب کنید و ببینید یک راهنمای مقایسه چگونه می‌تواند انتخاب را روشن‌تر کند.</span>
+      <span class="en">Choose an insurance type and explore how a comparison guide can make the choice clearer.</span>
     </p>
     <div class="context-note"><span class="fa">جای پیشنهادی راهنما کنار فهرست نتایج بیمه‌بازار است. استفاده از آن اختیاری است و نمونه به سرویس واقعی متصل نیست.</span><span class="en">The guide is proposed alongside BimehBazaar’s results. It is optional and this demo is not connected to the live service.</span></div>
     <ul class="facts">
       <li>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
-        <span><span class="fa">چهار سؤال، به زبان ساده</span><span class="en">Four questions, in plain language</span></span>
+        <span><span class="fa">پرسش‌های کوتاه و روشن</span><span class="en">Short, clear questions</span></span>
       </li>
       <li>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"
@@ -330,13 +332,14 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
         <span><span class="fa">قواعد پیشنهادی، نیازمند اعتبارسنجی</span><span class="en">Proposed rules, pending validation</span></span>
       </li>
     </ul>
-    <div class="btn-row">
-      <button class="btn" onclick="start()">
-        <span class="fa">شروع مقایسه آزمایشی</span>
-        <span class="en">Start the demo</span>
-      </button>
+    <div class="product-grid">
+      <button class="product-card" onclick="start()"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#f0ddd2"/><path d="M7 19l2-6h14l2 6v5H7zM11 23v2m10-2v2" fill="none" stroke="#803e29" stroke-width="2"/></svg><strong><span class="fa">شخص ثالث</span><span class="en">Third-party motor</span></strong><small><span class="fa">پوشش، بودجه و اقساط</span><span class="en">Coverage, budget and installments</span></small></button>
+      <button class="product-card" onclick="openExtra('body')"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#e1eaf1"/><path d="M16 6l8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V9z" fill="none" stroke="#284d68" stroke-width="2"/></svg><strong><span class="fa">بدنه خودرو</span><span class="en">Car body</span></strong><small><span class="fa">پوشش‌های اختیاری خودرو</span><span class="en">Optional vehicle cover</span></small></button>
+      <button class="product-card" onclick="openExtra('travel')"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#e7eddb"/><path d="M6 17l20-9-7 17-3-7-6 3z" fill="none" stroke="#405d30" stroke-width="2" stroke-linejoin="round"/></svg><strong><span class="fa">مسافرتی</span><span class="en">Travel</span></strong><small><span class="fa">مقصد، مدت و همراهان</span><span class="en">Destination, duration and travellers</span></small></button>
     </div>
   </section>
+
+  <section class="screen" id="extra"><div class="kicker"><span class="fa">راهنمای مقایسه</span><span class="en">Comparison guide</span></div><h2 id="extraTitle"></h2><p class="lede"><span class="fa">چند انتخاب را مشخص کنید تا گزینه‌های نمونه را مقایسه کنید.</span><span class="en">Choose a few preferences to compare example plans.</span></p><form id="extraForm" class="demo-form"></form><div id="extraResults" aria-live="polite"></div><div class="btn-row"><button type="button" class="btn ghost" onclick="restart()"><span class="fa">انتخاب نوع بیمه</span><span class="en">Choose insurance type</span></button></div></section>
 
   <!-- questions injected here -->
   <div id="qhost"></div>
@@ -389,8 +392,8 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
     <div id="excludedOffers"></div>
 
     <div class="disc">
-      <span class="fa">نام شرکت‌ها واقعی است، اما ورودی امتیاز خسارت نیاز به راستی‌آزمایی دارد. قیمت‌ها و برخی داده‌ها فرضی‌اند؛ این رتبه‌بندی توصیه واقعی بیمه نیست.</span>
-      <span class="en">Insurer names are real, but claim-score inputs require verification. Prices and some data are illustrative; this ranking is not an actual insurance recommendation.</span>
+      <span class="fa">نام طرح‌ها و تمام اعداد این بخش ساختگی‌اند و پیشنهاد واقعی بیمه نیستند.</span>
+      <span class="en">Plan names and all figures in this demo are fictional; this is not an actual insurance recommendation.</span>
     </div>
 
     <div class="btn-row">
@@ -450,12 +453,12 @@ html[data-lang="en"] .pick::before{inset:0 0 0 auto}
    Insurance metrics (see 07b), prices illustrative.
    ============================================================ */
 const INSURERS = [
-  {id:'alborz',   fa:'بیمه البرز',    en:'Alborz Insurance',   cr:0.813, price:10660000, inst:6,  branches:61,  dataCov:1.00, ceiling:1400000000},
-  {id:'iran',     fa:'بیمه ایران',    en:'Iran Insurance',     cr:0.790, price:11895069, inst:11, branches:212, dataCov:1.00, ceiling:1400000000},
-  {id:'sina',     fa:'بیمه سینا',     en:'Sina Insurance',     cr:0.695, price:10670989, inst:4,  branches:63,  dataCov:1.00, ceiling:700000000},
-  {id:'razi',     fa:'بیمه رازی',     en:'Razi Insurance',     cr:0.680, price:11353493, inst:6,  branches:45,  dataCov:0.75, ceiling:1400000000},
-  {id:'taavon',   fa:'بیمه تعاون',    en:'Taavon Insurance',   cr:0.677, price:11965184, inst:8,  branches:38,  dataCov:1.00, ceiling:700000000},
-  {id:'parsian',  fa:'بیمه پارسیان',  en:'Parsian Insurance',  cr:0.655, price:12209383, inst:3,  branches:73,  dataCov:0.75, ceiling:1400000000},
+  {id:'plan-a', fa:'طرح نمونه الف', en:'Example plan A', cr:0.813, price:10660000, inst:6, branches:61, dataCov:1.00, ceiling:1400000000},
+  {id:'plan-b', fa:'طرح نمونه ب', en:'Example plan B', cr:0.790, price:11895069, inst:11, branches:212, dataCov:1.00, ceiling:1400000000},
+  {id:'plan-c', fa:'طرح نمونه پ', en:'Example plan C', cr:0.695, price:10670989, inst:4, branches:63, dataCov:1.00, ceiling:700000000},
+  {id:'plan-d', fa:'طرح نمونه ت', en:'Example plan D', cr:0.680, price:11353493, inst:6, branches:45, dataCov:0.75, ceiling:1400000000},
+  {id:'plan-e', fa:'طرح نمونه ث', en:'Example plan E', cr:0.677, price:11965184, inst:8, branches:38, dataCov:1.00, ceiling:700000000},
+  {id:'plan-f', fa:'طرح نمونه ج', en:'Example plan F', cr:0.655, price:12209383, inst:3, branches:73, dataCov:0.75, ceiling:1400000000},
 ];
 
 const QUESTIONS = [
@@ -504,8 +507,8 @@ const QUESTIONS = [
     whyFa:'اگر سقف بالاتر بخواهید، شرکتی که سقف نمونه کمتری دارد امتیاز تناسب کمتری می‌گیرد.',
     whyEn:'If you want a higher ceiling, an insurer that only offers the minimum scores lower on fit.',
     opts:[
-      {v:'min',   fa:'حداقل، ۷۰ میلیون',       en:'Minimum, 70M'},
-      {v:'high',  fa:'بالاتر، بیشتر اطمینان',  en:'Higher, more cover'},
+      {v:'min',   fa:'سقف نمونهٔ ۷۰ میلیون',    en:'Example cap, 70M'},
+      {v:'high',  fa:'سقف پوشش بالاتر',         en:'Higher coverage cap'},
       {v:'dunno', fa:'نمی‌دانم',               en:"I don't know", dunno:true},
     ]
   }
@@ -616,6 +619,53 @@ const TRACK = (() => {
 
 let step = 0;
 const answers = {};
+let extraType = 'travel';
+let extraState = {};
+let extraShown = false;
+
+function openExtra(type){
+  extraType = type; extraState = {}; extraShown = false;
+  document.getElementById('extraResults').innerHTML = '';
+  document.getElementById('prog').innerHTML = '';
+  renderExtra(); show('extra');
+}
+
+function renderExtra(){
+  const en = document.documentElement.dataset.lang === 'en';
+  const title = extraType === 'travel' ? ['بیمه مسافرتی','Travel insurance'] : ['بیمه بدنه خودرو','Car-body insurance'];
+  document.getElementById('extraTitle').textContent = title[en ? 1 : 0];
+  const fields = extraType === 'travel' ? [
+    ['destination','مقصد','Destination',[['turkey','ترکیه','Turkey'],['other','سایر مقصدها','Other destinations']]],
+    ['travellers','تعداد مسافر','Travellers',[['1','۱ نفر','1 person'],['2','۲ نفر','2 people'],['5','۵ نفر','5 people']]],
+    ['age','گروه سنی مسافران','Traveller age group',[['13-45','۱۳ تا ۴۵ سال','13–45 years'],['46-65','۴۶ تا ۶۵ سال','46–65 years'],['mixed','گروه‌های سنی مختلف','Mixed age groups']]],
+    ['duration','مدت سفر','Trip duration',[['7','۱ تا ۷ روز','1–7 days'],['14','۸ تا ۱۴ روز','8–14 days'],['30','۱۵ تا ۳۰ روز','15–30 days']]],
+    ['priority','اولویت مقایسه','Comparison priority',[['price','هزینه کمتر','Lower cost'],['cover','پوشش بیشتر','More coverage']]]
+  ] : [
+    ['car','خودرو','Vehicle',[['pride','پراید','Pride'],['other','خودروی دیگر','Other car']]],
+    ['age','سال ساخت','Model year',[['1401','۱۴۰۱','1401 (Solar Hijri)'],['other','سال دیگر','Other year']]],
+    ['cover','پوشش مورد توجه','Coverage preference',[['basic','پوشش پایه','Basic coverage'],['extra','پوشش‌های تکمیلی','Additional coverage']]],
+    ['priority','اولویت مقایسه','Comparison priority',[['price','هزینه کمتر','Lower cost'],['cover','پوشش بیشتر','More coverage']]]
+  ];
+  const form = document.getElementById('extraForm');
+  form.innerHTML = fields.map(([key,fa,enLabel,options])=>`<label for="extra-${key}">${en?enLabel:fa}<select id="extra-${key}" name="${key}">${options.map(([value,optionFa,optionEn])=>`<option value="${value}" ${extraState[key]===value?'selected':''}>${en?optionEn:optionFa}</option>`).join('')}</select></label>`).join('') + `<button class="btn" type="submit">${en?'Compare example plans':'مقایسهٔ طرح‌های نمونه'}</button>`;
+  form.onchange = () => { extraState = Object.fromEntries(new FormData(form)); extraShown = false; document.getElementById('extraResults').innerHTML = ''; };
+  form.onsubmit = event => { event.preventDefault(); extraState = Object.fromEntries(new FormData(form)); extraShown = true; renderExtraResults(); };
+  if(extraShown) renderExtraResults();
+}
+
+function renderExtraResults(){
+  const en = document.documentElement.dataset.lang === 'en';
+  const prefersMore = extraState.priority === 'cover';
+  const extra = extraType === 'travel';
+  const plans = [
+    {fa:'طرح اقتصادی',en:'Economy plan',summaryFa:'هزینهٔ نمونه کمتر · پوشش پایه',summaryEn:'Lower example cost · basic cover',fit:!prefersMore},
+    {fa:'طرح کامل‌تر',en:'Broader plan',summaryFa:extra?'سقف نمونه بالاتر · بررسی خدمات کمک‌رسان':'پوشش‌های تکمیلی بیشتر · بررسی شرایط فرانشیز',summaryEn:extra?'Higher example limit · review assistance services':'More optional cover · review the deductible',fit:prefersMore},
+    {fa:'طرح متعادل',en:'Balanced plan',summaryFa:'ترکیبی از پوشش و هزینهٔ نمونه',summaryEn:'A balance of example coverage and cost',fit:false}
+  ];
+  plans.sort((first,second)=>Number(second.fit)-Number(first.fit));
+  const container = document.getElementById('extraResults');
+  container.innerHTML = `<h3>${en?'Compare example plans':'مقایسهٔ طرح‌های نمونه'}</h3><p>${en?'The first plan reflects your selected priority. The other answers provide context in this demo; they do not calculate a quote.':'طرح نخست با اولویت انتخابی شما چیده شده است. سایر پاسخ‌ها در این نمونه برای نمایش مسیر هستند و استعلام محاسبه نمی‌کنند.'}</p><div class="sample-grid">${plans.map(plan=>`<article class="sample-card ${plan.fit?'featured':''}"><h3>${en?plan.en:plan.fa}</h3><p>${en?plan.summaryEn:plan.summaryFa}</p><p>${plan.fit?(en?'Matches your comparison priority':'متناسب با اولویت مقایسه'):''}</p><details><summary>${en?'What to compare':'چه مواردی را مقایسه کنیم؟'}</summary><p>${extra?(en?'Check medical limits, exclusions and the assistance provider.':'سقف هزینهٔ درمان، استثناها و شرکت کمک‌رسان را بررسی کنید.'):(en?'Check covered risks, exclusions and deductibles.':'خطرهای تحت پوشش، استثناها و فرانشیز را بررسی کنید.')}</p></details></article>`).join('')}</div><p class="disc">${en?'These fictional plans illustrate the interface; no live quote, real coverage or purchase is provided.':'این طرح‌های ساختگی فقط رابط را نشان می‌دهند و استعلام، پوشش واقعی یا امکان خرید ارائه نمی‌کنند.'}</p>`;
+}
 
 const $ = s => document.querySelector(s);
 const faNum = n => n.toLocaleString(document.documentElement.dataset.lang === 'en' ? 'en-US' : 'fa-IR');
@@ -792,7 +842,7 @@ function renderResults(scored, W, removed){
   const top = scored[0];
   const lang = document.documentElement.dataset.lang;
 
-  $('#pickName').textContent = top.fa + ' · ' + top.en;
+  $('#pickName').textContent = lang === 'en' ? top.en : top.fa;
   $('#pickPrice').innerHTML = faNum(top.price) +
     ' <small><span class="fa">تومان · ' + faNum(top.inst) + ' قسط</span><span class="en">toman · ' + faNum(top.inst) + ' installments</span></small>';
 
@@ -828,10 +878,8 @@ function renderResults(scored, W, removed){
       <b>${faNum(Number(top.score.toFixed(2)))}</b>
     </div>
     <div class="bd-note">
-      <span class="fa">تخفیف بیمه‌بازار عمداً در این امتیاز نیست. اگر وارد شود، موتور شرکت‌هایی را
-      بالا می‌آورد که پلتفرم با آن‌ها توافق تجاری بهتری دارد.</span>
-      <span class="en">BimehBazaar's own discount is deliberately excluded. Including it would
-      push insurers the platform has better commercial terms with.</span>
+      <span class="fa">اثر قیمت و شرایط تجاری بر رتبه‌بندی واقعی باید جداگانه بررسی و شفاف شود.</span>
+      <span class="en">The effect of price and commercial terms on real ranking requires separate review and disclosure.</span>
     </div>`;
 
   const rn = document.getElementById('removedNote');
@@ -893,6 +941,7 @@ document.querySelectorAll('[data-setlang]').forEach(b=>{
       x.setAttribute('aria-pressed', String(x.dataset.setlang === l)));
     try{ localStorage.setItem('proto-lang', l); }catch(e){}
     if(document.getElementById('sres').classList.contains('on')) compute(false);
+    if(document.getElementById('extra').classList.contains('on')) renderExtra();
     refreshFab();
   });
 });
