@@ -2,8 +2,8 @@
 
 RESEARCH_COMPANIES = '''
 <h3 class="fa">بیمه‌گران حاضر در پژوهش</h3><h3 class="en">Insurers included in the research</h3>
-<p class="fa">فایل خام پژوهش شامل داده‌هایی از صفحات بیمه ایران، تجارت‌نو، تعاون، رازی، پارسیان، البرز، سینا، آسیا و داناست. این فهرست، دامنهٔ گردآوری را نشان می‌دهد؛ تعداد ردیف‌های فایل به‌تنهایی تعداد نظرهای یکتا یا کیفیت خدمات هر شرکت را مشخص نمی‌کند. در تصویر ثبت‌شدهٔ مقایسهٔ شخص ثالث نیز نام‌هایی مانند رازی، تعاون، دی، سینا، پارسیان و دانا دیده می‌شود.</p>
-<p class="en">The raw research file includes material from the pages of Iran, Tejarat No, Taavon, Razi, Parsian, Alborz, Sina, Asia and Dana insurance. This identifies the scope of collection; the number of rows alone does not establish a count of unique reviews or the quality of an insurer. The captured third-party comparison also shows insurers including Razi, Taavon, Dey, Sina, Parsian and Dana.</p>
+<p class="fa">نظرهای این پژوهش از صفحهٔ بیمه ایران، تجارت نو، تعاون، رازی، پارسیان، البرز، سینا، آسیا و دانا گردآوری شده‌اند. تعداد نظرها به‌تنهایی کیفیت خدمات شرکت‌ها را نشان نمی‌دهد. در تصویر مقایسهٔ شخص ثالث، شرکت‌های دیگری مانند بیمه دی نیز دیده می‌شوند.</p>
+<p class="en">The comments come from the pages of Iran, Tejarat No, Taavon, Razi, Parsian, Alborz, Sina, Asia and Dana. Comment counts alone do not indicate service quality. The third-party comparison screenshot also includes other insurers, such as Dey.</p>
 <p><a href="research.html#insurers"><span class="fa">مشاهدهٔ شرکت‌ها و تصویر مقایسه</span><span class="en">View the companies and comparison screenshot</span></a></p>'''
 
 EXPANDED_SECTIONS = [

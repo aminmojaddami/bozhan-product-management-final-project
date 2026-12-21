@@ -984,9 +984,9 @@ def build_index():
 
     content = re.sub(r'<section class="wrap sec">\s*<div class="sec-h"><span class="n"><span class="fa">۰۳</span>.*?</section>', '', content, count=1, flags=re.S)
     content = content.replace('سیزده فصل، از صورت مسئله تا طرح تست، با جدول‌ها و شواهد.', 'روایت مسئله، شواهد، تصمیم‌های طراحی و برنامهٔ آزمون.').replace('Thirteen chapters, from problem statement to test plan, with tables and evidence.', 'The problem, evidence, design decisions and validation plan.')
-    content = content.replace('پیکره ۷۱۴ نظر، دیتاست‌ها، محدودیت‌ها و منبع هر عدد.', 'تصاویر مسیرهای مقایسه و روش بررسی نظرها.').replace('How 714 reviews were coded, two analogue datasets, limitations, and numeric sources.', 'Observed comparison screens and the review method.')
+    content = content.replace('پیکره ۷۱۴ نظر، دیتاست‌ها، محدودیت‌ها و منبع هر عدد.', 'تصاویر مسیرهای مقایسه و جمع‌بندی ۷۱۹ نظر از صفحات ۹ شرکت؛ این نظرها نمایندهٔ تجربهٔ همهٔ خریداران نیستند.').replace('How 714 reviews were coded, two analogue datasets, limitations, and numeric sources.', 'Comparison screenshots and a summary of 719 comments from nine insurer pages; these comments do not represent all buyers.')
     content = content.replace('منطق نمونه از سند ۰۷ب.', 'با امکان مقایسهٔ گزینه‌های دیگر.').replace('Illustrative logic from spec 07b.', 'Compare the other options as well.')
-    content = content.replace('چهار سؤال، یک پیشنهاد توضیح‌پذیر و گزینه‌های دیگر. با امکان مقایسهٔ گزینه‌های دیگر.', 'سه مسیر بیمه و مقایسهٔ طرح‌های نمونه.').replace('Four questions, an explained suggestion and other offers. Compare the other options as well.', 'Explore three insurance journeys and compare example plans.')
+    content = content.replace('چهار سؤال، یک پیشنهاد توضیح‌پذیر و گزینه‌های دیگر. با امکان مقایسهٔ گزینه‌های دیگر.', 'پروژه بر شخص ثالث متمرکز است؛ پروتوتایپ مسیرهای بدنه و مسافرتی را نیز با داده‌های ثبت‌شده برای سناریوهای مشخص نمایش می‌دهد، نه استعلام روز.').replace('Four questions, an explained suggestion and other offers. Compare the other options as well.', 'The case focuses on third-party insurance. The prototype also explores car-body and travel journeys using recorded data for specific scenarios, not current quotes.')
     content = content.replace('<span class="fa">۰۴</span><span class="en">04</span>', '<span class="fa">۰۳</span><span class="en">03</span>')
     content = content.replace('شواهد چه می‌گویند؟', 'از مشاهده تا راهکار').replace('What does the evidence say?', 'From observation to proposal')
     content = content.replace('این داده‌ها نشانه‌هایی برای بررسی‌اند، نه اثبات رفتار همه خریداران. هر کارت به جزئیات و محدودیت‌هایش وصل است.', 'مسیر مشاهده‌شده، مسئلهٔ طراحی و راهکار پیشنهادی را دنبال کنید.').replace('These observations guide investigation; they do not establish the behaviour of all buyers. Each card links to its evidence and limitations.', 'Follow the observed journey, the design opportunity and the proposed solution.')
@@ -1283,14 +1283,8 @@ def build_profile():
 <section class="wrap sec">
   <div class="sec-h"><span class="n">۰۲</span><h2><span class="fa">چطور کار می‌کنم</span><span class="en">How I work</span></h2></div>
   <div class="note-box">
-    <p style="margin:0 0 10px"><span class="fa">مشاهده را از تفسیر جدا می‌کنم. «۷۱۴ نظر داریم» مشاهده است؛
-    «کاربر به قیمت اهمیت می‌دهد» تفسیر است. هر دو لازم‌اند، ولی نباید با هم اشتباه شوند.</span>
-    <span class="en">I separate observation from interpretation. "We have 714 reviews" is observation;
-    "users care about price" is interpretation. Both are needed, but they must not be confused.</span></p>
-    <p style="margin:0"><span class="fa">ترجیح می‌دهم قبل از اطمینان، منتشر کنم. این سند هم پیش‌نویس است،
-    و جاهایی که مطمئن نیستم را نوشته‌ام.</span>
-    <span class="en">I would rather publish before certainty. This document is a draft too, and I have
-    written down the places where I am not sure.</span></p>
+    <p style="margin:0"><span class="fa">کارم را با فهم مسئله و شناخت زمینه شروع می‌کنم. تلاش می‌کنم آنچه را مشاهده کرده‌ام از برداشت‌ها و فرضیه‌ها جدا نگه دارم و محدودیت اطلاعات را در تصمیم‌ها در نظر بگیرم. سپس با ساختن، بازخورد گرفتن و اصلاح تدریجی، ایده‌ها را به راهکارهایی قابل بررسی تبدیل می‌کنم.</span>
+    <span class="en">I start by understanding the problem and its context. I try to distinguish what I observe from interpretations and hypotheses, and account for the limits of the available information when making decisions. Then I build, seek feedback and iterate to turn ideas into solutions that can be evaluated.</span></p>
   </div>
 </section>
 
